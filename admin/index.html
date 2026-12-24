@@ -905,7 +905,7 @@ async function coletorRFS(){
   catch(_){const t=doc.createElement('textarea');t.value=json;t.style.cssText='display:block;width:80vw;height:120px;margin-top:10px;color:#000;background:#fff';box.appendChild(t);t.select();say('copie o texto abaixo (Ctrl+C).');}};
 }
 const mkm=$('mkm'),mkbm=$('mk_bm');let PENDMK=null;
-mkbm.href='javascript:void(('+encodeURIComponent(coletorRFS.toString())+')())';
+mkbm.href='javascript:void(('+encodeURIComponent(coletorRFS.toString().replaceAll('https://serpacesar.github.io/rfs3d/',SITE).replaceAll('https://serpacesar.github.io',location.origin))+')())';
 mkbm.addEventListener('click',ev=>{ev.preventDefault();$('mk_msg').textContent='Esse botão não funciona aqui no painel: arraste para a barra de favoritos ou use Copiar código do favorito.';});
 const mkInfo=()=>{const L=listaMk(),d=f=>{let t='';for(const x of L){const m=S.mk[x.id];if(m&&m['e'+f]&&m['e'+f]>t)t=m['e'+f];}return t?'Última busca: '+dataBR(t)+'.':'Ainda não buscado.';};
  $('mk_n').textContent=L.length;$('mk_dml').textContent=d('ml');$('mk_dlens').textContent=d('lens');$('mk_key').value=S.sk||'';
@@ -1204,7 +1204,7 @@ const abrirImp=()=>{impm.hidden=false;};
 $('imp_abrir').addEventListener('click',()=>{abrirImp();if(PEND)mostrarImport(PEND);});
 $('imp_can').addEventListener('click',()=>{impm.hidden=true;});
 impm.addEventListener('click',ev=>{if(ev.target===impm)impm.hidden=true;});
-const bm=$('bm');bm.href='javascript:void('+encodeURIComponent(COLETOR.trim().replace(/;$/,''))+')';
+const bm=$('bm');bm.href='javascript:void('+encodeURIComponent(COLETOR.replaceAll('https://serpacesar.github.io/rfs3d/',SITE).trim().replace(/;$/,''))+')';
 $('bm_copy').addEventListener('click',async()=>{const c=bm.getAttribute('href'),m=$('bm_msg');try{await navigator.clipboard.writeText(c);m.textContent='Código copiado. Agora crie o favorito e cole no campo do endereço.';}catch(_){const t=document.createElement('textarea');t.value=c;t.style.cssText='width:100%;height:70px';m.textContent='Não consegui copiar sozinho. Copie o texto abaixo (Ctrl+A, Ctrl+C):';m.after(t);t.select();}});
 bm.addEventListener('click',ev=>{ev.preventDefault();say('Arraste este botão para a barra de favoritos do Chrome. Não precisa clicar nele aqui.');});
 $('imp_lk').href=MWLIKES;$('imp_lk2').href=CCLIKES;
