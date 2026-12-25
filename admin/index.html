@@ -379,20 +379,26 @@ body{font-family:Montserrat,system-ui,sans-serif;font-size:15.5px}h1,.brand h1,.
 <div id="imp_res" role="status"></div>
 <div class="fa"><button type="button" id="imp_can">Fechar</button><button type="button" class="pri" id="imp_ok" disabled>Adicionar</button></div></div></div>
 <div class="mdl" id="mkm" hidden><div class="frm imp"><h2>Preços de mercado</h2>
-<p class="cn2" style="margin:0">Procura anúncios das <b><span id="mk_n">0</span> peças do site</b> por dois caminhos: pelo nome no Mercado Livre e pela foto no Google Lens. Depois você revisa as fotos dos anúncios e marca só os que são a mesma peça; a média usa só esses. Tudo fica guardado criptografado aqui no painel, não no site.</p>
+<p class="cn2" style="margin:0">Procura anúncios das <b><span id="mk_n">0</span> peças visíveis na vitrine</b> (com preço e "Consulte") por dois caminhos: pelo nome no Mercado Livre e pela foto no Google Lens. Depois você revisa as fotos dos anúncios e marca só os que são a mesma peça; a média usa só esses. Tudo fica guardado criptografado aqui no painel, não no site: as peças "Consulte" continuam sem preço na vitrine.</p>
+<label class="ck" style="margin:8px 0 0"><input type="checkbox" id="mk_so" checked> Buscar só as que faltam (ou com busca de mais de 30 dias)</label>
 <div class="mks"><h3>1. Favorito (só uma vez, ou quando o painel pedir para atualizar)</h3>
 <p class="cn2" style="margin:0">Clique em <b>Copiar código do favorito</b>, clique com o botão direito na barra de favoritos do Chrome (Ctrl+Shift+B mostra a barra), escolha <b>Adicionar página…</b> (ou <b>Editar</b> no favorito que já existe), ponha o nome <b>Preços de mercado NUMA</b> e cole o código no campo do endereço. O mesmo favorito serve para o Mercado Livre e para o SerpApi.</p>
 <div class="row2"><button type="button" id="mk_copy" class="addb" style="background:var(--g)">Copiar código do favorito</button><a id="mk_bm" class="bm" href="#" draggable="true" style="background:#1f7a46">Preços de mercado NUMA</a></div></div>
 <div class="mks"><h3>2. Busca pelo nome no Mercado Livre</h3>
-<p class="cn2" style="margin:0">Clique em <b>Abrir o Mercado Livre</b> e, na aba que abrir, clique no favorito (uns 2 a 3 minutos).</p>
+<p class="cn2" style="margin:0">Clique em <b>Abrir o Mercado Livre</b> e, na aba que abrir, clique no favorito. São uns 2 a 3 segundos por peça: com centenas de peças leva até meia hora. Pode usar outras abas, mas não feche essa. <b>Parar</b> guarda o que já veio e a próxima rodada continua de onde ficou.</p>
 <div class="row2"><button type="button" id="mk_ml" class="addb" style="background:#a84e20">Abrir o Mercado Livre</button><span class="cn2" id="mk_dml"></span></div></div>
 <div class="mks"><h3>3. Busca pela foto no Google Lens</h3>
-<p class="cn2" style="margin:0">Usa o serviço SerpApi. Crie uma conta grátis em <a href="https://serpapi.com/users/sign_up" target="_blank" rel="noopener">serpapi.com</a> (250 buscas por mês; cada rodada gasta uma por peça), copie a chave em <a href="https://serpapi.com/manage-api-key" target="_blank" rel="noopener">Your Private API Key</a> e cole abaixo. Depois clique em <b>Abrir o SerpApi</b> e, na aba que abrir, clique no favorito. Só entram anúncios com preço em reais.</p>
+<p class="cn2" style="margin:0">Usa o serviço SerpApi. Crie uma conta grátis em <a href="https://serpapi.com/users/sign_up" target="_blank" rel="noopener">serpapi.com</a> (plano grátis com limite de buscas por mês; cada peça gasta uma), copie a chave em <a href="https://serpapi.com/manage-api-key" target="_blank" rel="noopener">Your Private API Key</a> e cole abaixo. Depois clique em <b>Abrir o SerpApi</b> e, na aba que abrir, clique no favorito. Só entram anúncios com preço em reais.</p>
 <div class="row2"><input type="text" id="mk_key" class="pwm" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other" placeholder="Chave do SerpApi" aria-label="Chave do SerpApi"><button type="button" id="mk_ksv" class="addb" style="background:#3a3f45">Salvar chave</button></div>
+<label class="cn2" style="display:block;margin:6px 0">Quantas peças nesta rodada: <input type="number" id="mk_lim" min="1" max="1000" step="1" value="100" inputmode="numeric" style="width:90px"></label>
 <div class="row2"><button type="button" id="mk_sp" class="addb" style="background:#a84e20">Abrir o SerpApi</button><span class="cn2" id="mk_dlens"></span></div></div>
 <div class="mks"><h3>4. Revisar</h3>
 <p class="cn2" style="margin:0">No fim de cada busca, clique em <b>Abrir o painel e enviar</b>. Depois revise as fotos: marque <b>Igual</b>, <b>Parecida</b> ou <b>Diferente</b> em cada anúncio. As escolhas ficam guardadas para as próximas buscas.</p>
 <div class="row2"><button type="button" id="rv_start" class="addb" style="background:#1f7a46">Começar a revisão</button><span class="cn2" id="mk_pend"></span></div></div>
+<p class="cn2" id="mk_dica" style="margin:8px 0 0"><b>Mais fácil:</b> faça a busca só no painel do BFS 3D e clique lá em <b>Enviar preços para a NUMA</b>. Aqui você só precisa buscar o que não existe no BFS 3D.</p>
+<div class="mks" id="mk_out" hidden style="display:none"><h3>5. Passar para a NUMA</h3>
+<p class="cn2" style="margin:0">Leva os anúncios e as revisões daqui para o painel da NUMA, só das peças que existem lá. Assim a busca é feita uma vez só. O que você já revisou na NUMA não muda.</p>
+<div class="row2"><button type="button" id="mk_env" class="addb" style="background:#1f7a46">Enviar preços para a NUMA</button></div></div>
 <p class="cn2" id="mk_msg" role="status" style="margin:6px 0 0"></p>
 <details><summary class="cn2">Se algo não funcionar</summary><p class="cn2">Se o favorito disser que não recebeu a lista, clique em <b>Copiar lista</b> e cole na caixa que o favorito mostrar. Se o envio para o painel falhar, use <b>Copiar dados</b> no favorito e cole aqui embaixo.</p><button type="button" id="mk_cpl" class="fb" style="font:inherit;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer">Copiar lista</button><textarea id="mk_t" placeholder="Cole aqui o texto copiado pelo favorito (botão Copiar dados)"></textarea><button type="button" id="mk_ler" class="fb" style="margin-top:6px;font:inherit;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer">Ler dados</button></details>
 <div id="mk_res" class="mkr" role="status"></div>
@@ -610,8 +616,11 @@ const b64e=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.a
 const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 let KEY=null,SALT=null,IT_USED=ITER,TOKEN='';
 const mkKey=async(pw,salt,it)=>{const km=await crypto.subtle.importKey('raw',te.encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:it,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);};
-const seal=async obj=>{const iv=crypto.getRandomValues(new Uint8Array(12));const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},KEY,te.encode(JSON.stringify(obj))));return{v:1,kdf:'PBKDF2-SHA256',it:IT_USED,salt:b64e(SALT),iv:b64e(iv),ct:b64e(ct)};};
-const unseal=async(f,pw)=>{const salt=b64d(f.salt),key=await mkKey(pw,salt,f.it);let pt;try{pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(f.iv)},key,b64d(f.ct));}catch(_){throw new Error('Senha incorreta.');}KEY=key;SALT=salt;IT_USED=f.it;return JSON.parse(td.decode(pt));};
+/* o texto é compactado (gzip) antes de criptografar: z:1 marca isso; arquivos antigos, sem z, continuam abrindo */
+const passa=async(u,T)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(T)).arrayBuffer());
+const abreTxt=async(f,pt)=>JSON.parse(td.decode(f.z?await passa(new Uint8Array(pt),new DecompressionStream('gzip')):pt));
+const seal=async obj=>{const iv=crypto.getRandomValues(new Uint8Array(12));let u=te.encode(JSON.stringify(obj)),z=typeof CompressionStream=='function'&&typeof DecompressionStream=='function';if(z)u=await passa(u,new CompressionStream('gzip'));const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},KEY,u));return{v:1,...(z?{z:1}:{}),kdf:'PBKDF2-SHA256',it:IT_USED,salt:b64e(SALT),iv:b64e(iv),ct:b64e(ct)};};
+const unseal=async(f,pw)=>{const salt=b64d(f.salt),key=await mkKey(pw,salt,f.it);let pt;try{pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(f.iv)},key,b64d(f.ct));}catch(_){throw new Error('Senha incorreta.');}const o=await abreTxt(f,pt);KEY=key;SALT=salt;IT_USED=f.it;return o;};
 const newKey=async pw=>{SALT=crypto.getRandomValues(new Uint8Array(16));IT_USED=ITER;KEY=await mkKey(pw,SALT,ITER);};
 
 /* ===== GitHub ===== */
@@ -630,7 +639,7 @@ async function lerLoja(){try{const r=await fetch(GH+'loja-itens.json?ref='+BR+'&
 /* ===== salvar ===== */
 /* versão do formato das escolhas guardadas: aumentar sempre que o painel passar a guardar um campo novo.
    Uma página mais antiga que os dados já salvos se recusa a gravar (senão apagaria o que ela não conhece). */
-const BUILD=6;
+const BUILD=7;
 const stateObj=()=>({v:2,ver:BUILD,token:TOKEN,ex:S.ex,hid:S.hid,lib:S.lib,auto:S.auto,ok:S.ok,pv:S.pv,mk:S.mk,mkd:S.mkd,mq:S.mq,mr:S.mr,mp:S.mp,mx:S.mx,sk:S.sk,gl:S.gl,fx:S.fx,gp:S.gp,cs:S.cs,ct:S.ct,cn:S.cn,sc:S.sc,sn:S.sn,cores:S.cores,rd:1,man:M.map(({idata,...r})=>r),imp:IMP,P});
 async function doSave(){
  if(ENCSHA){const cur=await ghSha('admin/estado.enc.json');if(cur!==ENCSHA){await juntar();ENCSHA=cur;}}
@@ -646,7 +655,7 @@ function mergeMap(b,l,r){b=b||{};l=l||{};const o={...(r||{})};for(const k of new
 function mergeArr(b,l,r){const m=a=>Object.fromEntries((a||[]).map(x=>[x.id,x])),mm=mergeMap(m(b),m(l),m(r)),vis=new Set(),out=[];for(const x of [...(l||[]),...(r||[])])if(mm[x.id]&&!vis.has(x.id)){vis.add(x.id);out.push(mm[x.id]);}return out;}
 function merge3(b,l,r){const o={...r};for(const k of ['ex','hid','lib','auto','ok','pv','mq','mr','mp','mx','mk','P','gl','fx','gp','cs','ct','cn','sc','sn'])o[k]=mergeMap(b[k],l[k],r[k]);for(const k of ['man','imp'])o[k]=mergeArr(b[k],l[k],r[k]);for(const k of ['mkd','sk','cores'])o[k]=J(b[k])!==J(l[k])?l[k]:r[k];o.v=2;o.token=TOKEN;return o;}
 async function lerRemoto(){const r=await fetch(GH+'admin/estado.enc.json?ref='+BR+'&t='+Date.now(),{headers:{...hd(),Accept:'application/vnd.github.raw+json'},cache:'no-store'});if(!r.ok)throw 0;const f=await r.json();if(f.salt!==b64e(SALT))throw 0;
- const o=JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(f.iv)},KEY,b64d(f.ct))));
+ const o=await abreTxt(f,await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(f.iv)},KEY,b64d(f.ct)));
  if((o.ver||0)>BUILD){const e=new Error('PAGINA_ANTIGA');e.antiga=true;throw e;}
  return o;}
 async function juntar(){let r;try{r=await lerRemoto();}catch(e0){const e=new Error(e0&&e0.antiga?'PAGINA_ANTIGA':'OUTRA_JANELA');e.conflito=true;e.antiga=!!(e0&&e0.antiga);throw e;}
@@ -797,7 +806,11 @@ $('sug_o').addEventListener('click',()=>{
 const termoAuto=x=>{const r=nomeDe(x);if(r&&typeof r.q=='string'&&r.q.trim())return r.q.trim().slice(0,120);return String(x.t||'').replace(/[()\[\]"“”«»]/g,' ').replace(/\s[–—-]\s/g,' ').replace(/\s+/g,' ').trim()+' 3d';};
 const termo=x=>S.mq[x.id]||termoAuto(x);
 const imgLens=x=>{const u=String(x.i||'');if(/^https?:\/\//.test(u))return /bblmw\.com/.test(u)?u.replace(/\?.*$/,'')+'?x-oss-process=image/resize,w_800':u;if(u&&!u.startsWith('data:'))return SITE+u.replace(/\?.*$/,'');return '';};
-const listaMk=()=>V().filter(shopVis).map(x=>({id:x.id,q:termo(x),im:imgLens(x)}));
+/* todas as peças visíveis na vitrine: primeiro as com preço, depois as "Consulte" mais baixadas */
+const visMk=()=>V().filter(naVit).sort((a,b)=>(shopVis(b)-shopVis(a))||((b.dl||b.d||0)-(a.dl||a.d||0)));
+const faltaMk=(x,f)=>{const t=(S.mk[x.id]||{})['e'+f];return !t||Date.now()-new Date(t)>30*864e5;};
+const limLens=()=>Math.max(1,Math.min(1000,Math.floor(+$('mk_lim').value)||100));
+const listaMk=f=>{let L=visMk();if($('mk_so').checked)L=L.filter(x=>faltaMk(x,f));if(f=='lens')return L.filter(imgLens).slice(0,limLens()).map(x=>({id:x.id,q:termo(x),im:imgLens(x)}));return L.map(x=>({id:x.id,q:termo(x)}));};
 const MLRE=/^https:\/\/([a-z0-9-]+\.)*mercadolivre\.com\.br$/;
 const FONTE={ml:'Mercado Livre',lens:'Google Lens'};
 const diasMk=()=>S.mkd?Math.floor((Date.now()-new Date(S.mkd))/864e5):null;
@@ -822,11 +835,14 @@ function statsMk(pid){
  if(!v.length)return{n:0,pend,rev};
  return{m:Math.round(v.reduce((s,n)=>s+n,0)/v.length*100)/100,n:v.length,min:v[0],max:v[v.length-1],rev,pend};
 }
-const pendentes=()=>V().filter(shopVis).filter(x=>statsMk(x.id).pend>0);
+const pendentes=()=>visMk().filter(x=>statsMk(x.id).pend>0);
 
 /* este código vira o favorito: roda na página do Mercado Livre ou do SerpApi e não usa nada de fora dele */
 async function coletorRFS(){
- const PAINEL='https://serpacesar.github.io/rfs3d/admin/',ORIGEM='https://serpacesar.github.io',doc=document,sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ const PAINEL='https://serpacesar.github.io/rfs3d/admin/',ORIGEM='https://serpacesar.github.io',doc=document;
+ /* relógio em segundo plano: com a aba escondida o Chrome atrasa os tempos da página, mas não os de um worker */
+ let W=null,wn=0;const WF={};try{W=new Worker(URL.createObjectURL(new Blob(['onmessage=e=>setTimeout(()=>postMessage(e.data[0]),e.data[1])'],{type:'text/javascript'})));W.onmessage=e=>{const f=WF[e.data];if(f)f();};}catch(_){W=null;}
+ const sleep=ms=>new Promise(r=>{const i=++wn,fim=()=>{delete WF[i];r();};if(W){WF[i]=fim;try{W.postMessage([i,ms]);}catch(_){}}setTimeout(fim,W?ms+1500:ms);});
  const antigo=doc.getElementById('rfs3d-ml');if(antigo)antigo.remove();
  const box=doc.createElement('div');box.id='rfs3d-ml';box.style.cssText='position:fixed;z-index:2147483647;left:50%;top:14px;transform:translateX(-50%);background:#0c1a2c;color:#fff;font:600 15px/1.4 system-ui,sans-serif;padding:14px 18px;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.45);max-width:92vw;text-align:center';
  const msg=doc.createElement('div');box.appendChild(msg);doc.body.appendChild(box);
@@ -841,14 +857,14 @@ async function coletorRFS(){
  for(const src of [window.name,location.hash]){if(pk)break;try{if(/rfs3d=/.test(src||''))pk=lerPk(src);}catch(_){}}
  try{if(/rfs3d=/.test(window.name))window.name='';}catch(_){}
  if((!pk||!Array.isArray(pk.l)||!pk.l.length)&&ml){say('carregando a lista de peças do site…');
-  try{const r=await fetch('https://serpacesar.github.io/rfs3d/loja-itens.json?t='+Date.now());const j=await r.json();pk={l:(j.itens||[]).map(x=>({id:x.id,q:String(x.t||'').replace(/[()\[\]"]/g,' ').replace(/\s+/g,' ').trim()+' 3d'}))};}catch(_){}}
+  try{const r=await fetch('https://serpacesar.github.io/rfs3d/loja-itens.json?t='+Date.now());const j=await r.json();pk={l:[...(j.itens||[]),...(j.consulta||[]).filter(x=>x.v)].map(x=>({id:x.id,q:String(x.t||'').replace(/[()\[\]"]/g,' ').replace(/\s+/g,' ').trim()+' 3d'}))};}catch(_){}}
  if(!pk||!Array.isArray(pk.l)||!pk.l.length||(sp&&!pk.k)){
   say('não recebi a lista de peças'+(sp?' com a chave do SerpApi':'')+'. No painel, em Preços de mercado > Se algo não funcionar, clique em Copiar lista e cole aqui:');
   const ta=doc.createElement('textarea');ta.style.cssText='display:block;width:80vw;max-width:640px;height:80px;margin:10px auto 0;color:#000;background:#fff';box.appendChild(ta);
   const ok=btn('Começar','#2f6fc0');fechar();
   pk=await new Promise(res=>{ok.onclick=()=>{try{const o=lerPk(ta.value);if(Array.isArray(o.l)&&o.l.length&&(!sp||o.k))res(o);else say('essa lista não serve'+(sp?' (falta a chave do SerpApi; salve a chave no painel)':'')+'.');}catch(_){say('não reconheci a lista. Copie de novo no painel.');}};});
   limpar();}
- const lista=pk.l;
+ const lista=sp&&Array.isArray(pk.ll)?pk.ll:pk.l;
  const sa=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const STOP=new Set('para com sem de da do das dos em no na nos nas um uma e o a os as por the and for with of 3d impressao impresso impressa impressora'.split(' '));
  const kws=q=>[...new Set(sa(q).split(/[^a-z0-9]+/).filter(w=>w.length>=3&&!STOP.has(w)))];
@@ -867,22 +883,28 @@ async function coletorRFS(){
    const img=c.querySelector('img'),pic=((img&&(img.getAttribute('data-src')||img.getAttribute('src')))||'').match(/D_(?:Q_)?NP_(?:2X_)?([\w-]+?)-[A-Z]\.\w+$/);
    if(ti&&v>0)L.push({k:ti,t:ti,v,p:pic?pic[1]:''});}
   return L;};
- const itens={};let falhas=0,vazias=0,parar=false,country=true;
+ const itens={};let falhas=0,vazias=0,parar=false,country=true,seg=0,pausas=0,fimMsg='';let fila=lista;const resta=i=>{const m=Math.ceil((fila.length-i)*(ml?2.6:3)/60);return m>1?' · faltam uns '+m+' min':'';};
+ const sai=ev=>{ev.preventDefault();ev.returnValue='';};window.addEventListener('beforeunload',sai);
  const stop=btn('Parar','#7a2a1a');stop.onclick=()=>{parar=true;stop.remove();};
- for(let i=0;i<lista.length&&!parar;i++){const it=lista[i];
-  if(ml){say('Mercado Livre: '+(i+1)+' de '+lista.length+': '+it.q);
+ /* duas voltas: a segunda só com as que não carregaram */
+ for(let volta=0;volta<2&&!parar&&!fimMsg;volta++){fila=lista.filter(x=>!itens[x.id]);if(!fila.length)break;falhas=0;seg=0;
+ for(let i=0;i<fila.length&&!parar;i++){const it=fila[i],f0=falhas;
+  if(ml){say('Mercado Livre: '+(i+1)+' de '+fila.length+resta(i)+': '+it.q);
    const url='https://lista.mercadolivre.com.br/'+slug(it.q);
    try{const r=await fetch(url,{credentials:'include'});const html=await r.text();const d=new DOMParser().parseFromString(html,'text/html');const ads=anuncios(html,d);
-    if(!ads.length){if(/optimizedResponse|Nenhum an[uú]ncio|N[aã]o h[aá] an[uú]ncios|n[aã]o encontramos/i.test(html))itens[it.id]={q:it.q,u:url,c:[]};else{falhas++;vazias++;if(vazias>=4&&!Object.keys(itens).length){say('o Mercado Livre não devolveu resultados. Faça login ou resolva a verificação na página e clique no favorito de novo.');limpar();fechar();return;}}}
+    if(!ads.length){if(/optimizedResponse|Nenhum an[uú]ncio|N[aã]o h[aá] an[uú]ncios|n[aã]o encontramos/i.test(html))itens[it.id]={q:it.q,u:url,c:[]};else{falhas++;vazias++;if(vazias>=4&&!Object.keys(itens).length){window.removeEventListener('beforeunload',sai);limpar();say('o Mercado Livre não devolveu resultados. Faça login ou resolva a verificação na página e clique no favorito de novo.');fechar();return;}}}
     else{vazias=0;const K=kws(it.q),need=Math.min(2,K.length)||1,vistos=new Set(),C=[];
      for(const a of ads){const t=sa(a.t);if(!t||vistos.has(a.k)||DIGITAL.test(t))continue;vistos.add(a.k);C.push({k:a.k,t:a.t.slice(0,100),v:a.v,p:a.p,r:K.filter(w=>t.includes(w)).length>=need?1:0});}
      C.sort((a,b)=>b.r-a.r);itens[it.id]={q:it.q,u:url,c:C.slice(0,12)};}
    }catch(_){falhas++;}
+   /* 5 falhas seguidas: o site está segurando os acessos. Espera, volta às 5 e tenta de novo; na terceira vez, para e guarda o que já veio */
+   seg=falhas>f0?seg+1:0;if(!seg&&pausas&&i%40==0)pausas=0;
+   if(seg>=5){if(pausas>=2){fimMsg='o Mercado Livre parou de responder.';break;}pausas++;for(let t=90*pausas;t>0&&!parar;t--){say('o Mercado Livre está segurando os acessos. Volto a tentar em '+t+' s…');await sleep(1000);}falhas-=5;i-=5;seg=0;}
    await sleep(1200+Math.random()*900);}
   else{if(!it.im){itens[it.id]={c:[]};continue;}
-   say('Google Lens: '+(i+1)+' de '+lista.length+': '+it.q.replace(/ 3d$/,''));
+   say('Google Lens: '+(i+1)+' de '+fila.length+resta(i)+': '+it.q.replace(/ 3d$/,''));
    try{let j;for(let t=0;t<2;t++){const r=await fetch('/search.json?engine=google_lens&hl=pt-BR'+(country?'&country=br':'')+'&url='+encodeURIComponent(it.im)+'&api_key='+encodeURIComponent(pk.k));j=await r.json();if(j&&j.error&&/country/i.test(j.error)&&country){country=false;continue;}break;}
-    if(j.error){if(/api key|invalid|account|plan|run out|limit/i.test(j.error)){say('o SerpApi recusou: '+j.error);limpar();fechar();return;}
+    if(j.error){if(/api key|invalid|account|plan|run out|limit/i.test(j.error)){fimMsg='o SerpApi parou: '+j.error;break;}
      if(/hasn.t returned any results|no results/i.test(j.error))itens[it.id]={c:[]};else falhas++;}
     else{const vistos=new Set(),C=[];
      for(const x of [...(j.exact_matches||[]),...(j.visual_matches||[])]){const pr=x.price||{},v=+pr.extracted_value,cur=String(pr.currency||'')+' '+String(pr.value||'');
@@ -892,10 +914,11 @@ async function coletorRFS(){
      itens[it.id]={c:C};}
    }catch(_){falhas++;}
    await sleep(400);}
- }
- stop.remove();
- const fonte=ml?'ml':'lens',com=Object.values(itens).filter(x=>x.c&&x.c.length).length,dados={rfs3d:'mercado',v:2,fonte,em:new Date().toISOString(),total:lista.length,falhas,itens};
- say('pronto: '+com+' de '+lista.length+' peças com anúncios encontrados'+(falhas?' ('+falhas+' não carregaram)':'')+'. Envie para o painel e revise as fotos.');
+ }}
+ stop.remove();window.removeEventListener('beforeunload',sai);if(W)try{W.terminate();}catch(_){}
+ if(!Object.keys(itens).length){say((fimMsg||'nada foi buscado.')+' Tente de novo mais tarde.');fechar();return;}
+ const feitas=Object.keys(itens).length,fonte=ml?'ml':'lens',com=Object.values(itens).filter(x=>x.c&&x.c.length).length,dados={rfs3d:'mercado',v:2,fonte,em:new Date().toISOString(),total:lista.length,falhas,itens};
+ say((fimMsg?fimMsg+' O que já veio está guardado: ':'pronto: ')+feitas+' de '+lista.length+' peças buscadas, '+com+' com anúncios'+(falhas?' ('+falhas+' não carregaram)':'')+'. Envie para o painel'+(feitas<lista.length?'; as que faltaram entram na próxima rodada.':'.'));
  const abrir=btn('Abrir o painel e enviar','#2f6fc0'),copiar=btn('Copiar dados','#1f7a46');fechar();
  let enviado=false;
  abrir.onclick=()=>{const ouvir=ev=>{if(ev.origin!==ORIGEM||!ev.data)return;if(ev.data.rfs3d==='pronto'&&ev.source)ev.source.postMessage(dados,ORIGEM);if(ev.data.rfs3d==='recebido'&&!enviado){enviado=true;say('dados recebidos pelo painel. Continue lá.');}};
@@ -907,32 +930,46 @@ async function coletorRFS(){
 const mkm=$('mkm'),mkbm=$('mk_bm');let PENDMK=null;
 mkbm.href='javascript:void(('+encodeURIComponent(coletorRFS.toString().replaceAll('https://serpacesar.github.io/rfs3d/',SITE).replaceAll('https://serpacesar.github.io',location.origin))+')())';
 mkbm.addEventListener('click',ev=>{ev.preventDefault();$('mk_msg').textContent='Esse botão não funciona aqui no painel: arraste para a barra de favoritos ou use Copiar código do favorito.';});
-const mkInfo=()=>{const L=listaMk(),d=f=>{let t='';for(const x of L){const m=S.mk[x.id];if(m&&m['e'+f]&&m['e'+f]>t)t=m['e'+f];}return t?'Última busca: '+dataBR(t)+'.':'Ainda não buscado.';};
- $('mk_n').textContent=L.length;$('mk_dml').textContent=d('ml');$('mk_dlens').textContent=d('lens');$('mk_key').value=S.sk||'';
- const P=pendentes().length;$('mk_pend').textContent=P?P+' peça'+(P==1?'':'s')+' com anúncios novos para revisar.':'Nada novo para revisar.';$('rv_start').disabled=!P;};
+const mkInfo=()=>{const A=visMk(),d=(f,mm)=>{const n=A.filter(x=>faltaMk(x,f)).length,L=listaMk(f).length;let t='';for(const x of A){const v=(S.mk[x.id]||{})['e'+f];if(v&&v>t)t=v;}
+  return (n?`Faltam ${n} de ${A.length}.`:'Todas buscadas nos últimos 30 dias.')+(L?` Esta rodada: ${L} peça${L==1?'':'s'}${mm?`, uns ${Math.max(1,Math.round(L*mm/60))} min`:''}.`:'')+(t?` Última busca: ${dataBR(t)}.`:'');};
+ $('mk_n').textContent=A.length;$('mk_dml').textContent=d('ml',2.6);$('mk_dlens').textContent=d('lens',3);if(document.activeElement!==$('mk_key'))$('mk_key').value=S.sk||'';
+ const P=pendentes().length;$('mk_pend').textContent=P?P+' peça'+(P==1?'':'s')+' com anúncios novos para revisar (as com preço vêm primeiro). Sem revisar, a média é automática.':'Nada novo para revisar.';$('rv_start').disabled=!P;$('mk_env').disabled=!A.some(x=>S.mk[x.id]);};
+$('mk_so').addEventListener('change',mkInfo);$('mk_lim').addEventListener('input',mkInfo);
 const abrirMk=()=>{mkInfo();mkm.hidden=false;};
 $('mk_abrir').addEventListener('click',()=>{abrirMk();if(PENDMK)aplicarMk(PENDMK);});
 $('mk_can').addEventListener('click',()=>{mkm.hidden=true;if(location.hash=='#mercado')history.replaceState(null,'',location.pathname);});
 mkm.addEventListener('click',ev=>{if(ev.target===mkm)mkm.hidden=true;});
 $('mk_copy').addEventListener('click',async()=>{const c=mkbm.getAttribute('href'),m=$('mk_msg');try{await navigator.clipboard.writeText(c);m.textContent='Código copiado. Agora crie (ou edite) o favorito e cole no campo do endereço.';}catch(_){m.textContent='Não consegui copiar sozinho. Arraste o botão verde para a barra de favoritos.';}});
 $('mk_ksv').addEventListener('click',()=>{const k=$('mk_key').value.trim();if(k&&!/^[A-Za-z0-9]{20,100}$/.test(k)){$('mk_msg').textContent='Essa chave não parece certa. Copie de novo em serpapi.com > Your Private API Key.';return;}S.sk=k;touch();$('mk_msg').textContent=k?'Chave do SerpApi salva (criptografada).':'Chave do SerpApi apagada.';});
-const pacote=comChave=>'rfs3d='+encodeURIComponent(JSON.stringify(comChave&&S.sk?{l:listaMk(),k:S.sk}:{l:listaMk()}));
-$('mk_ml').addEventListener('click',()=>{if(!listaMk().length){$('mk_msg').textContent='Nenhuma peça no site para pesquisar.';return;}
- const p=pacote(false);window.open('https://lista.mercadolivre.com.br/impressao-3d#'+p,p);
+const pacote=(l,k,ll)=>'rfs3d='+encodeURIComponent(JSON.stringify({l,...(k?{k}:{}),...(ll?{ll}:{})})),NADA='Todas as peças já foram buscadas nos últimos 30 dias. Para buscar de novo, desmarque "Buscar só as que faltam".';
+$('mk_ml').addEventListener('click',()=>{const L=listaMk('ml');if(!L.length){$('mk_msg').textContent=NADA;return;}
+ const p=pacote(L);window.open('https://lista.mercadolivre.com.br/impressao-3d#'+p,p);
  $('mk_msg').textContent='Mercado Livre aberto em outra aba. Clique lá no favorito Preços de mercado NUMA.';});
-$('mk_sp').addEventListener('click',()=>{if(!S.sk){$('mk_msg').textContent='Cole e salve a chave do SerpApi primeiro.';$('mk_key').focus();return;}if(!listaMk().length){$('mk_msg').textContent='Nenhuma peça no site para pesquisar.';return;}
- window.open('https://serpapi.com/',pacote(true));
- $('mk_msg').textContent='SerpApi aberto em outra aba. Clique lá no favorito Preços de mercado NUMA (leva uns 3 a 5 minutos).';});
-$('mk_cpl').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(pacote(true));$('mk_msg').textContent='Lista copiada'+(S.sk?' (com a chave do SerpApi)':'')+'. Cole na caixa que o favorito mostrar.';}catch(_){$('mk_msg').textContent='Não consegui copiar.';}});
+$('mk_sp').addEventListener('click',()=>{if(!S.sk){$('mk_msg').textContent='Cole e salve a chave do SerpApi primeiro.';$('mk_key').focus();return;}const L=listaMk('lens');if(!L.length){$('mk_msg').textContent=NADA;return;}
+ window.open('https://serpapi.com/',pacote(L,S.sk));
+ $('mk_msg').textContent='SerpApi aberto em outra aba. Clique lá no favorito Preços de mercado NUMA.';});
+$('mk_cpl').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(pacote(listaMk('ml'),S.sk,listaMk('lens')));$('mk_msg').textContent='Lista copiada'+(S.sk?' (com a chave do SerpApi)':'')+'. Cole na caixa que o favorito mostrar.';}catch(_){$('mk_msg').textContent='Não consegui copiar.';}});
 function aplicarMk(o){
  const res=$('mk_res');
- if(!o||o.rfs3d!=='mercado'||!o.itens||typeof o.itens!='object'){res.innerHTML='<p class="ferr">Não reconheci esses dados. Use o favorito Preços de mercado NUMA e depois Copiar dados.</p>';return;}
+ if(!o||typeof o!='object'||!Object.values(o).includes('mercado')||!o.itens||typeof o.itens!='object'){res.innerHTML='<p class="ferr">Não reconheci esses dados. Use o favorito Preços de mercado NUMA e depois Copiar dados.</p>';return;}
  if(o.v!==2){PENDMK=null;res.innerHTML='<p class="ferr">Esses dados vieram da versão antiga do favorito. Atualize o favorito (passo 1: Copiar código do favorito e colar no favorito que já existe) e rode a busca de novo.</p>';return;}
- const f=o.fonte=='lens'?'lens':'ml',str=(v,n)=>String(v??'').slice(0,n),http=u=>/^https?:\/\//i.test(String(u||''))?String(u).slice(0,600):'',num=v=>{v=+v;return isFinite(v)&&v>0?Math.round(v*100)/100:0;};
- const em=isNaN(new Date(o.em))?new Date().toISOString():o.em;let com=0,sem=0;
- for(const [id,r] of Object.entries(o.itens)){if(!/^[\w-]{1,40}$/.test(id)||!r)continue;
-  const C=(Array.isArray(r.c)?r.c:[]).slice(0,16).map(c=>f=='ml'?{k:str(c.k,300),t:str(c.t,120),v:num(c.v),p:/^[\w-]{5,80}$/.test(c.p||'')?c.p:'',r:c.r?1:0}:{k:str(c.k,300),t:str(c.t,120),v:num(c.v),im:http(c.im),l:http(c.l),f:str(c.f,60)}).filter(c=>c.k&&c.v>0);
-  const m=S.mk[id]||{};m[f]=C;m['e'+f]=em;if(f=='ml'){if(MLRE.test(String(r.u||'').replace(/^(https:\/\/[^/]+).*$/,'$1')))m.u=String(r.u).slice(0,300);m.q=str(r.q,120);}
+ const str=(v,n)=>String(v??'').slice(0,n),http=u=>/^https?:\/\//i.test(String(u||''))?String(u).slice(0,600):'',num=v=>{v=+v;return isFinite(v)&&v>0?Math.round(v*100)/100:0;},data=d=>typeof d=='string'&&!isNaN(new Date(d))?d:'';
+ const umC=(f,c)=>f=='ml'?{k:str(c.k,300),t:str(c.t,120),v:num(c.v),p:/^[\w-]{5,80}$/.test(c.p||'')?c.p:'',r:c.r?1:0}:{k:str(c.k,300),t:str(c.t,120),v:num(c.v),im:http(c.im),l:http(c.l),f:str(c.f,60)};
+ const limC=(f,L)=>(Array.isArray(L)?L:[]).slice(0,16).filter(c=>c&&typeof c=='object').map(c=>umC(f,c)).filter(c=>c.k&&c.v>0);
+ const urlML=u=>MLRE.test(String(u||'').replace(/^(https:\/\/[^/]+).*$/,'$1'))?String(u).slice(0,300):'';
+ const tem=new Set(ALL().map(x=>x.id)),ids=Object.entries(o.itens).filter(([id,r])=>/^[\w-]{1,40}$/.test(id)&&tem.has(id)&&r&&typeof r=='object');
+ /* veio do painel da outra loja: anúncios das duas buscas + revisões; vale o mais novo, e a revisão feita aqui não muda */
+ if(o.tr){let n=0,rv=0,mais=S.mkd||'';
+  for(const [id,r] of ids){const m={...(S.mk[id]||{})};let mudou=false;
+   for(const f of ['ml','lens']){const t=data(r['e'+f]);if(!t||(m['e'+f]&&m['e'+f]>=t))continue;m[f]=limC(f,r[f]);m['e'+f]=t;mudou=true;if(t>mais)mais=t;if(f=='ml'){const u=urlML(r.u);if(u)m.u=u;m.q=str(r.q,120);}}
+   if(mudou){S.mk[id]=m;n++;}
+   if(!S.mr[id]&&!S.mp[id]&&!S.mx[id]){let q=false;
+    for(const k of ['mr','mp']){const R={};for(const c of Object.values(r[k]||{}).slice(0,40)){if(!c||typeof c!='object')continue;const f=c.s=='ml'?'ml':'lens',z=umC(f,c);if(z.k&&z.v>0)R[z.k]={...z,s:f};}if(Object.keys(R).length){S[k][id]=R;q=true;}}
+    const X={};for(const k of Object.keys(r.mx||{}).slice(0,60))X[str(k,300)]=1;if(Object.keys(X).length){S.mx[id]=X;q=true;}if(q)rv++;}}
+  S.mkd=mais;PENDMK=null;refresh();mkInfo();
+  res.innerHTML=`<p><b>Recebido da outra loja:</b> preços de ${n} peça${n==1?'':'s'}${rv?` e revisões de ${rv}`:''}.${n||rv?'':' Aqui já estava tudo igual ou mais novo.'}</p>`;return;}
+ const f=o.fonte=='lens'?'lens':'ml',em=data(o.em)||new Date().toISOString();let com=0,sem=0;
+ for(const [id,r] of ids){const C=limC(f,r.c),m=S.mk[id]||{};m[f]=C;m['e'+f]=em;if(f=='ml'){const u=urlML(r.u);if(u)m.u=u;m.q=str(r.q,120);}
   S.mk[id]=m;if(C.length)com++;else sem++;}
  S.mkd=em;PENDMK=null;refresh();mkInfo();
  const P=pendentes().length;
@@ -940,10 +977,21 @@ function aplicarMk(o){
 }
 $('mk_ler').addEventListener('click',()=>{try{aplicarMk(JSON.parse($('mk_t').value));$('mk_t').value='';}catch(_){aplicarMk(null);}});
 const RECEB=new Set();
-window.addEventListener('message',ev=>{if(!(MLRE.test(ev.origin)||ev.origin==='https://serpapi.com')||!ev.data||ev.data.rfs3d!=='mercado')return;
+const LOJAS=['https://serpacesar.github.io'];
+window.addEventListener('message',ev=>{if(!(MLRE.test(ev.origin)||ev.origin==='https://serpapi.com'||(LOJAS.includes(ev.origin)&&ev.source!==window))||!ev.data||ev.data.rfs3d!=='mercado')return;
  try{ev.source&&ev.source.postMessage({rfs3d:'recebido'},ev.origin);}catch(_){}
- const id=ev.data.fonte+'|'+ev.data.em;if(RECEB.has(id))return;RECEB.add(id);
+ const id=(ev.data.tr?'tr':ev.data.fonte)+'|'+ev.data.em;if(RECEB.has(id))return;RECEB.add(id);
  PENDMK=ev.data;if(!$('app').hidden){abrirMk();aplicarMk(PENDMK);}});
+
+/* enviar para o painel da NUMA (outra origem): abre o painel de lá e repete a mensagem até ele confirmar */
+const NUMA='https://numacasaeafeto.com.br',NK='rf'+'s3d';
+$('mk_env').addEventListener('click',()=>{const itens={},m=$('mk_msg');for(const x of visMk()){const k=S.mk[x.id];if(!k)continue;const r={...k};for(const a of ['mr','mp','mx'])if(S[a][x.id])r[a]=S[a][x.id];itens[x.id]=r;}
+ const N=Object.keys(itens).length,dados={[NK]:'mercado',v:2,tr:1,em:new Date().toISOString(),itens},w=window.open(NUMA+'/admin/#mercado','numa-painel');
+ if(!w){m.textContent='O navegador bloqueou a nova aba. Libere pop-ups para o painel e clique de novo.';return;}
+ m.textContent='Enviando para o painel da NUMA… Digite a senha lá, se ele pedir.';let ok=false,n=0;
+ const ouvir=ev=>{if(ev.origin!==NUMA||!ev.data)return;if(ev.data[NK]==='recebido'&&!ok){ok=true;window.removeEventListener('message',ouvir);clearInterval(t);m.textContent='A NUMA recebeu os preços ('+N+' peças enviadas; ficam só as que existem lá). Confira na aba que abriu.';}};
+ window.addEventListener('message',ouvir);
+ const t=setInterval(()=>{if(++n>120){clearInterval(t);window.removeEventListener('message',ouvir);m.textContent='A NUMA não confirmou. Abra o painel de lá, recarregue a página e tente de novo.';return;}try{w.postMessage(dados,NUMA);}catch(_){}},1500);});
 
 /* ===== revisão por fotos ===== */
 const revm=$('revm');let RV=null,RVL=[];
