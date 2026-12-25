@@ -286,6 +286,47 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 .gbox .pri{font:inherit;font-weight:700;min-height:48px;border-radius:10px;border:0;background:var(--g);color:#fff;cursor:pointer}
 .gbox .pri:disabled{opacity:.6;cursor:wait}
 .gbox .ferr{margin:0}
+/* os números do rodapé do cartão usam a mesma classe (.ft) dos quadros de fotos: aqui voltam a ser uma linha */
+.card .bd .ft{display:flex;flex-direction:row;overflow:visible;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding-top:9px;margin-top:4px}
+.ds{overflow-wrap:anywhere}
+/* ===== painel na horizontal (computador): uma peça por linha. Celular e tablet continuam em cartões ===== */
+@media (min-width:1080px){
+.w{max-width:1680px}
+header{padding:14px 20px}
+header>.w{display:flex;align-items:center;justify-content:space-between;gap:20px 36px;flex-wrap:wrap}
+header .brand{margin:0;gap:16px}header .brand img{height:70px}header .brand h1{font-size:34px}header .brand p{font-size:14px;margin-top:2px}
+header .stats{margin:0;gap:26px}header .stats b{font-size:22px}header .stats span{font-size:12.5px}
+main{padding-block:14px}
+main .grid{grid-template-columns:minmax(0,1fr);gap:12px}
+main .card{display:grid;grid-template-columns:minmax(0,1fr) 470px 340px;grid-template-areas:"s s s" "a p c" "u p c" "r p c";grid-template-rows:auto auto auto 1fr;align-items:start}
+main .card:hover{box-shadow:0 4px 14px rgba(0,0,0,.1)}
+main .card>.selb{grid-area:s}
+main .card>a,main .card>div[style]{grid-area:a;flex-direction:row!important;align-items:flex-start}
+main .card .img{flex:none;width:clamp(150px,13vw,240px);margin:12px 0 12px 12px;border-radius:10px}
+main .card .bd{padding:12px 16px;gap:5px}
+main .card h3{font-size:18px}
+main .card .ds{flex:none;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+main .card>.aut{grid-area:u;padding:0 16px 10px 12px}
+main .card>.rvw{grid-area:r;padding:8px 16px 10px 12px;border-top:0}
+main .card>.pz{grid-area:p;margin:12px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(3,minmax(30px,auto)) auto;grid-auto-flow:column;gap:3px 22px;align-items:center}
+main .card>.pz .pzn{align-self:start}main .card>.pz .pzl{gap:6px;font-size:12.5px}main .card>.pz .pzv,main .card>.pz .pzm{border-top:0;padding-top:0}
+main .card>.act{grid-area:c;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+main .card>.act button,main .card>.act .lnr>*{min-height:38px;font-size:13px;line-height:1.2;padding:4px 8px}
+main .card>.act .ctl{flex-direction:column;align-items:stretch;gap:3px;font-size:12px}main .card>.act .ctl select{min-height:36px;flex:none}
+main .card>.act .lnr{grid-column:1/-1;gap:7px}
+main .card>.act>:last-child:nth-child(even){grid-column:auto}
+/* revisão dos anúncios: a sua peça fica parada à esquerda, os anúncios rolam à direita */
+#revm{padding:16px}
+#revm .frm.rev{max-width:1640px;display:grid;grid-template-columns:320px minmax(0,1fr);grid-template-areas:"h g" "f g";grid-template-rows:minmax(0,1fr) auto;gap:14px 22px;height:calc(100vh - 32px);padding:18px}
+#revm .rvh{grid-area:h;flex-direction:column;margin:0;overflow:auto;gap:12px}
+#revm .rvh img{width:100%;height:auto;aspect-ratio:4/3}
+#revm .rvg{grid-area:g;max-height:none;grid-auto-rows:max-content;align-content:start;grid-template-columns:repeat(auto-fill,minmax(196px,1fr))}
+#revm .rvt img{aspect-ratio:4/3}
+#revm .fa{grid-area:f;margin:0;flex-direction:column-reverse}#revm .fa button{width:100%}
+#parm .frm.rev{max-width:1500px}
+}
+@media (min-width:1080px) and (max-width:1279px){main .card{grid-template-columns:minmax(0,1fr) 260px 300px}main .card .img{width:150px}main .card>.pz{display:flex;align-items:stretch}}
+@media (min-width:1080px) and (max-width:1535px){main .card .src{font-size:0;gap:0;padding:4px 6px}}
 
 /* ===== identidade NUMA ===== */
 body{font-family:Montserrat,system-ui,sans-serif;font-size:15.5px}h1,.brand h1,.frm h2,.gbox h1{font-family:'Cormorant Garamond','Playfair Display',Georgia,serif;font-weight:600}header{background:var(--gd)}.gate{background:light-dark(#e9d7be,#1b1610)}.brand h1{letter-spacing:0;font-size:clamp(36px,5vw,56px)}.brand img{filter:none}.card,.frm{border-radius:6px}.topb a{color:light-dark(#8f421a,#e3a27c)}
