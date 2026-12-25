@@ -385,7 +385,7 @@ body{font-family:Montserrat,system-ui,sans-serif;font-size:15.5px}h1,.brand h1,.
 <p class="cn2" style="margin:0">Clique em <b>Copiar código do favorito</b>, clique com o botão direito na barra de favoritos do Chrome (Ctrl+Shift+B mostra a barra), escolha <b>Adicionar página…</b> (ou <b>Editar</b> no favorito que já existe), ponha o nome <b>Preços de mercado NUMA</b> e cole o código no campo do endereço. O mesmo favorito serve para o Mercado Livre e para o SerpApi.</p>
 <div class="row2"><button type="button" id="mk_copy" class="addb" style="background:var(--g)">Copiar código do favorito</button><a id="mk_bm" class="bm" href="#" draggable="true" style="background:#1f7a46">Preços de mercado NUMA</a></div></div>
 <div class="mks"><h3>2. Busca pelo nome no Mercado Livre</h3>
-<p class="cn2" style="margin:0">Clique em <b>Abrir o Mercado Livre</b> e, na aba que abrir, clique no favorito. São uns 2 a 3 segundos por peça: com centenas de peças leva até meia hora. Pode usar outras abas, mas não feche essa. <b>Parar</b> guarda o que já veio e a próxima rodada continua de onde ficou.</p>
+<p class="cn2" style="margin:0">Clique em <b>Abrir o Mercado Livre</b> e, na aba que abrir, clique no favorito. São uns 5 segundos por peça: 100 peças levam uns 9 minutos, e 700, cerca de 1 hora. Pode usar outras abas, mas não feche essa. <b>Parar</b> guarda o que já veio e a próxima rodada continua de onde ficou.</p>
 <div class="row2"><button type="button" id="mk_ml" class="addb" style="background:#a84e20">Abrir o Mercado Livre</button><span class="cn2" id="mk_dml"></span></div></div>
 <div class="mks"><h3>3. Busca pela foto no Google Lens</h3>
 <p class="cn2" style="margin:0">Usa o serviço SerpApi. Crie uma conta grátis em <a href="https://serpapi.com/users/sign_up" target="_blank" rel="noopener">serpapi.com</a> (plano grátis com limite de buscas por mês; cada peça gasta uma), copie a chave em <a href="https://serpapi.com/manage-api-key" target="_blank" rel="noopener">Your Private API Key</a> e cole abaixo. Depois clique em <b>Abrir o SerpApi</b> e, na aba que abrir, clique no favorito. Só entram anúncios com preço em reais.</p>
@@ -883,7 +883,7 @@ async function coletorRFS(){
    const img=c.querySelector('img'),pic=((img&&(img.getAttribute('data-src')||img.getAttribute('src')))||'').match(/D_(?:Q_)?NP_(?:2X_)?([\w-]+?)-[A-Z]\.\w+$/);
    if(ti&&v>0)L.push({k:ti,t:ti,v,p:pic?pic[1]:''});}
   return L;};
- const itens={};let falhas=0,vazias=0,parar=false,country=true,seg=0,pausas=0,fimMsg='';let fila=lista;const resta=i=>{const m=Math.ceil((fila.length-i)*(ml?2.6:3)/60);return m>1?' · faltam uns '+m+' min':'';};
+ const itens={};let falhas=0,vazias=0,parar=false,country=true,seg=0,pausas=0,fimMsg='';let fila=lista;const resta=i=>{const m=Math.ceil((fila.length-i)*(ml?5.1:3)/60);return m>1?' · faltam uns '+m+' min':'';};
  const sai=ev=>{ev.preventDefault();ev.returnValue='';};window.addEventListener('beforeunload',sai);
  const stop=btn('Parar','#7a2a1a');stop.onclick=()=>{parar=true;stop.remove();};
  /* duas voltas: a segunda só com as que não carregaram */
@@ -932,7 +932,7 @@ mkbm.href='javascript:void(('+encodeURIComponent(coletorRFS.toString().replaceAl
 mkbm.addEventListener('click',ev=>{ev.preventDefault();$('mk_msg').textContent='Esse botão não funciona aqui no painel: arraste para a barra de favoritos ou use Copiar código do favorito.';});
 const mkInfo=()=>{const A=visMk(),d=(f,mm)=>{const n=A.filter(x=>faltaMk(x,f)).length,L=listaMk(f).length;let t='';for(const x of A){const v=(S.mk[x.id]||{})['e'+f];if(v&&v>t)t=v;}
   return (n?`Faltam ${n} de ${A.length}.`:'Todas buscadas nos últimos 30 dias.')+(L?` Esta rodada: ${L} peça${L==1?'':'s'}${mm?`, uns ${Math.max(1,Math.round(L*mm/60))} min`:''}.`:'')+(t?` Última busca: ${dataBR(t)}.`:'');};
- $('mk_n').textContent=A.length;$('mk_dml').textContent=d('ml',2.6);$('mk_dlens').textContent=d('lens',3);if(document.activeElement!==$('mk_key'))$('mk_key').value=S.sk||'';
+ $('mk_n').textContent=A.length;$('mk_dml').textContent=d('ml',5.1);$('mk_dlens').textContent=d('lens',3);if(document.activeElement!==$('mk_key'))$('mk_key').value=S.sk||'';
  const P=pendentes().length;$('mk_pend').textContent=P?P+' peça'+(P==1?'':'s')+' com anúncios novos para revisar (as com preço vêm primeiro). Sem revisar, a média é automática.':'Nada novo para revisar.';$('rv_start').disabled=!P;$('mk_env').disabled=!A.some(x=>S.mk[x.id]);};
 $('mk_so').addEventListener('change',mkInfo);$('mk_lim').addEventListener('input',mkInfo);
 const abrirMk=()=>{mkInfo();mkm.hidden=false;};
