@@ -380,7 +380,7 @@ body{font-family:Montserrat,system-ui,sans-serif;font-size:15.5px}h1,.brand h1,.
 <select id="vf" aria-label="Visibilidade no site"><option value="">No site e fora do site</option><option value="v">Só no site</option><option value="h">Só ocultos</option><option value="s">Só sob consulta (sem preço)</option><option value="o">Só fora do site (só por link)</option><option value="c">Sugeridos para ocultar</option><option value="n">Sem nome revisado</option><option value="f">Fotos para revisar</option></select></div>
 </div></div>
 <section class="w cfg"><details id="cfgd"><summary>Parâmetros de preço <span id="cfgs"></span></summary>
-<div class="cg" id="cg"></div><p class="cn2">Fórmula da sua calculadora: filamento + seu tempo (valor da hora × horas de impressão) + energia + desgaste + acabamento + pintura + embalagem = custo; preço calculado = custo × (1 + margem). Em cada peça, o campo <b>Sugestão de venda</b> começa com o preço calculado; se você otimizar a impressão e quiser cobrar outro valor, digite ali (vale ao sair do campo ou apertar Enter). É esse valor que vai para o site. <b>Preço médio no mercado</b> vem da pesquisa no Mercado Livre (botão <b>Preços de mercado</b>). Ao mudar um valor, todos os preços calculados se atualizam (as sugestões que você ajustou à mão ficam como estão) e ficam salvos no painel (criptografados).</p>
+<div class="cg" id="cg"></div><p class="cn2">Fórmula da sua calculadora: filamento + seu tempo (valor da hora × horas de impressão) + energia + desgaste + acabamento + pintura + embalagem = custo; preço calculado = custo × (1 + margem). Em cada peça, o campo <b>Sugestão de venda</b> começa com o preço calculado arredondado: tira os centavos e desconta R$ 0,10 (R$ 93,40 vira R$ 92,90); se você otimizar a impressão e quiser cobrar outro valor, digite ali (vale ao sair do campo ou apertar Enter). É esse valor que vai para o site. <b>Preço médio no mercado</b> vem da pesquisa no Mercado Livre (botão <b>Preços de mercado</b>). Ao mudar um valor, todos os preços calculados se atualizam (as sugestões que você ajustou à mão ficam como estão) e ficam salvos no painel (criptografados).</p>
 <button type="button" id="rst">Voltar aos valores padrão</button></details>
 <details id="escd" style="margin-top:10px"><summary>Vitrine, cópia de segurança e segurança <span id="escs"></span></summary>
 <p class="cn2">Tudo o que você faz aqui é gravado sozinho no repositório e a vitrine atualiza em cerca de 1 minuto. <b>Ocultar</b> tira a peça do site, mas ela continua aqui. <b>Excluir</b> tira a peça do catálogo; ela só volta pelo botão Restaurar na aba Excluídos. Peças sem licença de venda só entram no site depois que você marcar <b>Tenho licença comercial</b>.</p>
@@ -563,7 +563,9 @@ const cost=x=>{const h=x.h/3600;return x.w/1000*P.fk+h*P.vh+P.w/1000*h*P.kwh+P.d
 const sell=x=>cost(x)*(1+P.mg/100);
 /* preço que vai para o site: a sugestão de venda ajustada por você ou, se não houver, o preço calculado */
 const calc=x=>Math.round(sell(x)*100)/100;
-const price=x=>{const v=S.pv&&S.pv[x.id];return v>0?v:calc(x);};
+/* preço sugerido: tira os centavos do calculado e desconta 10 centavos (93,40 -> 92,90). Se isso ficar abaixo do custo (peças de poucos reais), usa o primeiro ,90 que cobre o custo */
+const sugP=x=>{const r=(Math.floor(calc(x)+1e-6)*10-1)/10,c=cost(x);return r>0&&r>=c-1e-6?r:(Math.ceil(c+.1-1e-6)*10-1)/10;};
+const price=x=>{const v=S.pv&&S.pv[x.id];return v>0?v:sugP(x);};
 const brl=n=>'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const k=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1).replace('.',',')+' mil':String(n);
 
@@ -735,7 +737,7 @@ const pct=n=>(n>0?'+':'')+n.toLocaleString('pt-BR',{maximumFractionDigits:0})+'%
 const dataBR=s=>{const d=new Date(/^\d{4}-\d\d-\d\d$/.test(s)?s+'T12:00':s);return isNaN(d)?'':d.toLocaleDateString('pt-BR');};
 function precoBox(x){
  const c=cost(x),pc=calc(x),ed=S.pv[x.id]>0,pf=price(x),mg=c>0?Math.round((pf/c-1)*100):0;
- const nota=(ed?`Ajustado por você · margem ${mg}% · <button type="button" data-act="pvr" data-id="${e(x.id)}">Voltar ao calculado</button>`:`Igual ao calculado (margem ${mg}%). É o preço que vai para o site.`)+(pf<c?' <b class="pzw">Abaixo do custo!</b>':'');
+ const nota=(ed?`Ajustado por você · margem ${mg}% · <button type="button" data-act="pvr" data-id="${e(x.id)}">Voltar ao automático</button>`:`Calculado arredondado para ,90 (margem ${mg}%). É o preço que vai para o site.`)+(pf<c?' <b class="pzw">Abaixo do custo!</b>':'');
  let mkt='<i>sem dados ainda</i>',mkn='';
  const st=statsMk(x.id),nc=cands(x.id).length+Object.keys(S.mr[x.id]||{}).length+Object.keys(S.mp[x.id]||{}).length;
  const qb=`<button type="button" data-act="mq" data-id="${e(x.id)}">Termo de busca</button>`;
@@ -1179,15 +1181,15 @@ $('gr').addEventListener('click',ev=>{const b=ev.target.closest('button[data-act
  else if(a=='rev')abrirRev(id);
  else if(a=='mq'){const t=prompt('Termo de busca no Mercado Livre para "'+x.t+'" (deixe vazio para usar o automático):',termo(x));if(t===null)return;const v=t.trim().slice(0,120),old=S.mq[id];
   if(!v||v==termoAuto(x))delete S.mq[id];else S.mq[id]=v;refresh();say(`Termo de busca de "${x.t}" atualizado. Vale na próxima pesquisa de preços.`,()=>{if(old)S.mq[id]=old;else delete S.mq[id];refresh();});}
- else if(a=='pvr'){const old=S.pv[id];delete S.pv[id];refresh();say(`"${x.t}" voltou ao preço calculado (${brl(calc(x))}).`,()=>{S.pv[id]=old;refresh();});}
+ else if(a=='pvr'){const old=S.pv[id];delete S.pv[id];refresh();say(`"${x.t}" voltou ao preço automático (${brl(sugP(x))}).`,()=>{S.pv[id]=old;refresh();});}
 });
 /* sugestão de venda: vale ao sair do campo ou apertar Enter */
 $('gr').addEventListener('keydown',ev=>{if(ev.key=='Enter'&&ev.target.matches('input[data-pv]')){ev.preventDefault();ev.target.blur();}});
 $('gr').addEventListener('change',ev=>{const inp=ev.target.closest('input[data-pv]');if(!inp)return;const id=inp.dataset.pv,x=ALL().find(d=>d.id==id);if(!x)return;
  const v=Math.round(parseFloat(String(inp.value).replace(',','.'))*100)/100,old=S.pv[id];
- if(!(v>0)||Math.abs(v-calc(x))<0.005)delete S.pv[id];else S.pv[id]=v;
+ if(!(v>0)||Math.abs(v-sugP(x))<0.005)delete S.pv[id];else S.pv[id]=v;
  if(S.pv[id]===old)return draw();
- refresh();say(S.pv[id]?`Sugestão de venda de "${x.t}": ${brl(v)}${v<cost(x)?' (abaixo do custo!)':''}.`:`"${x.t}" voltou ao preço calculado.`,()=>{if(old)S.pv[id]=old;else delete S.pv[id];refresh();});
+ refresh();say(S.pv[id]?`Sugestão de venda de "${x.t}": ${brl(v)}${v<cost(x)?' (abaixo do custo!)':''}.`:`"${x.t}" voltou ao preço automático.`,()=>{if(old)S.pv[id]=old;else delete S.pv[id];refresh();});
 });
 
 async function copiarLink(x){
