@@ -298,6 +298,7 @@ const kOf=(id,cor)=>cor?id+'|'+cor:id;
 const idOf=k=>{const i=k.indexOf('|');return i<0?k:k.slice(0,i);};
 const corOf=k=>{const i=k.indexOf('|');return i<0?'':k.slice(i+1);};
 let C={};try{const v=JSON.parse(localStorage.getItem(SK)||'{}');for(const k in v)if(k.length<=80&&v[k]&&v[k].q>0)C[k]={q:Math.min(99,v[k].q|0),o:String(v[k].o||'').slice(0,120)}}catch(_){}
+for(const k of Object.keys(C))if(corOf(k)){const l=C[k],i=idOf(k);delete C[k];if(C[i]){C[i].q=Math.min(99,C[i].q+l.q);C[i].o=C[i].o||l.o;}else C[i]=l;}
 const save=()=>{try{localStorage.setItem(SK,JSON.stringify(C))}catch(_){}};
 
 /* vitrine */
@@ -400,7 +401,7 @@ function anuncio(x){
  const venda=!!byId[x.id];GL=[];const gal=fotosDe(x);
  const img=x.i?`<img src="${e(big(x.i))}" data-fb="${e(x.i)}" alt="${e(x.t)}" referrerpolicy="no-referrer">`:'';
  const acao=venda
-  ?`<p class="ds">${e(x.x)}</p>${corHtml(x)}<div class="qa"><label for="aq">Quantidade</label><span class="qt"><button type="button" data-aq="-1" aria-label="Diminuir a quantidade">−</button><input id="aq" type="number" inputmode="numeric" min="1" max="99" value="1"><button type="button" data-aq="1" aria-label="Aumentar a quantidade">+</button></span></div><div class="buy"><span class="pr">${brl(x.pr)}<small>por unidade</small></span><button type="button" class="btn" data-add="${e(x.id)}" aria-label="Adicionar ${e(x.t)} à cesta de encomendas">Adicionar à cesta de encomendas</button></div>`
+  ?`<p class="ds">${e(x.x)}</p><div class="qa"><label for="aq">Quantidade</label><span class="qt"><button type="button" data-aq="-1" aria-label="Diminuir a quantidade">−</button><input id="aq" type="number" inputmode="numeric" min="1" max="99" value="1"><button type="button" data-aq="1" aria-label="Aumentar a quantidade">+</button></span></div><div class="buy"><span class="pr">${brl(x.pr)}<small>por unidade</small></span><button type="button" class="btn" data-add="${e(x.id)}" aria-label="Adicionar ${e(x.t)} à cesta de encomendas">Adicionar à cesta de encomendas</button></div>`
   :`<p class="ds cs">Consulte condições</p><a class="btn zap" href="${e(wa(msgCons(x)))}" target="_blank" rel="noopener" aria-label="Consulte ${e(x.t)} pelo WhatsApp">${ZAP}Consulte</a><p class="nt">Cada peça é impressa sob encomenda.</p>`;
  return `${voltar}<div class="pg">${gal.length>1?galHtml(x,gal):`<div class="img">${img}</div>`}<div class="pgi"><span class="tag">${e(x.sb||x.g)}</span><h1 id="ah" tabindex="-1">${e(x.t)}</h1>${acao}</div></div>`;
 }
@@ -444,7 +445,7 @@ let tt;const say=m=>{const t=$('toast');t.textContent=m;t.hidden=false;clearTime
 const optsCor=cur=>{const L=['',...CORES];if(cur&&!L.includes(cur))L.push(cur);return L.map(c=>`<option value="${e(c)}"${c==cur?' selected':''}>${c?e(c):'Como na foto'}</option>`).join('');};
 function drawCart(){
  const ks=known();
- $('db').innerHTML=ks.length?ks.map(k=>{const x=byId[idOf(k)],l=C[k];return `<div class="li">${x.i?`<img src="${e(x.i)}" alt="" referrerpolicy="no-referrer">`:'<span></span>'}<div><h4>${e(x.t)}</h4><div class="r"><span class="qt"><button type="button" data-m="${e(k)}" aria-label="Diminuir quantidade de ${e(x.t)}">−</button><span aria-live="polite">${l.q}</span><button type="button" data-p="${e(k)}" aria-label="Aumentar quantidade de ${e(x.t)}">+</button></span><span class="sb">${brl(x.pr*l.q)}</span><button type="button" class="rm" data-r="${e(k)}">Remover</button></div><label class="cl">Cor<select data-c="${e(k)}" aria-label="Cor de ${e(x.t)}">${optsCor(corOf(k))}</select></label></div><input data-o="${e(k)}" value="${e(l.o)}" maxlength="120" placeholder="Observação desta peça (opcional)" aria-label="Observação de ${e(x.t)}"></div>`}).join(''):'<div class="empty">A cesta de encomendas está vazia. Escolha uma peça para começar.</div>';
+ $('db').innerHTML=ks.length?ks.map(k=>{const x=byId[idOf(k)],l=C[k];return `<div class="li">${x.i?`<img src="${e(x.i)}" alt="" referrerpolicy="no-referrer">`:'<span></span>'}<div><h4>${e(x.t)}</h4><div class="r"><span class="qt"><button type="button" data-m="${e(k)}" aria-label="Diminuir quantidade de ${e(x.t)}">−</button><span aria-live="polite">${l.q}</span><button type="button" data-p="${e(k)}" aria-label="Aumentar quantidade de ${e(x.t)}">+</button></span><span class="sb">${brl(x.pr*l.q)}</span><button type="button" class="rm" data-r="${e(k)}">Remover</button></div></div><input data-o="${e(k)}" value="${e(l.o)}" maxlength="120" placeholder="Observação desta peça (opcional)" aria-label="Observação de ${e(x.t)}"></div>`}).join(''):'<div class="empty">A cesta de encomendas está vazia. Escolha uma peça para começar.</div>';
  $('tot').textContent=brl(total());
  $('df').querySelector('.zap').disabled=!ks.length;
 }
@@ -470,7 +471,7 @@ $('df').addEventListener('submit',ev=>{ev.preventDefault();
  if(!ks.length){$('er').textContent='Adicione ao menos uma peça à cesta de encomendas.';return;}
  if(!nome){$('er').textContent='Informe o seu nome para enviarmos a encomenda.';$('nome').focus();return;}
  $('er').textContent='';try{localStorage.setItem('rfs3dNome',nome)}catch(_){}
- const linhas=ks.map((k,i)=>{const x=byId[idOf(k)],l=C[k],cor=corOf(k);return `${i+1}) *${x.t}*\nQuantidade: ${l.q}\nCor: ${cor||'como na foto'}\nLink: ${abs(x)}\nValor: ${brl(x.pr)} cada${l.o?`\nObservação: ${l.o}`:''}`;});
+ const linhas=ks.map((k,i)=>{const x=byId[idOf(k)],l=C[k];return `${i+1}) *${x.t}*\nQuantidade: ${l.q}\nLink: ${abs(x)}\nValor: ${brl(x.pr)} cada${l.o?`\nObservação: ${l.o}`:''}`;});
  const msg=`Olá, NUMA! Quero encomendar:\n\n${linhas.join('\n\n')}\n\nTotal estimado: ${brl(total())}\nNome: ${nome}${geral?`\nObservações: ${geral}`:''}`;
  mail('Nova encomenda NUMA – '+nome,{nome,total:brl(total()),pedido:msg});
  window.open(`https://wa.me/${DATA.whatsapp}?text=${encodeURIComponent(msg)}`,'_blank','noopener');
