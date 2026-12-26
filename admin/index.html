@@ -602,7 +602,8 @@ const IC_MAN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l
 
 const ALL=()=>[...M,...IMP,...D];
 /* categoria que vale: a escolhida por você (S.ct) ou a que veio com o modelo. S.cn guarda as categorias que você criou, mesmo vazias */
-const catDe=x=>S.ct[x.id]||x.g;
+const CATN={'Casa e decoração':'Decoração'},catNm=c=>CATN[c]||c,catDe=x=>catNm(S.ct[x.id]||x.g);
+function catMigra(){for(const i in S.ct)S.ct[i]=catNm(S.ct[i]);for(const c in CATN)delete S.cn[c];for(const k of Object.keys(S.sn)){const y=S.sn[k];if(y&&CATN[y.c]){delete S.sn[k];const c=catNm(y.c);S.sn[chSub(c,y.s)]={c,s:y.s};}}}
 /* subcategoria: só vale a que você escolheu (S.sc) ou a digitada num item manual; as etiquetas dos sites (x.s) não vão para a vitrine. S.sn guarda as criadas, mesmo vazias */
 const subDe=x=>S.sc[x.id]!==undefined?S.sc[x.id]:x.src=='man'?(x.s||''):'';
 const subs=c=>[...new Set([...Object.values(S.sn).filter(y=>y.c==c).map(y=>y.s),...ALL().filter(x=>catDe(x)==c).map(subDe).filter(Boolean)])].sort((a,b)=>a.localeCompare(b,'pt'));
@@ -769,7 +770,7 @@ function card(x){
  const img=im?`<img loading="lazy" src="${e(im)}" alt="${e(x.t)}" referrerpolicy="no-referrer">`:'';
  const chip=isEx(x)?'':off?'<span class="oh">Oculto no site</span>':licOk(x)?'<span class="oh on">No site</span>':consulteVis(x)?'<span class="oh cs" title="Aparece na vitrine sem preço e sem cesta: só Consulte">Sob consulta</span>':'<span class="oh nolic" title="Fora do site: sem licença de venda">Fora do site</span>';
  const head=`<div class="img">${img}<span class="tm">${hm(x.h)}</span>${x.a?'<span class="am">AMS</span>':''}${chip}<span class="badges">${warn}${src}</span></div>`;
- const body=`<div class="bd"><span class="tag">${e(subDe(x)||S.ct[x.id]||x.s||x.g)}</span><h3>${e(x.t)}</h3>${man?'':`<span class="by">por ${e(x.c)}</span>`}<p class="ds">${e(x.x)}</p>
+ const body=`<div class="bd"><span class="tag">${e(subDe(x)||S.ct[x.id]||x.s||catDe(x))}</span><h3>${e(x.t)}</h3>${man?'':`<span class="by">por ${e(x.c)}</span>`}<p class="ds">${e(x.x)}</p>
 <div class="lic ${licOk(x)?'ok':'no'}">${licOk(x)?OK:TRI}<span><b>${licOk(x)?'Pode vender':'Atenção'}:</b> ${e(licTxt(x))}</span></div>
 <div class="pr"><b>${hm(x.h)}</b> · ${x.w} g de filamento · ${x.cl} ${x.cl>1?'cores':'cor'}${man?'':`<br>Perfil: ${e(x.pf)}${x.np>1?`<br>${x.np} perfis: de ${hm(x.mn)} a ${hm(x.mx)}`:''}`}</div>
 <div class="ft">${man?`<span>Inserido em ${e(x.criado)}</span>`:`<span>♥ ${k(x.l)}</span><span>↓ ${k(x.dl||x.d)}</span><span>${k(x.p)} impressões</span>`}${x.u?`<span class="go">${man?'Ver referência':'Ver modelo'} →</span>`:''}</div></div>`;
@@ -1609,7 +1610,7 @@ function soDecor(){IMP=IMP.filter(x=>DECOR.has(x.id));M=M.filter(x=>['Casa e dec
  const tem=new Set([...IMP,...M,...D].map(x=>x.id));for(const k of ['ex','hid','lib','auto','ok','pv','mk','mq','mr','mp','mx','gl','fx','gp','cs','ct','sc'])for(const i of Object.keys(S[k]))if(!tem.has(k=='ok'?i.replace(/^p:/,''):i))delete S[k][i];
  for(const x of [...IMP,...D])if(!['Casa e decoração','Arte e esculturas'].includes(S.ct[x.id]||x.g)){S.ct[x.id]='Casa e decoração';delete S.sc[x.id];}
  const uso=new Set([...IMP,...M,...D].map(x=>S.ct[x.id]||x.g));for(const c of Object.keys(S.cn))if(!uso.has(c))delete S.cn[c];for(const c of Object.keys(S.sn))if(!uso.has(S.sn[c].c))delete S.sn[c];FILTROU=true;}
-function applyState(s){TOKEN=s.token||'';S={ex:s.ex||{},hid:s.hid||{},lib:s.lib||{},auto:s.auto||{},ok:s.ok||{},pv:s.pv||{},mk:limpaMk(s.mk),mkd:s.mkd||'',mq:s.mq||{},mr:s.mr||{},mp:s.mp||{},mx:s.mx||{},gl:s.gl||{},fx:s.fx||{},gp:s.gp||{},cs:s.cs||{},ct:s.ct||{},cn:s.cn||{},sc:s.sc||{},sn:s.sn||{},sk:s.sk||'',cores:s.cores||''};M=s.man||[];IMP=s.imp||[];P={...P0,...(s.P||{})};if(!s.rd&&IMP.length)soDecor();M.sort((a,b)=>a.o-b.o);}
+function applyState(s){TOKEN=s.token||'';S={ex:s.ex||{},hid:s.hid||{},lib:s.lib||{},auto:s.auto||{},ok:s.ok||{},pv:s.pv||{},mk:limpaMk(s.mk),mkd:s.mkd||'',mq:s.mq||{},mr:s.mr||{},mp:s.mp||{},mx:s.mx||{},gl:s.gl||{},fx:s.fx||{},gp:s.gp||{},cs:s.cs||{},ct:s.ct||{},cn:s.cn||{},sc:s.sc||{},sn:s.sn||{},sk:s.sk||'',cores:s.cores||''};M=s.man||[];IMP=s.imp||[];P={...P0,...(s.P||{})};if(!s.rd&&IMP.length)soDecor();catMigra();M.sort((a,b)=>a.o-b.o);}
 function abrir(){$('gate').hidden=true;$('app').hidden=false;[0,250,800,2000,5000].forEach(ms=>setTimeout(limpaAuto,ms));drawCfg();fromHash();stats();drawChips();draw();if(PEND||VEIOIMP){abrirImp();if(PEND)mostrarImport(PEND);}else if(PENDMK||location.hash=='#mercado'){abrirMk();if(PENDMK)aplicarMk(PENDMK);}}
 async function boot(){
  try{ENC=await loadEnc();}catch(_){gmsg.textContent='Não consegui verificar o acesso agora. Confira a internet e recarregue a página.';return;}
