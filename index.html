@@ -402,7 +402,7 @@ function anuncio(x){
  const img=x.i?`<img src="${e(big(x.i))}" data-fb="${e(x.i)}" alt="${e(x.t)}" referrerpolicy="no-referrer">`:'';
  const acao=venda
   ?`<p class="ds">${e(x.x)}</p><div class="qa"><label for="aq">Quantidade</label><span class="qt"><button type="button" data-aq="-1" aria-label="Diminuir a quantidade">−</button><input id="aq" type="number" inputmode="numeric" min="1" max="99" value="1"><button type="button" data-aq="1" aria-label="Aumentar a quantidade">+</button></span></div><div class="buy"><span class="pr">${brl(x.pr)}<small>por unidade</small></span><button type="button" class="btn" data-add="${e(x.id)}" aria-label="Adicionar ${e(x.t)} à cesta de encomendas">Adicionar à cesta de encomendas</button></div>`
-  :`<p class="ds cs">Consulte condições</p><a class="btn zap" href="${e(wa(msgCons(x)))}" target="_blank" rel="noopener" aria-label="Consulte ${e(x.t)} pelo WhatsApp">${ZAP}Consulte</a><p class="nt">Cada peça é impressa sob encomenda.</p>`;
+  :`<p class="ds cs">Consulte condições</p><a class="btn zap" href="${e(wa(msgCons(x)))}" target="_blank" rel="noopener" aria-label="Consulte ${e(x.t)} pelo WhatsApp">${ZAP}Consulte</a><p class="nt">Cada peça é feita sob encomenda.</p>`;
  return `${voltar}<div class="pg">${gal.length>1?galHtml(x,gal):`<div class="img">${img}</div>`}<div class="pgi"><span class="tag">${e(x.sb||x.g)}</span><h1 id="ah" tabindex="-1">${e(x.t)}</h1>${acao}</div></div>`;
 }
 const pid=()=>{try{return new URLSearchParams(location.search).get('p')||''}catch(_){return ''}};
