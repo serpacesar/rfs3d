@@ -205,6 +205,7 @@ header.top::before,header.top::after{display:none}
 .brand img{height:84px;width:auto;filter:none;display:block}
 .nav{display:flex;gap:26px;margin-inline:auto}
 .nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;min-height:44px;display:inline-flex;align-items:center;border-bottom:1.5px solid transparent}
+.nav a[hidden]{display:none}
 .nav a:hover{border-color:var(--acc);color:var(--acc-d)}
 .cartb{margin-left:0;color:var(--oliva);background:transparent;border:1px solid #cbbda5;border-radius:4px;font-weight:600;font-size:15px}
 .cartb:hover{background:#efe5d4}
@@ -254,22 +255,38 @@ footer{padding-block:0 44px}
 @media (max-width:760px){.aviso{font-size:12.5px}.bar{padding-block:12px}.brand img{height:70px}.nav{display:none}.cartb{margin-left:auto}
 .hero{grid-template-columns:1fr}.hero_f{order:-1;min-height:0;height:62vw;max-height:380px}.hero_t{padding:30px 20px 34px}.hero h1{font-size:clamp(38px,11vw,54px)}.hero .btn{width:100%}}
 @media (max-width:560px){.grid{gap:32px}}
+
+/* ===== peças exclusivas ===== */
+.exc{position:relative;color:#f8f4ec;background:var(--oliva);box-shadow:0 0 0 100vmax var(--oliva);clip-path:inset(0 -100vmax);margin:-34px 0 40px;padding:44px 0 46px}
+.exc h2{font-family:var(--serif);font-weight:600;font-size:clamp(34px,4.4vw,50px);line-height:1.04;margin:0 0 10px;text-wrap:balance}
+.exc>p{margin:0 0 26px;max-width:58ch;font-size:16px;line-height:1.6;color:#e9d7be}
+.excg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 22px}
+.exc .card .img{aspect-ratio:1}
+.exc .card h3,.exc .card h3 a,.exc .card .pr{color:#f8f4ec}.exc .card .tag,.exc .card.co .pr,.exc .card .pr small{color:#e9d7be}
+.exc .card .btn,.exc .card.co .btn.zap{color:#f8f4ec;border-color:#e9d7be;background:transparent}
+.exc .card .btn:hover,.exc .card.co .btn.zap:hover{background:#e9d7be;color:#33331a}
+.exc :focus-visible{outline-color:#e9d7be}
+.selo{display:inline-block;align-self:flex-start;background:var(--oliva);color:#f8f4ec;border-radius:4px;padding:5px 11px;font-size:13px;font-weight:600;margin-bottom:10px}
+.pgi .nt.ilu{margin-top:14px}
+@media (max-width:900px){.excg{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(220px,38%);overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-20px;padding:4px 20px 12px;scroll-padding-inline:20px;scrollbar-color:#e9d7be transparent}.excg .card{scroll-snap-align:start}}
+@media (max-width:560px){.exc{padding:34px 0 30px}.excg{grid-auto-columns:72%;gap:16px}}
 </style></head><body>
 <header class="top"><p class="aviso">Sua casa, seu jeito de sentir.</p><div class="w">
 <div class="bar"><a class="brand" href="./" data-home aria-label="NUMA Casa &amp; Afeto, início"><img src="logo.svg?v=2" alt="NUMA Casa &amp; Afeto" width="132" height="84"></a>
-<nav class="nav" aria-label="Seções"><a href="#vit" data-rola="vit">Peças</a><a href="#how" data-rola="how">Como funciona</a></nav>
+<nav class="nav" aria-label="Seções"><a href="#exc" data-rola="exc" id="nexc" hidden>Exclusivas</a><a href="#pcs" data-rola="pcs">Peças</a><a href="#how" data-rola="how">Como funciona</a></nav>
 <button type="button" class="cartb" id="abrir" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18l-1.7 9.1a2 2 0 0 1-2 1.6H6.7a2 2 0 0 1-2-1.6z"/><path d="M7.5 10 11 4M16.5 10 13 4"/><path d="M9.5 14v3.5M14.5 14v3.5"/></svg><span>Cesta<span class="cx"> de encomendas</span></span> <span class="n" id="nq" data-z="1">0</span></button></div>
 </div>
 <div class="hero"><div class="hero_t"><h1>Pequenos detalhes, grandes sensações.</h1><svg class="onda" viewBox="316 312 1064 140" fill="#A84E20" aria-hidden="true"><path d="M320 350C400 303 484 304 566 344C646 388 706 413 800 403C724 430 648 420 568 372C484 324 402 308 320 350Z"/><path d="M776 402L800 398C862 438 950 438 1036 392C1150 330 1262 306 1377 375C1262 320 1164 344 1062 400C962 458 868 462 792 408Z"/></svg><p>Peças de decoração para deixar cada cantinho com a sua personalidade. Escolha as suas e envie o pedido pelo WhatsApp.</p><a class="btn" href="#vit" data-rola="vit">Ver as peças</a></div><img class="hero_f" src="img/abertura.webp?v=2" alt="Vasos, livros e um porta-velas em tons de terracota e areia sobre uma mesa de madeira" width="1920" height="1201" fetchpriority="high"></div></header>
 <main class="w" id="vit">
-<div class="tools"><div class="chips" id="ch" hidden></div><div class="chips sub" id="sch" role="group" aria-label="Subcategorias" hidden></div><input id="q" type="search" placeholder="Buscar peça" aria-label="Buscar peça" hidden><select id="so" aria-label="Ordenar peças" hidden><option value="d">Mais baixados</option><option value="p">Menor preço</option><option value="P">Maior preço</option><option value="t">Nome (A–Z)</option></select></div>
+<section class="exc" id="exc" aria-labelledby="exh" hidden><h2 id="exh">Peças exclusivas da NUMA</h2><p>Criações nossas, que você só encontra aqui. Cada uma nasce de uma história e é feita sob encomenda para a sua casa.</p><div class="excg" id="exg"></div></section>
+<div class="tools" id="pcs"><div class="chips" id="ch" hidden></div><div class="chips sub" id="sch" role="group" aria-label="Subcategorias" hidden></div><input id="q" type="search" placeholder="Buscar peça" aria-label="Buscar peça" hidden><select id="so" aria-label="Ordenar peças" hidden><option value="d">Mais baixados</option><option value="p">Menor preço</option><option value="P">Maior preço</option><option value="t">Nome (A–Z)</option></select></div>
 <p class="cnt" id="cn" role="status"></p>
 <div class="grid" id="gr"></div>
 </main>
 <main class="w anu" id="anu" hidden></main>
 <div class="how" id="how"><p><b>Tudo é feito sob encomenda.</b> Não temos estoque: cada peça é impressa depois do seu pedido. O valor da cesta é uma estimativa e o valor final é confirmado pelo WhatsApp.</p></div>
 <div class="pe"><img src="logo.svg?v=2" alt="NUMA Casa &amp; Afeto" width="163" height="104" loading="lazy"><p class="frase">Sua casa, seu jeito de sentir.</p></div>
-<footer class="w"><p>Os modelos 3D são criações de terceiros, usados conforme a licença de cada um.</p><p id="cr" hidden></p><details class="crl" id="crl" hidden><summary>Créditos dos modelos</summary><ul id="crul"></ul></details></footer>
+<footer class="w"><p id="ter">As peças exclusivas são criações da NUMA. Os demais modelos 3D são criações de terceiros, usados conforme a licença de cada um.</p><p id="cr" hidden></p><details class="crl" id="crl" hidden><summary>Créditos dos modelos</summary><ul id="crul"></ul></details></footer>
 
 <div class="ov" id="ov" hidden></div>
 <aside class="dr" id="dr" role="dialog" aria-modal="true" aria-labelledby="dt" hidden>
@@ -289,7 +306,7 @@ footer{padding-block:0 44px}
 <script>
 {
 const DATA={"whatsapp": "5531988639628", "endpoint": "https://formsubmit.co/ajax/serpa.cesar@gmail.com", "raw": "https://raw.githubusercontent.com/serpacesar/rfs3d/main/loja-itens.json", "itens": [{"id": "2759632", "t": "Fluxo Infinito", "c": "PB 3D", "lic": "BY-SA", "g": "Arte e esculturas", "x": "Escultura abstrata de formas fluidas entrelaçadas em volta de uma esfera central.", "w": 159, "cl": 1, "h": 25274, "pr": 39.11, "u": "https://makerworld.com/pt/models/2759632-infinite-flow", "i": "https://makerworld.bblmw.com/makerworld/model/187123128/USec9d21d35fcb89/ko3bgo7d4i/design/0a07fc7e206991da.png?x-oss-process=image/resize,w_480/format,webp"}, {"id": "3275718", "t": "Mini Jesus – TioLira", "c": "Diego Lira", "lic": "BY-ND", "g": "Arte e esculturas", "x": "Mini Jesus simples e fácil de imprimir, com poucas cores; bom para lembrancinhas.", "w": 69, "cl": 5, "h": 21973, "pr": 23.34, "u": "https://makerworld.com/pt/models/3275718-mini-jesus-tiolira", "i": "https://makerworld.bblmw.com/makerworld/model/US25e20dc1c1e16d/design/f56d077d18cb34c1.jpeg?x-oss-process=image/resize,w_480/format,webp"}]};
-let IT=[],CS=[],CV=[],byId=Object.create(null),byAll=new Map();   /* IT = à venda; CV = "Consulte" (sem preço, sem cesta); CS = todos os anúncios só por link */
+let EXC=[],IT=[],CS=[],CV=[],byId=Object.create(null),byAll=new Map();   /* IT = à venda; CV = "Consulte" (sem preço, sem cesta); CS = todos os anúncios só por link */
 const $=id=>document.getElementById(id);
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl=n=>'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -328,9 +345,12 @@ const msgCons=x=>`Estou interessado(a) no modelo: ${abs(x)}`;
 /* ícone do WhatsApp: Bootstrap Icons (licença MIT) */
 const ZAP='<svg class="zi" viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></svg>';
 const cardC=x=>`<article class="card co">${fotoCard(x)}<div class="bd"><span class="tag">${e(x.sb||x.g)}</span><h3><a href="${href(x)}" data-p="${e(x.id)}">${e(x.t)}</a></h3><div class="buy"><span class="pr">Consulte condições</span><a class="btn zap" href="${e(wa(msgCons(x)))}" target="_blank" rel="noopener" aria-label="Consulte ${e(x.t)} pelo WhatsApp">${ZAP}Consulte</a></div></div></article>`;
+const semCar=x=>({...x,ims:null});
+function drawExc(){const L=EXC.map(x=>byAll.get(x.id)).filter(Boolean);$('exc').hidden=$('nexc').hidden=!L.length;
+ $('exg').innerHTML=L.map(x=>(byId[x.id]?card:cardC)(semCar(x)).replace(/(<span class="tag">)[^<]*/,'$1Exclusiva NUMA').replace('Consulte condições','Valor sob consulta')).join('');}
 function draw(){
  const t=q.value.trim().toLowerCase();
- const r=[...IT,...CV].filter(x=>(cat=='Todas'||x.g==cat)&&(!sub||x.sb==sub)&&(!t||(x.t+' '+(x.x||'')+' '+x.g+' '+(x.sb||'')).toLowerCase().includes(t))).sort((a,b)=>(a.v?1:0)-(b.v?1:0)||(ORD[so.value]||ORD.d)(a,b)); /* com preço sempre antes das "Consulte", em qualquer ordem */
+ const r=[...IT,...CV].filter(x=>(cat=='Todas'?!x.ex||t:x.g==cat)&&(!sub||x.sb==sub)&&(!t||(x.t+' '+(x.x||'')+' '+x.g+' '+(x.sb||'')).toLowerCase().includes(t))).sort((a,b)=>(a.v?1:0)-(b.v?1:0)||(ORD[so.value]||ORD.d)(a,b)); /* com preço sempre antes das "Consulte", em qualquer ordem */
  const nc=r.filter(x=>!byId[x.id]).length;
  $('cn').textContent=r.length+(r.length==1?' peça':' peças')+(nc?` · ${nc} sob consulta`:'');
  $('gr').innerHTML=r.length?r.map(x=>byId[x.id]?card(x):cardC(x)).join(''):(IT.length||CV.length)?'<div class="empty">Nenhuma peça encontrada. Tente outra busca ou categoria.</div>':'<div class="empty">Estamos preparando as primeiras peças. Volte em breve.</div>';
@@ -341,7 +361,7 @@ const qAnu=()=>Math.max(1,Math.min(99,parseInt($('aq')&&$('aq').value,10)||1));
 const addH=ev=>{const b=ev.target.closest('[data-add]');if(!b)return;const id=b.dataset.add;if(!byId[id])return;
  const box=b.closest('.pgi'),r=box&&box.querySelector('input[name=cor]:checked');   /* no anúncio vale o que a pessoa escolheu; no cartão da vitrine, 1 peça como na foto */
  add(id,r?limpaCor(r.value):'',box?qAnu():1);};
-$('gr').addEventListener('click',addH);$('anu').addEventListener('click',addH);
+$('gr').addEventListener('click',addH);$('exg').addEventListener('click',addH);$('anu').addEventListener('click',addH);
 
 /* anúncio: cada peça do catálogo tem um link (?p=código). As peças da vitrine mostram preço e carrinho;
    as demais (sem licença de venda ou ocultas) só aparecem pelo link, com "Consulte condições", sem preço e sem carrinho. */
@@ -365,10 +385,11 @@ function creditos(x,anu){
 }
 /* galeria de fotos da peça: o painel manda as fotos que você manteve em "ims" (endereços sem parâmetros, a primeira é a capa).
    Peça sem "ims" (ou com uma foto só) continua com a foto única de sempre. */
+const EXF=/^img\/exclusivas\/[a-z0-9-]+\.webp$/;
 const FOTO_OK=/^https:\/\/(?:[a-z0-9.-]+\.(?:bblmw\.com|bambulab\.com|creality\.com)|media\.printables\.com)\//i;
-const fotosDe=x=>Array.isArray(x&&x.ims)?x.ims.filter(u=>typeof u==='string'&&FOTO_OK.test(u)).slice(0,12):[];
+const fotosDe=x=>Array.isArray(x&&x.ims)?x.ims.filter(u=>typeof u==='string'&&(FOTO_OK.test(u)||EXF.test(u))).slice(0,12):[];
 /* MakerWorld e Creality redimensionam pelo parâmetro do endereço; o Printables tem miniaturas prontas (320, 480 e 800 px) dentro do caminho */
-const gfoto=(k,w)=>/^https:\/\/[a-z0-9.-]+\.(?:bblmw\.com|bambulab\.com|creality\.com)\//i.test(k)?k+'?x-oss-process=image/resize,w_'+w+'/format,webp':k.replace(/\/thumbs\/cover\/\d+x\d+\//,'/thumbs/cover/'+(w<=320?'320x320':w<=480?'480x480':'800x800')+'/');
+const gfoto=(k,w)=>EXF.test(k)?(w<=640?k.replace('.webp','-p.webp'):k):/^https:\/\/[a-z0-9.-]+\.(?:bblmw\.com|bambulab\.com|creality\.com)\//i.test(k)?k+'?x-oss-process=image/resize,w_'+w+'/format,webp':k.replace(/\/thumbs\/cover\/\d+x\d+\//,'/thumbs/cover/'+(w<=320?'320x320':w<=480?'480x480':'800x800')+'/');
 const SETA={'-1':'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>','1':'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
 let GL=[],GI=0,GT='';
 function galHtml(x,L){
@@ -418,16 +439,16 @@ function anuncio(x){
  const img=x.i?`<img src="${e(big(x.i))}" data-fb="${e(x.i)}" alt="${e(x.t)}" referrerpolicy="no-referrer">`:'';
  const acao=venda
   ?`<div id="dl">${leadHtml(x)}</div><div class="qa"><label for="aq">Quantidade</label><span class="qt"><button type="button" data-aq="-1" aria-label="Diminuir a quantidade">−</button><input id="aq" type="number" inputmode="numeric" min="1" max="99" value="1"><button type="button" data-aq="1" aria-label="Aumentar a quantidade">+</button></span></div><div class="buy"><span class="pr">${brl(x.pr)}<small>por unidade</small></span><button type="button" class="btn" data-add="${e(x.id)}" aria-label="Adicionar ${e(x.t)} à cesta de encomendas">Adicionar à cesta de encomendas</button></div>`
-  :`<div id="dl">${leadHtml(x)}</div><p class="ds cs">Consulte condições</p><a class="btn zap" href="${e(wa(msgCons(x)))}" target="_blank" rel="noopener" aria-label="Consulte ${e(x.t)} pelo WhatsApp">${ZAP}Consulte</a><p class="nt">Cada peça é feita sob encomenda.</p>`;
- return `${voltar}<div class="pg">${gal.length>1?galHtml(x,gal):`<div class="img">${img}</div>`}<div class="pgi"><span class="tag">${e(x.sb||x.g)}</span><h1 id="ah" tabindex="-1">${e(x.t)}</h1>${acao}<section class="sob" id="sob">${sobreHtml(x)}</section></div></div>`;
+  :`<div id="dl">${leadHtml(x)}</div><p class="ds cs">${x.ex?'Valor sob consulta':'Consulte condições'}</p><a class="btn zap" href="${e(wa(msgCons(x)))}" target="_blank" rel="noopener" aria-label="Consulte ${e(x.t)} pelo WhatsApp">${ZAP}Consulte</a><p class="nt">Cada peça é feita sob encomenda.</p>`;
+ return `${voltar}<div class="pg">${gal.length>1?galHtml(x,gal):`<div class="img">${img}</div>`}<div class="pgi">${x.ex?'<span class="selo">Peça exclusiva NUMA</span>':''}<span class="tag">${e(x.sb||x.g)}</span><h1 id="ah" tabindex="-1">${e(x.t)}</h1>${acao}<section class="sob" id="sob">${sobreHtml(x)}</section>${x.ex?'<p class="nt ilu">Criação exclusiva da NUMA Casa &amp; Afeto. Imagens ilustrativas: por ser feita sob encomenda, a peça pode ter pequenas variações de cor e textura.</p>':''}</div></div>`;
 }
 const pid=()=>{try{return new URLSearchParams(location.search).get('p')||''}catch(_){return ''}};
 function route(foco){
  const id=pid(),on=!!id;
  document.body.classList.toggle('ad',on);$('vit').hidden=on;$('anu').hidden=!on;
- if(!on){document.title=TIT;$('how').hidden=false;creditos();return;}
+ if(!on){$('ter').hidden=false;document.title=TIT;$('how').hidden=false;creditos();return;}
  const x=byAll.get(id);
- creditos(x,true);
+ creditos(x,true);$('ter').hidden=!!(x&&x.ex);
  document.body.classList.toggle('vd',!!x&&!!byId[x.id]);   /* só o anúncio de peça à venda mantém o carrinho no topo */
  if(x){$('anu').innerHTML=anuncio(x);document.title=x.t+' – NUMA';$('how').hidden=!byId[x.id];}
  else{document.title=TIT;$('how').hidden=true;$('anu').innerHTML=`${voltar}<div class="empty">${!LOADED?'Carregando…':FALHOU?'Não consegui carregar este anúncio agora. Confira a internet e tente de novo.':'Este modelo não está mais no catálogo. Veja as outras peças.'}</div>`;}
@@ -495,6 +516,7 @@ $('df').addEventListener('submit',ev=>{ev.preventDefault();
 });
 
 function setItems(list,cons,cores,nova){
+ const jaE=new Set(EXC.map(x=>x.id));list=[...EXC.filter(x=>x.pr>0),...list.filter(x=>!jaE.has(x.id))];cons=[...EXC.filter(x=>!(x.pr>0)).map(x=>({...x,v:1})),...(Array.isArray(cons)?cons:[]).filter(x=>x&&!jaE.has(x.id))];
  /* ordem padrão da vitrine: mais baixados primeiro (d = downloads no site de origem) */
  IT=[...list].sort((a,b)=>(b.d||0)-(a.d||0));CS=Array.isArray(cons)?cons.filter(x=>x&&x.id):[];{const vend=new Set(IT.map(x=>x.id));CV=CS.filter(x=>x.v&&x.t&&!vend.has(x.id));}
  byId=Object.assign(Object.create(null),Object.fromEntries(IT.map(x=>[x.id,x])));
@@ -505,18 +527,20 @@ function setItems(list,cons,cores,nova){
  cats=['Todas',...[...new Set(TD.map(x=>x.g))].sort((a,b)=>TD.filter(x=>x.g==b).length-TD.filter(x=>x.g==a).length)];
  if(!cats.includes(cat))cat='Todas';
  ch.hidden=!(cats.length>2);q.hidden=!(TD.length>8);so.hidden=!(TD.length>2);
- drawChips();draw();badge();route();
+ drawChips();draw();drawExc();badge();route();
 }
 setItems(DATA.itens);
 /* a vitrine vem do arquivo loja-itens.json, que o painel atualiza; a lista embutida é só reserva.
    Lê a cópia do site e a cópia direto do repositório (atualiza mais rápido) e usa a mais nova. */
 const lerJson=u=>fetch(u+'?t='+(Date.now()/60000|0),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
-Promise.all([lerJson('loja-itens.json'),DATA.raw?lerJson(DATA.raw):null]).then(rs=>{
+const lerExc=()=>lerJson('exclusivas.json').then(j=>j&&Array.isArray(j.itens)?j:lerJson(PRAW+'exclusivas.json'));
+Promise.all([lerExc(),lerJson('loja-itens.json'),DATA.raw?lerJson(DATA.raw):null]).then(([ex,...rs])=>{
+ const okE=!!(ex&&Array.isArray(ex.itens));if(okE)EXC=ex.itens.filter(x=>x&&x.id&&x.t);
  const ok=rs.filter(j=>j&&Array.isArray(j.itens));
  LOADED=true;FALHOU=!ok.length;
- if(!ok.length){route();return;}
+ if(!ok.length){setItems(DATA.itens);return;}
  ok.sort((a,b)=>String(b.gerado||'').localeCompare(String(a.gerado||'')));
- setItems(ok[0].itens,ok[0].consulta,ok[0].cores,true);
+ setItems(ok[0].itens,ok[0].consulta,ok[0].cores,okE);
 });
 /* descrições detalhadas (arquivo mantido pelo Claude): se o anúncio já estiver aberto, só o texto é trocado, sem mexer na cor e na quantidade escolhidas */
 lerJson('descricoes.json').then(j=>j&&j.itens?j:lerJson(PRAW+'descricoes.json')).then(j=>{if(!j||!j.itens||typeof j.itens!='object')return;DESCR=j.itens;
