@@ -440,7 +440,7 @@ body{font-family:Montserrat,system-ui,sans-serif;font-size:15.5px}h1,.brand h1,.
 <div class="qf" role="group" aria-label="Filtros rápidos"><button type="button" id="q_oc" aria-pressed="false">Ocultos <b id="n_oc">0</b></button><button type="button" id="q_li" aria-pressed="false">Com licença para vender <b id="n_li">0</b></button></div>
 </div>
 <div class="row fl" id="fl" hidden>
-<select id="vf" aria-label="Visibilidade no site"><option value="">No site e fora do site</option><option value="v">Só no site</option><option value="h">Só ocultos</option><option value="s">Só sob consulta (sem preço)</option><option value="o">Só fora do site (só por link)</option><option value="c">Sugeridos para ocultar</option><option value="n">Sem nome revisado</option><option value="f">Fotos para revisar</option></select>
+<select id="vf" aria-label="Visibilidade no site"><option value="">No site e fora do site</option><option value="v">Só no site</option><option value="h">Só ocultos</option><option value="s">Só sob consulta (sem preço)</option><option value="o">Só fora do site (só por link)</option><option value="c">Sugeridos para ocultar</option><option value="n">Sem nome revisado</option><option value="d">Sem descrição detalhada</option><option value="f">Fotos para revisar</option></select>
 <select id="lf" aria-label="Licença"><option value="">Qualquer licença</option><option value="ok">Com licença para vender</option><option value="lib">Licença comercial informada por mim</option><option value="no">Exigem licença comercial</option></select>
 <select id="sf" aria-label="Origem"><option value="">Todas as origens</option><option value="mw">Só do MakerWorld</option><option value="cc">Só do Creality Cloud</option><option value="pr">Só do Printables</option><option value="man">Só inseridos manualmente</option></select>
 <select id="tf" aria-label="Tempo de impressão"><option value="">Qualquer tempo</option><option value="0-3600">Até 1 h</option><option value="3600-10800">1 a 3 h</option><option value="10800-28800">3 a 8 h</option><option value="28800-1e9">Mais de 8 h</option></select>
@@ -514,6 +514,12 @@ body{font-family:Montserrat,system-ui,sans-serif;font-size:15.5px}h1,.brand h1,.
 <details><summary class="cn2">Se algo não funcionar</summary><p class="cn2">Se o favorito disser que não recebeu a lista, clique em <b>Copiar lista</b> e cole na caixa que o favorito mostrar. Se o envio para o painel falhar, use <b>Copiar dados</b> no favorito e cole aqui embaixo.</p><button type="button" id="mk_cpl" class="fb" style="font:inherit;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer">Copiar lista</button><textarea id="mk_t" placeholder="Cole aqui o texto copiado pelo favorito (botão Copiar dados)"></textarea><button type="button" id="mk_ler" class="fb" style="margin-top:6px;font:inherit;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer">Ler dados</button></details>
 <div id="mk_res" class="mkr" role="status"></div>
 <div class="fa"><button type="button" id="mk_can">Fechar</button></div></div></div>
+<div class="mdl" id="txtm" hidden><form class="frm" id="txtf" role="dialog" aria-modal="true" aria-labelledby="tx_h" novalidate><h2 id="tx_h">Título e descrição</h2>
+<label>Título<input id="tx_t" maxlength="160"></label>
+<label>Descrição detalhada<textarea id="tx_x" rows="11" maxlength="1500" style="width:100%;resize:vertical"></textarea></label>
+<p class="cn2" style="margin:4px 0">O primeiro parágrafo aparece no alto do anúncio; os outros, em "Sobre a peça". O peso e as cores entram sozinhos. <span id="tx_n"></span></p>
+<p class="cn2" id="tx_s" style="margin:4px 0"></p>
+<div class="fa"><button type="button" id="tx_can">Cancelar</button><button type="button" id="tx_v" hidden>Voltar à do Claude</button><button type="submit" class="pri">Salvar</button></div></form></div>
 <div class="mdl" id="rcm" hidden><div class="frm" role="dialog" aria-modal="true" aria-labelledby="rc_h" style="max-width:820px"><h2 id="rc_h">Recalcular preços</h2>
 <p class="cn2" id="rc_t" role="status" style="margin:4px 0 8px"></p>
 <ul class="sgl" id="rc_l"></ul>
@@ -651,7 +657,7 @@ const k=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1).replace('.',',')+' mil':String
 
 /* licenças */
 const LICOK=new Set(['BY','BY-SA','BY-ND','CC0','Própria','Comercial adquirida']);
-let S={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{},mr:{},mp:{},mx:{},it:{},gl:{},fx:{},gp:{},cs:{},ct:{},cn:{},sc:{},sn:{},sk:'',cores:''};
+let S={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{},mr:{},mp:{},mx:{},it:{},ds:{},gl:{},fx:{},gp:{},cs:{},ct:{},cn:{},sc:{},sn:{},sk:'',cores:''};
 let M=[];
 let IMP=[];
 let NOMES=null;
@@ -720,8 +726,16 @@ const naVit=x=>shopVis(x)||consulteVis(x);   /* aparece na vitrine: com preço o
 const fRev=x=>gPend(x)&&naVit(x);
 const capaFoto=x=>{const g=fotosOk(x);return galeria(x).length>1&&!gPend(x)&&g.length?furl(g[0],480):'';};
 const fotBtn=x=>{const g=galeria(x);if(g.length<2)return '';const o=fotosOk(x).length,v=naVit(x),p=gPend(x)&&v;return `<button type="button"${p?' class="fp"':''} data-act="fot" data-id="${e(x.id)}" title="${p?'Fotos novas: escolha a capa, exclua as que não quiser e publique para elas irem para a vitrine':v?'Escolher a foto de capa e excluir as que não quiser na vitrine':'Escolher a foto de capa e excluir fotos deste modelo. Ele não está na vitrine agora; as fotos ficam guardadas até ele ir para lá'}">${p?'Revisar fotos':'Fotos e capa'} (${o==g.length?g.length:o+'/'+g.length})</button>`;};
-const shopItem=x=>{const o={id:x.id,t:x.t,c:x.src=='man'?'':x.c,lic:(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,g:catDe(x),x:x.x||'',w:x.w,cl:x.cl,h:x.h,d:x.d||0,pr:price(x),u:x.u||'',i:capaFoto(x)||x.i||''};const g=fotosOk(x);if(galeria(x).length>1&&!gPend(x)&&g.length>1)o.ims=g;const sb=subDe(x);if(sb)o.sb=sb;return o;};
-const consultaItem=x=>{const o={id:x.id,t:x.t,c:x.src=='man'?'':x.c,lic:(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,g:catDe(x),u:x.u||'',i:x.i||''};if(consulteVis(x)){o.v=1;o.d=x.d||0;const g=fotosOk(x);if(galeria(x).length>1&&!gPend(x)&&g.length){o.i=capaFoto(x);if(g.length>1)o.ims=g;}const sb=subDe(x);if(sb)o.sb=sb;}return o;};
+/* descrição detalhada: S.ds[id] = a que você escreveu; DESCR = arquivo descricoes.json, mantido pelo Claude. A sua sempre vale.
+   Peça na vitrine ainda sem descrição leva junto o que ajuda a escrevê-la: texto do criador (xa), peso, cores e até 4 fotos (fd). A vitrine não mostra xa nem fd. */
+let DESCR=null;
+const dsMinha=x=>S.ds[x.id]||(x.src=='man'?(x.x||'').trim():'');
+const descDe=x=>dsMinha(x)||(DESCR&&DESCR[x.id])||'';
+const semDesc=x=>!!DESCR&&naVit(x)&&!descDe(x);
+const comDesc=(x,o)=>{const m=dsMinha(x);if(m)o.ds=m;if(naVit(x)){if(x.w>0)o.w=x.w;if(x.cl>0)o.cl=x.cl;}
+ if(semDesc(x)){if((x.x0||x.x||'').trim())o.xa=(x.x0||x.x).trim();const f=fotosOk(x).slice(0,4);if(f.length>1)o.fd=f;}return o;};
+const shopItem=x=>{const o={id:x.id,t:x.t,c:x.src=='man'?'':x.c,lic:(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,g:catDe(x),x:x.x||'',w:x.w,cl:x.cl,h:x.h,d:x.d||0,pr:price(x),u:x.u||'',i:capaFoto(x)||x.i||''};const g=fotosOk(x);if(galeria(x).length>1&&!gPend(x)&&g.length>1)o.ims=g;const sb=subDe(x);if(sb)o.sb=sb;return comDesc(x,o);};
+const consultaItem=x=>{const o={id:x.id,t:x.t,c:x.src=='man'?'':x.c,lic:(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,g:catDe(x),u:x.u||'',i:x.i||''};if(consulteVis(x)){o.v=1;o.d=x.d||0;const g=fotosOk(x);if(galeria(x).length>1&&!gPend(x)&&g.length){o.i=capaFoto(x);if(g.length>1)o.ims=g;}const sb=subDe(x);if(sb)o.sb=sb;}return comDesc(x,o);};
 /* cores que a pessoa pode escolher: texto separado por vírgula; vazio = lista padrão da vitrine */
 const listaCores=t=>[...new Set(String(t||'').split(/[,;\n]+/).map(c=>c.replace(/[|\r\n]/g,' ').replace(/\s+/g,' ').trim().slice(0,30)).filter(Boolean))].slice(0,24);
 const shopData=()=>{const A=V(),cr=listaCores(S.cores),o={itens:A.filter(shopVis).map(shopItem).sort((a,b)=>b.d-a.d),consulta:A.filter(x=>!shopVis(x)).map(consultaItem)};if(cr.length)o.cores=cr;return o;};
@@ -763,8 +777,8 @@ async function lerLoja(){try{const r=await fetch(GH+'loja-itens.json?ref='+BR+'&
 /* ===== salvar ===== */
 /* versão do formato das escolhas guardadas: aumentar sempre que o painel passar a guardar um campo novo.
    Uma página mais antiga que os dados já salvos se recusa a gravar (senão apagaria o que ela não conhece). */
-const BUILD=8;
-const stateObj=()=>({v:2,ver:BUILD,token:TOKEN,ex:S.ex,hid:S.hid,lib:S.lib,auto:S.auto,ok:S.ok,pv:S.pv,mk:S.mk,mkd:S.mkd,mq:S.mq,mr:S.mr,mp:S.mp,mx:S.mx,it:S.it,sk:S.sk,gl:S.gl,fx:S.fx,gp:S.gp,cs:S.cs,ct:S.ct,cn:S.cn,sc:S.sc,sn:S.sn,cores:S.cores,rd:1,man:M.map(({idata,...r})=>r),imp:IMP,P});
+const BUILD=9;
+const stateObj=()=>({v:2,ver:BUILD,token:TOKEN,ex:S.ex,hid:S.hid,lib:S.lib,auto:S.auto,ok:S.ok,pv:S.pv,mk:S.mk,mkd:S.mkd,mq:S.mq,mr:S.mr,mp:S.mp,mx:S.mx,it:S.it,ds:S.ds,sk:S.sk,gl:S.gl,fx:S.fx,gp:S.gp,cs:S.cs,ct:S.ct,cn:S.cn,sc:S.sc,sn:S.sn,cores:S.cores,rd:1,man:M.map(({idata,...r})=>r),imp:IMP,P});
 async function doSave(){
  if(ENCSHA){const cur=await ghSha('admin/estado.enc.json');if(cur!==ENCSHA){await juntar();ENCSHA=cur;}}
  for(const m of M){if(m.idata){await ghPut('img/'+m.id+'.jpg',m.idata.split(',')[1],'Imagem: '+m.t);m.i='img/'+m.id+'.jpg?v='+Date.now();delete m.idata;}}
@@ -777,7 +791,7 @@ let BASE=null;
 const J=x=>JSON.stringify(x);
 function mergeMap(b,l,r){b=b||{};l=l||{};const o={...(r||{})};for(const k of new Set([...Object.keys(b),...Object.keys(l)])){if(J(b[k])===J(l[k]))continue;if(l[k]===undefined)delete o[k];else o[k]=l[k];}return o;}
 function mergeArr(b,l,r){const m=a=>Object.fromEntries((a||[]).map(x=>[x.id,x])),mm=mergeMap(m(b),m(l),m(r)),vis=new Set(),out=[];for(const x of [...(l||[]),...(r||[])])if(mm[x.id]&&!vis.has(x.id)){vis.add(x.id);out.push(mm[x.id]);}return out;}
-function merge3(b,l,r){const o={...r};for(const k of ['ex','hid','lib','auto','ok','pv','mq','mr','mp','mx','it','mk','P','gl','fx','gp','cs','ct','cn','sc','sn'])o[k]=mergeMap(b[k],l[k],r[k]);for(const k of ['man','imp'])o[k]=mergeArr(b[k],l[k],r[k]);for(const k of ['mkd','sk','cores'])o[k]=J(b[k])!==J(l[k])?l[k]:r[k];o.v=2;o.token=TOKEN;return o;}
+function merge3(b,l,r){const o={...r};for(const k of ['ex','hid','lib','auto','ok','pv','mq','mr','mp','mx','it','ds','mk','P','gl','fx','gp','cs','ct','cn','sc','sn'])o[k]=mergeMap(b[k],l[k],r[k]);for(const k of ['man','imp'])o[k]=mergeArr(b[k],l[k],r[k]);for(const k of ['mkd','sk','cores'])o[k]=J(b[k])!==J(l[k])?l[k]:r[k];o.v=2;o.token=TOKEN;return o;}
 async function lerRemoto(){const r=await fetch(GH+'admin/estado.enc.json?ref='+BR+'&t='+Date.now(),{headers:{...hd(),Accept:'application/vnd.github.raw+json'},cache:'no-store'});if(!r.ok)throw 0;const f=await r.json();if(f.salt!==b64e(SALT))throw 0;
  const o=await abreTxt(f,await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(f.iv)},KEY,b64d(f.ct)));
  if((o.ver||0)>BUILD){const e=new Error('PAGINA_ANTIGA');e.antiga=true;throw e;}
@@ -843,7 +857,7 @@ function card(x){
  const img=im?`<img loading="lazy" src="${e(im)}" alt="${e(x.t)}" referrerpolicy="no-referrer">`:'';
  const chip=isEx(x)?'':off?'<span class="oh">Oculto no site</span>':licOk(x)?'<span class="oh on">No site</span>':consulteVis(x)?'<span class="oh cs" title="Aparece na vitrine sem preço e sem cesta: só Consulte">Sob consulta</span>':'<span class="oh nolic" title="Fora do site: sem licença de venda">Fora do site</span>';
  const head=`<div class="img">${img}<span class="tm">${hm(x.h)}</span>${x.a?'<span class="am">AMS</span>':''}${chip}<span class="badges">${warn}${src}</span></div>`;
- const body=`<div class="bd"><span class="tag">${e(subDe(x)||S.ct[x.id]||x.s||catDe(x))}</span><h3>${e(x.t)}</h3>${man?'':`<span class="by">por ${e(x.c)}</span>`}<p class="ds">${e(x.x)}</p>
+ const body=`<div class="bd"><span class="tag">${e(subDe(x)||S.ct[x.id]||x.s||catDe(x))}</span><h3>${e(x.t)}</h3>${man?'':`<span class="by">por ${e(x.c)}</span>`}<p class="ds">${semDesc(x)?'<b>Descrição detalhada em preparo.</b> ':''}${e(descDe(x)||x.x)}</p>
 <div class="lic ${licOk(x)?'ok':'no'}">${licOk(x)?OK:TRI}<span><b>${licOk(x)?'Pode vender':'Atenção'}:</b> ${e(licTxt(x))}</span></div>
 <div class="pr"><b>${hm(x.h)}</b> · ${x.w} g de filamento · ${x.cl} ${x.cl>1?'cores':'cor'}${man?'':`<br>Perfil: ${e(x.pf)}${x.np>1?`<br>${x.np} perfis: de ${hm(x.mn)} a ${hm(x.mx)}`:''}`}</div>
 <div class="ft">${man?`<span>Inserido em ${e(x.criado)}</span>`:`<span>♥ ${k(x.l)}</span><span>↓ ${k(x.dl||x.d)}</span><span>${k(x.p)} impressões</span>`}${x.u?`<span class="go">${man?'Ver referência':'Ver modelo'} →</span>`:''}</div></div>`;
@@ -861,7 +875,7 @@ function card(x){
  const ctb=isEx(x)?'':`<label class="ctl"><span>Categoria</span><select data-ct="${e(x.id)}">${CATOPS.map(c=>`<option${c==catDe(x)?' selected':''}>${e(c)}</option>`).join('')}<option value="__new">+ Nova categoria…</option></select></label><label class="ctl"><span>Subcategoria</span><select data-cs="${e(x.id)}"><option value="">Nenhuma</option>${(SUBOPS[catDe(x)]||[]).map(c=>`<option${c==subDe(x)?' selected':''}>${e(c)}</option>`).join('')}<option value="__new">+ Nova subcategoria…</option></select></label>`;
  const slb=SELON&&!isEx(x)?`<label class="selb"><input type="checkbox" data-sel="${e(x.id)}"${SEL.has(x.id)?' checked':''}> Selecionar</label>`:'';
  const act=isEx(x)?`<button type="button" class="on" data-act="res" data-id="${e(x.id)}">Restaurar no catálogo</button>`:
-  `${ctb}${lnr}${keep}${lib}${csb}${man?`<button type="button" data-act="edt" data-id="${e(x.id)}">Editar</button>`:''}${x.imp?`<button type="button" data-act="txt" data-id="${e(x.id)}" title="Editar título e descrição">Editar texto</button>`:''}${fotBtn(x)}<button type="button" class="hd ${off?'on':''}" data-act="hid" data-id="${e(x.id)}" aria-pressed="${off}">${off?'Mostrar no site':'Ocultar do site'}</button><button type="button" class="del" data-act="del" data-id="${e(x.id)}">Excluir</button>`;
+  `${ctb}${lnr}${keep}${lib}${csb}${man?`<button type="button" data-act="edt" data-id="${e(x.id)}">Editar</button>`:''}${x.imp?`<button type="button" data-act="txt" data-id="${e(x.id)}" title="Editar o título e a descrição detalhada">Editar texto</button>`:''}${fotBtn(x)}<button type="button" class="hd ${off?'on':''}" data-act="hid" data-id="${e(x.id)}" aria-pressed="${off}">${off?'Mostrar no site':'Ocultar do site'}</button><button type="button" class="del" data-act="del" data-id="${e(x.id)}">Excluir</button>`;
  return `<article class="card${off?' off':''}${SELON&&SEL.has(x.id)?' sel':''}">${slb}${inner}${pz}${aut}${rvw}<div class="act">${act}</div></article>`;
 }
 let LISTA=[],CATOPS=[],SUBOPS={},SELON=false,SUBF='';const SEL=new Set();
@@ -880,7 +894,7 @@ function draw(){
  const nn=VV.filter(semNome).length;if(!nn&&vf.value=='n')vf.value='';
  const nf=VV.filter(fRev).length;if(!nf&&vf.value=='f')vf.value='';
  $('fnv').hidden=!nf;$('fnv_t').textContent=`${nf} modelo${nf==1?'':'s'} com fotos novas ${nf==1?'aguarda':'aguardam'} a sua revisão. As fotos extras só vão para a vitrine depois que você publicar; até lá a vitrine continua só com a capa.`;$('fnv_pub').textContent=nf==1?'Publicar':'Publicar todas';
- $('nrv').hidden=!nn;$('nrv_t').textContent=`${nn} peça${nn==1?'':'s'} com licença de venda ${nn==1?'ainda não passou':'ainda não passaram'} pela revisão de nome e descrição (as importações novas aparecem aqui). Para revisar, peça ao Claude: "revisar nomes das peças novas".`;
+ $('nrv').hidden=!nn;$('nrv_t').textContent=`${nn} peça${nn==1?'':'s'} com licença de venda ${nn==1?'ainda não passou':'ainda não passaram'} pela revisão de nome e descrição (as importações novas aparecem aqui). A revisão é automática, uma vez por dia; depois dela, entre no painel de novo para os nomes serem trocados.`;
  parUpdate();
  $('sug').hidden=!nc;$('sug_t').textContent=`${nc} modelo${nc==1?'':'s'} da vitrine ${nc==1?'parece':'parecem'} estar em outro idioma ou ${nc==1?'tem':'têm'} nome de personagem ou marca. A vitrine é em português.`;$('sug_o').textContent=`Ocultar ${nc==1?'este':'esses '+nc}`;$('sug_k').textContent=nc==1?'Está certo, manter':`Estão certos, manter os ${nc}`;
  const t=q.value.trim().toLowerCase();
@@ -890,7 +904,7 @@ function draw(){
  let r=(cat==EXT?ALL().filter(isEx):V().filter(x=>cat=='Todos'||catDe(x)==cat)).filter(x=>!t||(x.t+' '+(x.t0||'')+' '+(x.c||'')+' '+x.x+' '+(x.s||'')+' '+subDe(x)).toLowerCase().includes(t));
  if(tf.value){const[a,b]=tf.value.split('-').map(Number);r=r.filter(x=>x.h>a&&x.h<=b||(a==0&&x.h<=b));}
  if(af.value==='0')r=r.filter(x=>!x.a);
- if(vf.value&&cat!=EXT)r=r.filter(x=>vf.value=='v'?shopVis(x):vf.value=='h'?isHid(x):vf.value=='c'?cand(x):vf.value=='f'?fRev(x):vf.value=='n'?semNome(x):vf.value=='s'?consulteVis(x):!shopVis(x));
+ if(vf.value&&cat!=EXT)r=r.filter(x=>vf.value=='v'?shopVis(x):vf.value=='h'?isHid(x):vf.value=='c'?cand(x):vf.value=='f'?fRev(x):vf.value=='n'?semNome(x):vf.value=='d'?semDesc(x):vf.value=='s'?consulteVis(x):!shopVis(x));
  if(lf.value)r=r.filter(x=>lf.value=='ok'?licOk(x):lf.value=='lib'?!!S.lib[x.id]:!licOk(x));
  qOc.setAttribute('aria-pressed',String(vf.value=='h'));qLi.setAttribute('aria-pressed',String(lf.value=='ok'));flN();
  $('n_oc').textContent=VV.filter(isHid).length;$('n_li').textContent=VV.filter(licOk).length;
@@ -1292,6 +1306,27 @@ $('ct_can').addEventListener('click',()=>{ctm.hidden=true;});
 ctm.addEventListener('click',ev=>{if(ev.target===ctm)ctm.hidden=true;});
 document.addEventListener('keydown',ev=>{if(ev.key=='Escape'&&!ctm.hidden)ctm.hidden=true;});
 
+/* ===== título e descrição detalhada ===== */
+const txtm=$('txtm');let TXID=null;
+const txtBase=x=>descDe(x)||x.x||'';
+const txtConta=()=>{$('tx_n').textContent=$('tx_x').value.length+' de 1500 letras';};
+function abrirTxt(x){TXID=x.id;$('tx_t').value=x.t;$('tx_x').value=txtBase(x);txtConta();
+ $('tx_s').textContent=S.ds[x.id]?'Esta descrição foi escrita por você.':DESCR&&DESCR[x.id]?'Descrição feita pelo Claude a partir das fotos e dos dados do modelo. Se você mudar, vale a sua.':'Ainda sem descrição detalhada. Se a peça está na vitrine, ela é feita sozinha em até um dia.';
+ $('tx_v').hidden=!(S.ds[x.id]&&DESCR&&DESCR[x.id]);txtm.hidden=false;$('tx_x').focus();}
+const fecharTxt=()=>{txtm.hidden=true;TXID=null;};
+$('tx_x').addEventListener('input',txtConta);
+$('tx_can').addEventListener('click',fecharTxt);
+txtm.addEventListener('click',ev=>{if(ev.target===txtm)fecharTxt();});
+document.addEventListener('keydown',ev=>{if(ev.key=='Escape'&&!txtm.hidden)fecharTxt();});
+$('tx_v').addEventListener('click',()=>{const id=TXID,ant=S.ds[id];delete S.ds[id];fecharTxt();refresh();say('Voltou à descrição do Claude.',()=>{S.ds[id]=ant;refresh();});});
+$('txtf').addEventListener('submit',ev=>{ev.preventDefault();const id=TXID,x=ALL().find(d=>d.id==id);if(!x)return;
+ const t=$('tx_t').value.trim(),d=$('tx_x').value.replace(/\r/g,'').trim().slice(0,1500);
+ if(t)x.t=t.slice(0,160);
+ if(d!==txtBase(x).trim()){if(d){S.ds[id]=d;x.x=d.split('\n')[0].slice(0,300);}else{delete S.ds[id];}}
+ fecharTxt();const mostrar=!!S.auto[id]&&!motivoAuto(x);refresh();
+ if(mostrar&&confirm(`Agora o texto parece estar em português. Mostrar "${x.t}" no site?`)){delete S.hid[id];delete S.auto[id];S.ok[id]=1;refresh();say(`"${x.t}" voltou a aparecer no site.`);}
+ else say('Texto atualizado.');});
+
 /* ações dos cards */
 $('gr').addEventListener('click',ev=>{const b=ev.target.closest('button[data-act]');if(!b)return;const id=b.dataset.id,x=ALL().find(d=>d.id==id);if(!x)return;
  const a=b.dataset.act;
@@ -1309,12 +1344,7 @@ $('gr').addEventListener('click',ev=>{const b=ev.target.closest('button[data-act
  else if(a=='del'){S.ex[id]=new Date().toLocaleDateString('pt-BR');refresh();say(`"${x.t}" foi excluído do catálogo.`,()=>{delete S.ex[id];refresh();});}
  else if(a=='res'){const d=S.ex[id];delete S.ex[id];refresh();say(`"${x.t}" voltou ao catálogo.`,()=>{S.ex[id]=d;refresh();});}
  else if(a=='txt'){
-  const t=prompt('Título que aparece na vitrine:',x.t);if(t===null)return;
-  const d=prompt('Descrição curta que aparece na vitrine (em português):',x.x||'');if(d===null)return;
-  x.t=(t.trim()||x.t).slice(0,160);x.x=d.trim().slice(0,300);
-  const mostrar=!!S.auto[id]&&!motivoAuto(x);refresh();
-  if(mostrar&&confirm(`Agora o texto parece estar em português. Mostrar "${x.t}" no site?`)){delete S.hid[id];delete S.auto[id];S.ok[id]=1;refresh();say(`"${x.t}" voltou a aparecer no site.`);}
-  else say('Texto atualizado.');}
+abrirTxt(x);}
  else if(a=='nor'&&x.t0){const ant={t:x.t,x:x.x,g:x.g,t0:x.t0,x0:x.x0,g0:x.g0,ga:x.ga,na:x.na,da:x.da,nv:x.nv};
   x.t=x.t0;x.x=x.x0||'';if(x.g0)x.g=x.g0;delete x.t0;delete x.x0;delete x.g0;delete x.ga;delete x.na;delete x.da;x.nv=0;
   refresh();say(`"${x.t}": voltou ao título e à descrição originais.`,()=>{Object.assign(x,ant);refresh();});}
@@ -1387,8 +1417,8 @@ $('bak').addEventListener('click',()=>{try{const o=stateObj();delete o.token;del
 $('imp').addEventListener('change',async ev=>{const f=ev.target.files[0];if(!f)return;
  try{const o=JSON.parse(await f.text());
   if(!confirm('Importar substitui as escolhas atuais deste painel. Continuar?')){ev.target.value='';return;}
-  const ns={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{},mr:{},mp:{},mx:{},it:{},gl:{},fx:{},gp:{},cs:{},ct:{},cn:{},sc:{},sn:{},sk:S.sk||'',cores:''};
-  if(o.v==2){ns.ex=o.ex||{};ns.hid=o.hid||{};ns.lib=o.lib||{};ns.auto=o.auto||{};ns.ok=o.ok||{};ns.pv=o.pv||{};ns.mk=limpaMk(o.mk);ns.mkd=o.mkd||'';ns.mq=o.mq||{};ns.mr=o.mr||{};ns.mp=o.mp||{};ns.mx=o.mx||{};ns.it=o.it||{};ns.gl=o.gl||{};ns.fx=o.fx||{};ns.gp=o.gp||{};ns.cs=o.cs||{};ns.ct=o.ct||{};ns.cn=o.cn||{};ns.sc=o.sc||{};ns.sn=o.sn||{};ns.cores=o.cores||'';M=o.man||[];IMP=o.imp||[];if(o.P)P={...P0,...o.P};}
+  const ns={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{},mr:{},mp:{},mx:{},it:{},ds:{},gl:{},fx:{},gp:{},cs:{},ct:{},cn:{},sc:{},sn:{},sk:S.sk||'',cores:''};
+  if(o.v==2){ns.ex=o.ex||{};ns.hid=o.hid||{};ns.lib=o.lib||{};ns.auto=o.auto||{};ns.ok=o.ok||{};ns.pv=o.pv||{};ns.mk=limpaMk(o.mk);ns.mkd=o.mkd||'';ns.mq=o.mq||{};ns.mr=o.mr||{};ns.mp=o.mp||{};ns.mx=o.mx||{};ns.it=o.it||{};ns.ds=o.ds||{};ns.gl=o.gl||{};ns.fx=o.fx||{};ns.gp=o.gp||{};ns.cs=o.cs||{};ns.ct=o.ct||{};ns.cn=o.cn||{};ns.sc=o.sc||{};ns.sn=o.sn||{};ns.cores=o.cores||'';M=o.man||[];IMP=o.imp||[];if(o.P)P={...P0,...o.P};}
   else{(o.excluidos||[]).forEach(x=>ns.ex[x.id]=x.em||'importado');(o.ocultos_no_site||[]).forEach(x=>ns.hid[x.id]=1);
    if(Array.isArray(o.itens_manuais))M=o.itens_manuais.map((y,i)=>({id:y.id,src:'man',t:y.nome,g:y.categoria,s:y.subcategoria||'',x:y.descricao||'',i:'',idata:(y.imagem||'').startsWith('data:')?y.imagem:'',w:+y.peso_g||0,h:+y.tempo_s||0,cl:+y.cores||1,a:y.ams?1:0,lc:y.licenca||'Verificar',u:y.link||'',c:'NUMA',l:0,d:0,p:0,np:1,mn:+y.tempo_s||0,mx:+y.tempo_s||0,pf:'Manual',criado:y.criado||'',o:-1e13+i}));
    if(o.parametros_preco)P={...P0,...o.parametros_preco};}
@@ -1495,7 +1525,7 @@ $('imp_ok').addEventListener('click',()=>{if(SUGSEL)NOVOS=NOVOS.filter(x=>SUGSEL
  NOVOS.forEach(x=>{if(x._g&&x._g.length>1){S.gl[x.id]=x._g;S.gp[x.id]=1;ng++;}delete x._g;});
  ATUAL.forEach(u=>{S.gl[u.id]=u.g;S.gp[u.id]=1;if(S.fx[u.id]){S.fx[u.id]=S.fx[u.id].filter(k=>u.g.includes(k));if(!S.fx[u.id].length)delete S.fx[u.id];}});
  IMP=[...NOVOS,...IMP];NOVOS=[];ATUAL=[];PEND=null;SUGSEL=null;
- $('imp_res').innerHTML=`${n?`<p><b>${n}</b> modelo${n==1?'':'s'} adicionado${n==1?'':'s'}.${ocu.length?` ${ocu.length} ${ocu.length==1?'entrou oculto':'entraram ocultos'} (outro idioma ou personagem ou marca).`:''} Só entram na vitrine os que têm licença de venda e não estão ocultos.</p>`:''}${ng+a?`<p><b>${ng+a}</b> modelo${ng+a==1?'':'s'} ${ng+a==1?'ganhou':'ganharam'} fotos extras, e elas <b>ainda não estão na vitrine</b>: ficam retidas até você revisar. Para os que estão na vitrine, use o aviso no alto da lista (<b>Ver quais</b> e <b>Publicar todas</b>) ou o botão <b>Revisar fotos</b> de cada cartão. Os outros (ocultos ou sem licença de venda) ficam guardados até irem para a vitrine.</p>`:''}`;
+ $('imp_res').innerHTML=`${n?`<p><b>${n}</b> modelo${n==1?'':'s'} adicionado${n==1?'':'s'}.${ocu.length?` ${ocu.length} ${ocu.length==1?'entrou oculto':'entraram ocultos'} (outro idioma ou personagem ou marca).`:''} Só entram na vitrine os que têm licença de venda e não estão ocultos. <b>O nome em português e a descrição detalhada são feitos sozinhos</b>, uma vez por dia, para tudo o que estiver na vitrine; não precisa escrever nada.</p>`:''}${ng+a?`<p><b>${ng+a}</b> modelo${ng+a==1?'':'s'} ${ng+a==1?'ganhou':'ganharam'} fotos extras, e elas <b>ainda não estão na vitrine</b>: ficam retidas até você revisar. Para os que estão na vitrine, use o aviso no alto da lista (<b>Ver quais</b> e <b>Publicar todas</b>) ou o botão <b>Revisar fotos</b> de cada cartão. Os outros (ocultos ou sem licença de venda) ficam guardados até irem para a vitrine.</p>`:''}`;
  $('imp_ok').disabled=true;$('imp_ok').textContent=n?'Adicionado':'Atualizado';refresh();say(`${n?`${n} modelo${n==1?'':'s'} importado${n==1?'':'s'} das curtidas.`:''}${n&&(ng+a)?' ':''}${ng+a?`Fotos extras em ${ng+a} modelo${ng+a==1?'':'s'}, retidas até você publicar.`:''}`);});
 $('imp_ler').addEventListener('click',()=>{try{const o=JSON.parse($('imp_t').value);if(!o||o.rfs3d!=='curtidas')throw 0;PEND=o;mostrarImport(o);}catch(_){$('imp_res').innerHTML='<p class="ferr">Não reconheci esses dados. Use o favorito Coletar curtidas e depois Copiar dados.</p>';}});
 window.addEventListener('message',ev=>{if((ev.origin!==MWORIGIN&&ev.origin!==CCORIGIN)||!ev.data||ev.data.rfs3d!=='curtidas')return;PEND=ev.data;if(!$('app').hidden)mostrarImport(PEND);});
@@ -1600,6 +1630,10 @@ window.addEventListener('beforeunload',ev=>{if(PRSB||prsMudou()){ev.preventDefau
 /* ===== nomes revisados e peças parecidas =====
    nomes-rfs.json é um arquivo público que o Claude mantém (nome e descrição em português, termo de busca, grupos de peças parecidas).
    O painel só lê esse arquivo. Nada é trocado em peça que você já editou à mão. */
+async function carregarDescr(){
+ try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),8000);let r;try{r=await fetch('../descricoes.json?t='+Date.now(),{cache:'no-store',signal:ctl.signal});}finally{clearTimeout(tm);}
+  if(!r.ok)return;const j=await r.json();if(j&&j.itens&&typeof j.itens=='object')DESCR=j.itens;}catch(_){}
+}
 async function carregarNomes(){
  try{
   const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),6000);
@@ -1736,7 +1770,7 @@ function soDecor(){IMP=IMP.filter(x=>DECOR.has(x.id));M=M.filter(x=>['Casa e dec
  const tem=new Set([...IMP,...M,...D].map(x=>x.id));for(const k of ['ex','hid','lib','auto','ok','pv','mk','mq','mr','mp','mx','gl','fx','gp','cs','ct','sc'])for(const i of Object.keys(S[k]))if(!tem.has(k=='ok'?i.replace(/^p:/,''):i))delete S[k][i];
  for(const x of [...IMP,...D])if(!['Casa e decoração','Arte e esculturas'].includes(S.ct[x.id]||x.g)){S.ct[x.id]='Casa e decoração';delete S.sc[x.id];}
  const uso=new Set([...IMP,...M,...D].map(x=>S.ct[x.id]||x.g));for(const c of Object.keys(S.cn))if(!uso.has(c))delete S.cn[c];for(const c of Object.keys(S.sn))if(!uso.has(S.sn[c].c))delete S.sn[c];FILTROU=true;}
-function applyState(s){TOKEN=s.token||'';S={ex:s.ex||{},hid:s.hid||{},lib:s.lib||{},auto:s.auto||{},ok:s.ok||{},pv:s.pv||{},mk:limpaMk(s.mk),mkd:s.mkd||'',mq:s.mq||{},mr:s.mr||{},mp:s.mp||{},mx:s.mx||{},it:s.it||{},gl:s.gl||{},fx:s.fx||{},gp:s.gp||{},cs:s.cs||{},ct:s.ct||{},cn:s.cn||{},sc:s.sc||{},sn:s.sn||{},sk:s.sk||'',cores:s.cores||''};M=s.man||[];IMP=s.imp||[];P={...P0,...(s.P||{})};if(!s.rd&&IMP.length)soDecor();catMigra();M.sort((a,b)=>a.o-b.o);}
+function applyState(s){TOKEN=s.token||'';S={ex:s.ex||{},hid:s.hid||{},lib:s.lib||{},auto:s.auto||{},ok:s.ok||{},pv:s.pv||{},mk:limpaMk(s.mk),mkd:s.mkd||'',mq:s.mq||{},mr:s.mr||{},mp:s.mp||{},mx:s.mx||{},it:s.it||{},ds:s.ds||{},gl:s.gl||{},fx:s.fx||{},gp:s.gp||{},cs:s.cs||{},ct:s.ct||{},cn:s.cn||{},sc:s.sc||{},sn:s.sn||{},sk:s.sk||'',cores:s.cores||''};M=s.man||[];IMP=s.imp||[];P={...P0,...(s.P||{})};if(!s.rd&&IMP.length)soDecor();catMigra();M.sort((a,b)=>a.o-b.o);}
 function abrir(){$('gate').hidden=true;$('app').hidden=false;[0,250,800,2000,5000].forEach(ms=>setTimeout(limpaAuto,ms));drawCfg();fromHash();stats();drawChips();draw();if(PEND||VEIOIMP){abrirImp();if(PEND)mostrarImport(PEND);}else if(PENDMK||location.hash=='#mercado'){abrirMk();if(PENDMK)aplicarMk(PENDMK);}}
 async function boot(){
  try{ENC=await loadEnc();}catch(_){gmsg.textContent='Não consegui verificar o acesso agora. Confira a internet e recarregue a página.';return;}
@@ -1752,7 +1786,7 @@ $('gform').addEventListener('submit',async ev=>{ev.preventDefault();gerr.textCon
    try{ENCSHA=ENCTXT?await blobSha(ENCTXT):null;}catch(_){ENCSHA=null;}
    await sincronizarNaEntrada();
    const pub=await lerLoja();if(pub)LASTSHOP=shopSig({itens:pub.itens,consulta:pub.consulta||[],cores:pub.cores});
-   const nA=await carregarNomes();
+   const [nA]=await Promise.all([carregarNomes(),carregarDescr()]);
    abrir();if(FILTROU||nA||shopSig(shopData())!==LASTSHOP)touch();}
   else{
    const pw=$('gpw').value,pw2=$('gpw2').value,tk=$('gtk').value.trim();
