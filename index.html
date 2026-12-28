@@ -428,7 +428,9 @@ const corHtml=x=>`<fieldset class="cor"><legend>Cor da peça</legend><div class=
 /* descrição detalhada: a editada no painel (x.ds) vale mais que a do arquivo descricoes.json; sem nenhuma, fica a curta de sempre.
    O primeiro parágrafo aparece no alto; os outros, com o peso e as cores, ficam em "Sobre a peça", abaixo dos botões. */
 let DESCR={};
-const parDe=x=>String(x.ds||DESCR[x.id]||x.x||'').split(/\n+/).map(t=>t.trim()).filter(Boolean);
+/* texto antigo que a importação cortou com reticências cede o lugar à descrição detalhada */
+const cortado=t=>/^[^\n]{60,190}…$/.test(String(t||'').trim());
+const parDe=x=>String((cortado(x.ds)&&DESCR[x.id])||x.ds||DESCR[x.id]||x.x||'').split(/\n+/).map(t=>t.trim()).filter(Boolean);
 const leadHtml=x=>{const t=parDe(x)[0]||'';return t?`<p class="ds">${e(t)}</p>`:'';};
 const sobreHtml=x=>{const L=parDe(x).slice(1).map(t=>`<p>${e(t)}</p>`),f=[];
  if(x.w>0)f.push(['Peso aproximado',x.w>=1000?(x.w/1000).toLocaleString('pt-BR',{maximumFractionDigits:2})+' kg':Math.round(x.w)+' g']);

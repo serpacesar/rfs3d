@@ -729,9 +729,11 @@ const fotBtn=x=>{const g=galeria(x);if(g.length<2)return '';const o=fotosOk(x).l
 /* descrição detalhada: S.ds[id] = a que você escreveu; DESCR = arquivo descricoes.json, mantido pelo Claude. A sua sempre vale.
    Peça na vitrine ainda sem descrição leva junto o que ajuda a escrevê-la: texto do criador (xa), peso, cores e até 4 fotos (fd). A vitrine não mostra xa nem fd. */
 let DESCR=null;
-const dsMinha=x=>S.ds[x.id]||(x.src=='man'?(x.x||'').trim():'');
+/* texto antigo que a importação cortou com reticências não conta como seu quando já existe descrição detalhada */
+const cortado=t=>/^[^\n]{60,190}…$/.test(String(t||'').trim());
+const dsMinha=x=>(!(DESCR&&DESCR[x.id]&&cortado(S.ds[x.id]))&&S.ds[x.id])||(x.src=='man'?(x.x||'').trim():'');
 const descDe=x=>dsMinha(x)||(DESCR&&DESCR[x.id])||'';
-const semDesc=x=>!!DESCR&&naVit(x)&&!descDe(x);
+const semDesc=x=>!!DESCR&&naVit(x)&&(!descDe(x)||(!DESCR[x.id]&&cortado(S.ds[x.id])));
 const comDesc=(x,o)=>{const m=dsMinha(x);if(m)o.ds=m;if(naVit(x)){if(x.w>0)o.w=x.w;if(x.cl>0)o.cl=x.cl;}
  if(semDesc(x)){if((x.x0||x.x||'').trim())o.xa=(x.x0||x.x).trim();const f=fotosOk(x).slice(0,4);if(f.length>1)o.fd=f;}return o;};
 const shopItem=x=>{const o={id:x.id,t:x.t,c:x.src=='man'?'':x.c,lic:(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,g:catDe(x),x:x.x||'',w:x.w,cl:x.cl,h:x.h,d:x.d||0,pr:price(x),u:x.u||'',i:capaFoto(x)||x.i||''};const g=fotosOk(x);if(galeria(x).length>1&&!gPend(x)&&g.length>1)o.ims=g;const sb=subDe(x);if(sb)o.sb=sb;return comDesc(x,o);};
@@ -1311,8 +1313,8 @@ const txtm=$('txtm');let TXID=null;
 const txtBase=x=>descDe(x)||x.x||'';
 const txtConta=()=>{$('tx_n').textContent=$('tx_x').value.length+' de 1500 letras';};
 function abrirTxt(x){TXID=x.id;$('tx_t').value=x.t;$('tx_x').value=txtBase(x);txtConta();
- $('tx_s').textContent=S.ds[x.id]?'Esta descrição foi escrita por você.':DESCR&&DESCR[x.id]?'Descrição feita pelo Claude a partir das fotos e dos dados do modelo. Se você mudar, vale a sua.':'Ainda sem descrição detalhada. Se a peça está na vitrine, o Claude escreve em até um dia e publica depois do seu OK.';
- $('tx_v').hidden=!(S.ds[x.id]&&DESCR&&DESCR[x.id]);txtm.hidden=false;$('tx_x').focus();}
+ $('tx_s').textContent=S.ds[x.id]&&dsMinha(x)?'Esta descrição foi escrita por você.':DESCR&&DESCR[x.id]?'Descrição feita pelo Claude a partir das fotos e dos dados do modelo. Se você mudar, vale a sua.':'Ainda sem descrição detalhada. Se a peça está na vitrine, o Claude escreve em até um dia e publica depois do seu OK.';
+ $('tx_v').hidden=!(S.ds[x.id]&&dsMinha(x)&&DESCR&&DESCR[x.id]);txtm.hidden=false;$('tx_x').focus();}
 const fecharTxt=()=>{txtm.hidden=true;TXID=null;};
 $('tx_x').addEventListener('input',txtConta);
 $('tx_can').addEventListener('click',fecharTxt);
