@@ -2,6 +2,112 @@
 "v": 1,
 "em": "2026-12-28",
 "itens": {
+"65e020f931e3b3484b3782af": {
+"tp": "titulo",
+"m": "O título está no plural, mas o preço cobre 1 vaso.",
+"o": "O perfil tem 141 g. O conjunto completo da foto pesa cerca de 900 g.",
+"k": "94bb8b85"
+},
+"665c2a94c6a6840e0ba89486": {
+"tp": "conteudo",
+"m": "O peso cobre só a base, e o anúncio promete a cúpula também.",
+"o": "O perfil se chama \"LAMP BODY\" (379 g). As cúpulas são perfis à parte, de 32 a 50 g cada, e ainda há o encaixe.",
+"k": "8d1c4f6b"
+},
+"685673960731412304490b5a": {
+"tp": "qtd",
+"m": "O anúncio diz 1 vaso, mas o peso cobre 2.",
+"o": "O perfil (87 g) traz um vaso de 16 cm e um de 18 cm, os dois da foto.",
+"s": "Conjunto com 2 vasos\nUm de 16 cm e um de 18 cm.",
+"k": "0c46d852"
+},
+"68e25e8eaaaa058eab5e2382": {
+"tp": "conteudo",
+"m": "O tamanho da descrição não bate com o do peso.",
+"o": "O perfil de 14 g é a versão a 50%. O cubo de 11,1 cm que a descrição promete pesa cerca de 81 g.",
+"k": "27b8f6fa"
+},
+"6929b10cbab99c261cd308d4": {
+"tp": "qtd",
+"m": "O anúncio diz 1 vaso, mas o peso cobre 4.",
+"o": "O perfil (913 g) traz 4 vasos, um por chapa.",
+"k": "c8a1e62b"
+},
+"6929fcc6bab99c261cd7b774": {
+"tp": "qtd",
+"m": "O anúncio diz 1 vaso, mas o peso cobre 5.",
+"o": "O perfil (431 g) traz 5 chapas com 1 vaso cada. O de 15 cm pesa 27 g.",
+"k": "cff28654"
+},
+"6948107bbab75d5bfdaeb7f5": {
+"tp": "qtd",
+"m": "O anúncio diz 1 pote, mas o peso cobre 2.",
+"o": "O perfil (218 g) traz 2 potes com tampa, o grande e o pequeno da foto.",
+"s": "Conjunto com 2 potes com tampa\nUm grande e um pequeno.",
+"k": "57bc13d5"
+},
+"69b0f3fb166c9aed9220701a": {
+"tp": "conteudo",
+"m": "O arquivo traz mais do que o anúncio diz.",
+"o": "O perfil (129 g) tem as 3 tulipas com o vasinho, uma base de madeira e um regadorzinho.",
+"s": "1 vasinho com 3 tulipas\nA base e o regador em miniatura acompanham.",
+"k": "66cb2e5d"
+},
+"6a18577376a7e500235d3776": {
+"tp": "conteudo",
+"m": "O peso é da versão mini.",
+"o": "O perfil \"mini size\" tem 3 g. Os outros tamanhos pesam 6 e 16 g. Confirme qual você quer vender.",
+"k": "347b9d7b"
+},
+"6ac51562faee9c1a197b689f": {
+"tp": "conteudo",
+"m": "O cliente escolhe o tamanho, mas o preço é o do vaso menor.",
+"o": "O perfil \"smaller\" (401 g) é o de 17,6 cm de altura. O de 25 cm é outro perfil, com 695 g.",
+"k": "6ba33a53"
+},
+"6ac7af4cfaee9c1a199c3feb": {
+"tp": "qtd",
+"m": "O anúncio promete 3 peças, mas o peso cobre só o vaso.",
+"o": "O perfil (425 g) traz 1 objeto, o vaso. Os 2 porta-velas são arquivos à parte.",
+"k": "cd0c3944"
+},
+"6ae70f7a9ec5138bb62b536a": {
+"tp": "titulo",
+"m": "O título não diz o que é a peça.",
+"o": "É um enfeite redondo recortado, para árvore ou janela (41 g). Sugestão: \"Enfeite de Natal redondo com cena de inverno\".",
+"k": "d5d676ca"
+},
+"6b059e132ed4c3d621a1e399": {
+"tp": "qtd",
+"m": "O anúncio diz 9 enfeites, mas o arquivo traz 11.",
+"o": "A foto e a página mostram 9, o título original diz \"set of 5\", e o perfil (82 g) tem 11 objetos.",
+"k": "9090a53b"
+},
+"6b11a72a7ce50e26010263d1": {
+"tp": "titulo",
+"m": "O título não diz o que é a peça.",
+"o": "É um enfeite em forma de estrela, com casinha e pinheiros, para vela de LED (78 g).",
+"k": "222023bb"
+},
+"6b19a3dd941555ba5dd0c21a": {
+"tp": "qtd",
+"m": "O anúncio diz 1 vaso, mas o peso cobre 2.",
+"o": "O perfil (109 g) traz os 2 tamanhos da foto, um por chapa.",
+"s": "Conjunto com 2 vasos\nUm grande e um pequeno, como na foto.",
+"k": "a2e588fe"
+},
+"6b19beec65da863375944b71": {
+"tp": "titulo",
+"m": "O título \"Decoração de Casa\" não diz o que é a peça.",
+"o": "É um letreiro HOME em peça única (48 g). Sugestão: \"Letreiro HOME de mesa\".",
+"k": "def07525"
+},
+"69f54b54bd080ef0d33a4cf5": {
+"tp": "titulo",
+"m": "O título diz \"escultura\", mas a peça é um porta-lápis.",
+"o": "O criador descreve um porta-lápis de metal torcido (114 g). Sugestão: \"Porta-lápis torcido\".",
+"k": "1b9102c1"
+},
 "1339226": {
 "tp": "qtd",
 "m": "O anúncio diz 1 vaso, mas o peso cobre os 3 modelos.",
@@ -105,6 +211,18 @@
 "m": "O anúncio não diz quantos porta-copos o preço cobre.",
 "o": "O perfil padrão (258 g) traz 5 chapas com 4 porta-copos cada (20 no total) e 2 suportes, para 4 e para 8.",
 "k": "55ceccc0"
+},
+"pr1586701": {
+"tp": "origem",
+"m": "Confirme se o preço cobre os 4 animais.",
+"o": "O Printables bloqueia a leitura automática, então não abri o arquivo. O texto do criador fala em 4 figuras de 7 a 10 cm, e o peso é de 126 g, cerca de 31 g cada.",
+"k": "9f62bf8e"
+},
+"pr290766": {
+"tp": "origem",
+"m": "Confirme se o preço cobre as 2 peças.",
+"o": "O Printables bloqueia a leitura automática, então não abri o arquivo. O título fala em conjunto de vaso e cachepô, e o peso é de 66 g para os dois.",
+"k": "73aed450"
 }
 }
 }
