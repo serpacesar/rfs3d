@@ -81,6 +81,7 @@ body.selon{padding-bottom:190px}body.selon .toast{bottom:auto;top:64px}body.selo
 .qf button:hover{background:light-dark(#efe5d4,#33291f)}
 .qf button[aria-pressed=true]{color:#fff}
 .qf #q_oc[aria-pressed=true]{background:#c62828;border-color:#c62828}
+.qf #q_rv[aria-pressed=true]{background:#8a5200;border-color:#8a5200}
 .qf #q_li[aria-pressed=true]{background:var(--g);border-color:var(--g)}
 .qf button[aria-pressed=true] b{background:rgba(255,255,255,.28)}
 .addb{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--acc);color:#fff;cursor:pointer}
@@ -252,6 +253,10 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 #par_abrir[hidden]{display:none}
 .rvw{margin:0;padding:8px 14px;font-size:13px;line-height:1.5;color:var(--mut);border-top:1px solid var(--line)}
 .rvw b{color:var(--ink)}
+.rvq{margin:0 0 6px;padding:10px 12px;border-radius:10px;border:1px solid #d9a441;background:light-dark(#fff6e0,#3a2d10);color:var(--ink);font-size:14px;overflow-wrap:anywhere}
+.rvq p{margin:0 0 6px}
+.rvq .rvb{display:flex;flex-wrap:wrap;gap:8px}
+main .card>.rvw .rvq button{width:auto;flex:0 1 auto;margin:0;min-height:44px;padding:0 14px;background:var(--card)}
 .rvw button{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:2px 10px;cursor:pointer;margin-left:4px}
 .pgp{margin:14px 0 4px;padding:12px;border:1px solid var(--line);border-radius:12px}
 .pgp.done{opacity:.72}
@@ -412,6 +417,7 @@ body{font-family:Montserrat,system-ui,sans-serif;font-size:15.5px}h1,.brand h1,.
 <div class="sug" id="fnv" role="status" hidden><span id="fnv_t"></span><button type="button" id="fnv_ver">Ver quais</button><button type="button" id="fnv_pub" class="pri">Publicar todas</button></div>
 <div class="sug" id="pnv" role="status" hidden><span id="pnv_t"></span><button type="button" id="pnv_ver" class="pri">Verificar parecidos</button></div>
 <div class="sug" id="sug" role="status" hidden><span id="sug_t"></span><button type="button" id="sug_ver">Ver quais</button><button type="button" id="sug_k">Está certo, manter</button><button type="button" id="sug_o" class="pri">Ocultar</button></div>
+<div class="sug" id="rqv" role="status" hidden><span id="rqv_t"></span><button type="button" id="rqv_ver" class="pri">Revisar</button></div>
 <div class="sug" id="nrv" role="status" hidden><span id="nrv_t"></span><button type="button" id="nrv_ver">Ver quais</button></div>
 </details>
 <div class="row tb">
@@ -438,10 +444,10 @@ body{font-family:Montserrat,system-ui,sans-serif;font-size:15.5px}h1,.brand h1,.
 <select id="so" aria-label="Ordenar"><option value="0">Ordem das curtidas</option><option value="l">Mais curtidos</option><option value="d">Mais baixados</option><option value="p">Mais impressos</option><option value="t">Nome (A–Z)</option><option value="v">Menor preço de venda</option><option value="V">Maior preço de venda</option><option value="h">Mais rápidos de imprimir</option><option value="H">Mais demorados</option></select>
 <select id="sbf" aria-label="Subcategoria" hidden></select>
 <button type="button" id="fl_b" class="flb" aria-expanded="false" aria-controls="fl">Filtros <b id="fl_n" hidden>0</b></button>
-<div class="qf" role="group" aria-label="Filtros rápidos"><button type="button" id="q_oc" aria-pressed="false">Ocultos <b id="n_oc">0</b></button><button type="button" id="q_li" aria-pressed="false">Com licença para vender <b id="n_li">0</b></button></div>
+<div class="qf" role="group" aria-label="Filtros rápidos"><button type="button" id="q_oc" aria-pressed="false">Ocultos <b id="n_oc">0</b></button><button type="button" id="q_rv" aria-pressed="false" title="Peças em que o anúncio pode não bater com o arquivo de origem">Revisar conteúdo e quantidade <b id="n_rv">0</b></button><button type="button" id="q_li" aria-pressed="false">Com licença para vender <b id="n_li">0</b></button></div>
 </div>
 <div class="row fl" id="fl" hidden>
-<select id="vf" aria-label="Visibilidade no site"><option value="">No site e fora do site</option><option value="v">Só no site</option><option value="h">Só ocultos</option><option value="s">Só sob consulta (sem preço)</option><option value="o">Só fora do site (só por link)</option><option value="c">Sugeridos para ocultar</option><option value="n">Sem nome revisado</option><option value="d">Sem descrição detalhada</option><option value="f">Fotos para revisar</option></select>
+<select id="vf" aria-label="Visibilidade no site"><option value="">No site e fora do site</option><option value="v">Só no site</option><option value="h">Só ocultos</option><option value="s">Só sob consulta (sem preço)</option><option value="o">Só fora do site (só por link)</option><option value="c">Sugeridos para ocultar</option><option value="n">Sem nome revisado</option><option value="d">Sem descrição detalhada</option><option value="f">Fotos para revisar</option><option value="r">Revisar conteúdo e quantidade</option></select>
 <select id="lf" aria-label="Licença"><option value="">Qualquer licença</option><option value="ok">Com licença para vender</option><option value="lib">Licença comercial informada por mim</option><option value="no">Exigem licença comercial</option></select>
 <select id="sf" aria-label="Origem"><option value="">Todas as origens</option><option value="mw">Só do MakerWorld</option><option value="cc">Só do Creality Cloud</option><option value="pr">Só do Printables</option><option value="man">Só inseridos manualmente</option></select>
 <select id="tf" aria-label="Tempo de impressão"><option value="">Qualquer tempo</option><option value="0-3600">Até 1 h</option><option value="3600-10800">1 a 3 h</option><option value="10800-28800">3 a 8 h</option><option value="28800-1e9">Mais de 8 h</option></select>
@@ -660,7 +666,7 @@ const k=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1).replace('.',',')+' mil':String
 
 /* licenças */
 const LICOK=new Set(['BY','BY-SA','BY-ND','CC0','Própria','Comercial adquirida']);
-let S={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{},mr:{},mp:{},mx:{},it:{},ds:{},inc:{},gl:{},fx:{},gp:{},cs:{},ct:{},cn:{},sc:{},sn:{},sk:'',cores:''};
+let S={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{},mr:{},mp:{},mx:{},it:{},ds:{},inc:{},rv:{},gl:{},fx:{},gp:{},cs:{},ct:{},cn:{},sc:{},sn:{},sk:'',cores:''};
 let M=[];
 let IMP=[];
 let NOMES=null;
@@ -737,6 +743,11 @@ const cortado=t=>/^[^\n]{60,190}…$/.test(String(t||'').trim());
 const dsMinha=x=>(!(DESCR&&DESCR[x.id]&&cortado(S.ds[x.id]))&&S.ds[x.id])||(x.src=='man'?(x.x||'').trim():'');
 const descDe=x=>dsMinha(x)||(DESCR&&DESCR[x.id])||'';
 const semDesc=x=>!!DESCR&&naVit(x)&&(!descDe(x)||(!DESCR[x.id]&&cortado(S.ds[x.id])));
+/* revisão de conteúdo e quantidade: admin/revisao.json (mantido pelo Claude) = {id:{k,tp,m,o,s}}; S.rv[id]=k quando você resolve. Dúvida nova muda o k e a peça volta */
+let REV=null;const RVT={qtd:'Quantidade',conteudo:'Conteúdo',titulo:'Título',origem:'Origem'};
+const revDe=x=>REV&&!isEx(x)&&REV[x.id]&&S.rv[x.id]!==REV[x.id].k?REV[x.id]:null;
+const revBox=x=>{const r=revDe(x);if(!r)return '';const b=(a,t)=>`<button type="button" data-act="${a}" data-id="${e(x.id)}">${t}</button>`;
+ return `<div class="rvq"><p><b>Revisar ${e((RVT[r.tp]||'conteúdo').toLowerCase())}:</b> ${e(r.m)}</p>${r.o?`<p><b>Na origem:</b> ${e(r.o)}</p>`:''}<p><b>No anúncio:</b> ${e(incDe(x).split('\n').join('. '))}</p>${r.s?`<p><b>Texto sugerido:</b> ${e(r.s.split('\n').join('. '))}</p>`:''}<div class="rvb">${r.s?b('rvs','Usar sugestão'):''}${x.imp?b('txt','Editar texto'):''}${b('rvk','Está certo')}</div></div>`;};
 /* o que o cliente recebe: S.inc[id] = o que você escreveu; CONT = arquivo conteudo.json, mantido pelo Claude. O seu sempre vale; sem nenhum, a vitrine mostra "1 unidade" */
 let CONT=null;
 const incDe=x=>S.inc[x.id]||(CONT&&CONT[x.id])||'1 unidade';
@@ -785,8 +796,8 @@ async function lerLoja(){try{const r=await fetch(GH+'loja-itens.json?ref='+BR+'&
 /* ===== salvar ===== */
 /* versão do formato das escolhas guardadas: aumentar sempre que o painel passar a guardar um campo novo.
    Uma página mais antiga que os dados já salvos se recusa a gravar (senão apagaria o que ela não conhece). */
-const BUILD=10;
-const stateObj=()=>({v:2,ver:BUILD,token:TOKEN,ex:S.ex,hid:S.hid,lib:S.lib,auto:S.auto,ok:S.ok,pv:S.pv,mk:S.mk,mkd:S.mkd,mq:S.mq,mr:S.mr,mp:S.mp,mx:S.mx,it:S.it,ds:S.ds,inc:S.inc,sk:S.sk,gl:S.gl,fx:S.fx,gp:S.gp,cs:S.cs,ct:S.ct,cn:S.cn,sc:S.sc,sn:S.sn,cores:S.cores,rd:1,man:M.map(({idata,...r})=>r),imp:IMP,P});
+const BUILD=11;
+const stateObj=()=>({v:2,ver:BUILD,token:TOKEN,ex:S.ex,hid:S.hid,lib:S.lib,auto:S.auto,ok:S.ok,pv:S.pv,mk:S.mk,mkd:S.mkd,mq:S.mq,mr:S.mr,mp:S.mp,mx:S.mx,it:S.it,ds:S.ds,inc:S.inc,rv:S.rv,sk:S.sk,gl:S.gl,fx:S.fx,gp:S.gp,cs:S.cs,ct:S.ct,cn:S.cn,sc:S.sc,sn:S.sn,cores:S.cores,rd:1,man:M.map(({idata,...r})=>r),imp:IMP,P});
 async function doSave(){
  if(ENCSHA){const cur=await ghSha('admin/estado.enc.json');if(cur!==ENCSHA){await juntar();ENCSHA=cur;}}
  for(const m of M){if(m.idata){await ghPut('img/'+m.id+'.jpg',m.idata.split(',')[1],'Imagem: '+m.t);m.i='img/'+m.id+'.jpg?v='+Date.now();delete m.idata;}}
@@ -799,7 +810,7 @@ let BASE=null;
 const J=x=>JSON.stringify(x);
 function mergeMap(b,l,r){b=b||{};l=l||{};const o={...(r||{})};for(const k of new Set([...Object.keys(b),...Object.keys(l)])){if(J(b[k])===J(l[k]))continue;if(l[k]===undefined)delete o[k];else o[k]=l[k];}return o;}
 function mergeArr(b,l,r){const m=a=>Object.fromEntries((a||[]).map(x=>[x.id,x])),mm=mergeMap(m(b),m(l),m(r)),vis=new Set(),out=[];for(const x of [...(l||[]),...(r||[])])if(mm[x.id]&&!vis.has(x.id)){vis.add(x.id);out.push(mm[x.id]);}return out;}
-function merge3(b,l,r){const o={...r};for(const k of ['ex','hid','lib','auto','ok','pv','mq','mr','mp','mx','it','ds','inc','mk','P','gl','fx','gp','cs','ct','cn','sc','sn'])o[k]=mergeMap(b[k],l[k],r[k]);for(const k of ['man','imp'])o[k]=mergeArr(b[k],l[k],r[k]);for(const k of ['mkd','sk','cores'])o[k]=J(b[k])!==J(l[k])?l[k]:r[k];o.v=2;o.token=TOKEN;return o;}
+function merge3(b,l,r){const o={...r};for(const k of ['ex','hid','lib','auto','ok','pv','mq','mr','mp','mx','it','ds','inc','rv','mk','P','gl','fx','gp','cs','ct','cn','sc','sn'])o[k]=mergeMap(b[k],l[k],r[k]);for(const k of ['man','imp'])o[k]=mergeArr(b[k],l[k],r[k]);for(const k of ['mkd','sk','cores'])o[k]=J(b[k])!==J(l[k])?l[k]:r[k];o.v=2;o.token=TOKEN;return o;}
 async function lerRemoto(){const r=await fetch(GH+'admin/estado.enc.json?ref='+BR+'&t='+Date.now(),{headers:{...hd(),Accept:'application/vnd.github.raw+json'},cache:'no-store'});if(!r.ok)throw 0;const f=await r.json();if(f.salt!==b64e(SALT))throw 0;
  const o=await abreTxt(f,await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(f.iv)},KEY,b64d(f.ct)));
  if((o.ver||0)>BUILD){const e=new Error('PAGINA_ANTIGA');e.antiga=true;throw e;}
@@ -835,7 +846,7 @@ ch.addEventListener('keydown',ev=>{if(!['ArrowRight','ArrowLeft'].includes(ev.ke
 const fromHash=()=>{const h=location.hash.slice(1);cat=tabs().find(c=>slug(c)==h)||'Todos';};
 window.addEventListener('hashchange',()=>{fromHash();drawChips();draw();});
 
-const q=$('q'),so=$('so'),tf=$('tf'),af=$('af'),vf=$('vf'),lf=$('lf'),sf=$('sf'),qOc=$('q_oc'),qLi=$('q_li');
+const q=$('q'),so=$('so'),tf=$('tf'),af=$('af'),vf=$('vf'),lf=$('lf'),sf=$('sf'),qOc=$('q_oc'),qLi=$('q_li'),qRv=$('q_rv');
 const pct=n=>(n>0?'+':'')+n.toLocaleString('pt-BR',{maximumFractionDigits:0})+'%';
 const dataBR=s=>{const d=new Date(/^\d{4}-\d\d-\d\d$/.test(s)?s+'T12:00':s);return isNaN(d)?'':d.toLocaleDateString('pt-BR');};
 function precoBox(x){
@@ -879,12 +890,13 @@ function card(x){
  const nt=(nomeDe(x)||{}).nt,t0=x.t0&&x.t0!==x.t?x.t0:'';
  const rvw=!isEx(x)&&(t0||nt)?`<p class="rvw">${t0?`<b>Título original:</b> ${e(t0)} <button type="button" data-act="nor" data-id="${e(x.id)}">Voltar ao original</button>`:''}${nt?`${t0?'<br>':''}<b>Revisão:</b> ${e(nt)}.`:''}</p>`:'';
  const csb=(!man&&!licOk(x)&&!off)?`<button type="button" class="lk ${S.cs[x.id]?'on':''}" data-act="cs" data-id="${e(x.id)}" aria-pressed="${!!S.cs[x.id]}" title="${S.cs[x.id]?'Aparece na vitrine como Consulte, sem preço. Clique para tirar':'Mostrar na vitrine como Consulte, sem preço e sem cesta'}">${S.cs[x.id]?'✓ Consulte':'Exibir Consulte'}</button>`:'';
+ const rvq=revBox(x);
  const keep=ac?`<button type="button" class="lk" data-act="ok" data-id="${e(x.id)}">Manter no site</button>`:'';
  const ctb=isEx(x)?'':`<label class="ctl"><span>Categoria</span><select data-ct="${e(x.id)}">${CATOPS.map(c=>`<option${c==catDe(x)?' selected':''}>${e(c)}</option>`).join('')}<option value="__new">+ Nova categoria…</option></select></label><label class="ctl"><span>Subcategoria</span><select data-cs="${e(x.id)}"><option value="">Nenhuma</option>${(SUBOPS[catDe(x)]||[]).map(c=>`<option${c==subDe(x)?' selected':''}>${e(c)}</option>`).join('')}<option value="__new">+ Nova subcategoria…</option></select></label>`;
  const slb=SELON&&!isEx(x)?`<label class="selb"><input type="checkbox" data-sel="${e(x.id)}"${SEL.has(x.id)?' checked':''}> Selecionar</label>`:'';
  const act=isEx(x)?`<button type="button" class="on" data-act="res" data-id="${e(x.id)}">Restaurar no catálogo</button>`:
   `${ctb}${lnr}${keep}${lib}${csb}${man?`<button type="button" data-act="edt" data-id="${e(x.id)}">Editar</button>`:''}${x.imp?`<button type="button" data-act="txt" data-id="${e(x.id)}" title="Editar o título e a descrição detalhada">Editar texto</button>`:''}${fotBtn(x)}<button type="button" class="hd ${off?'on':''}" data-act="hid" data-id="${e(x.id)}" aria-pressed="${off}">${off?'Mostrar no site':'Ocultar do site'}</button><button type="button" class="del" data-act="del" data-id="${e(x.id)}">Excluir</button>`;
- return `<article class="card${off?' off':''}${SELON&&SEL.has(x.id)?' sel':''}">${slb}${inner}${pz}${aut}${rvw}<div class="act">${act}</div></article>`;
+ return `<article class="card${off?' off':''}${SELON&&SEL.has(x.id)?' sel':''}">${slb}${inner}${pz}${aut}${rvq?`<div class="rvw">${rvq}${rvw?rvw.replace('<p class="rvw">','').replace(/<\/p>$/,''):''}</div>`:rvw}<div class="act">${act}</div></article>`;
 }
 let LISTA=[],CATOPS=[],SUBOPS={},SELON=false,SUBF='';const SEL=new Set();
 /* aviso do "Consulte": só aparece com o filtro "Exigem licença comercial"; age sobre a lista que está na tela */
@@ -903,6 +915,8 @@ function draw(){
  const nf=VV.filter(fRev).length;if(!nf&&vf.value=='f')vf.value='';
  $('fnv').hidden=!nf;$('fnv_t').textContent=`${nf} modelo${nf==1?'':'s'} com fotos novas ${nf==1?'aguarda':'aguardam'} a sua revisão. As fotos extras só vão para a vitrine depois que você publicar; até lá a vitrine continua só com a capa.`;$('fnv_pub').textContent=nf==1?'Publicar':'Publicar todas';
  $('nrv').hidden=!nn;$('nrv_t').textContent=`${nn} peça${nn==1?'':'s'} com licença de venda ${nn==1?'ainda não passou':'ainda não passaram'} pela revisão de nome e descrição (as importações novas aparecem aqui). O Claude revisa uma vez por dia e publica depois do seu OK no projeto; em seguida, entre no painel de novo para os nomes serem trocados.`;
+ const nr=VV.filter(revDe).length;$('n_rv').textContent=nr;qRv.hidden=!nr;if(!nr&&vf.value=='r')vf.value='';
+ $('rqv').hidden=!nr;$('rqv_t').textContent=`${nr} peça${nr==1?'':'s'} com dúvida de conteúdo ou quantidade: o anúncio pode não bater com o arquivo de origem.`;
  parUpdate();
  $('sug').hidden=!nc;$('sug_t').textContent=`${nc} modelo${nc==1?'':'s'} da vitrine ${nc==1?'parece':'parecem'} estar em outro idioma ou ${nc==1?'tem':'têm'} nome de personagem ou marca. A vitrine é em português.`;$('sug_o').textContent=`Ocultar ${nc==1?'este':'esses '+nc}`;$('sug_k').textContent=nc==1?'Está certo, manter':`Estão certos, manter os ${nc}`;
  const t=q.value.trim().toLowerCase();
@@ -912,9 +926,9 @@ function draw(){
  let r=(cat==EXT?ALL().filter(isEx):V().filter(x=>cat=='Todos'||catDe(x)==cat)).filter(x=>!t||(x.t+' '+(x.t0||'')+' '+(x.c||'')+' '+x.x+' '+(x.s||'')+' '+subDe(x)).toLowerCase().includes(t));
  if(tf.value){const[a,b]=tf.value.split('-').map(Number);r=r.filter(x=>x.h>a&&x.h<=b||(a==0&&x.h<=b));}
  if(af.value==='0')r=r.filter(x=>!x.a);
- if(vf.value&&cat!=EXT)r=r.filter(x=>vf.value=='v'?shopVis(x):vf.value=='h'?isHid(x):vf.value=='c'?cand(x):vf.value=='f'?fRev(x):vf.value=='n'?semNome(x):vf.value=='d'?semDesc(x):vf.value=='s'?consulteVis(x):!shopVis(x));
+ if(vf.value&&cat!=EXT)r=r.filter(x=>vf.value=='v'?shopVis(x):vf.value=='h'?isHid(x):vf.value=='c'?cand(x):vf.value=='f'?fRev(x):vf.value=='n'?semNome(x):vf.value=='d'?semDesc(x):vf.value=='r'?!!revDe(x):vf.value=='s'?consulteVis(x):!shopVis(x));
  if(lf.value)r=r.filter(x=>lf.value=='ok'?licOk(x):lf.value=='lib'?!!S.lib[x.id]:!licOk(x));
- qOc.setAttribute('aria-pressed',String(vf.value=='h'));qLi.setAttribute('aria-pressed',String(lf.value=='ok'));flN();
+ qOc.setAttribute('aria-pressed',String(vf.value=='h'));qLi.setAttribute('aria-pressed',String(lf.value=='ok'));qRv.setAttribute('aria-pressed',String(vf.value=='r'));flN();
  $('n_oc').textContent=VV.filter(isHid).length;$('n_li').textContent=VV.filter(licOk).length;
  if(sf.value)r=r.filter(x=>x.src==sf.value);
  if(SUBF)r=r.filter(x=>SUBF=='__0'?!subDe(x):subDe(x)==SUBF);
@@ -942,9 +956,10 @@ const FL=[vf,lf,sf,tf,af],flA=on=>{$('fl').hidden=!on;$('fl_b').setAttribute('ar
 const flN=()=>{const n=FL.filter(f=>f.value).length;$('fl_n').textContent=n;$('fl_n').hidden=!n;$('fl_l').disabled=!n;};
 $('fl_b').addEventListener('click',()=>flA($('fl').hidden));
 $('fl_l').addEventListener('click',()=>{FL.forEach(f=>{f.value='';});draw();});
-const AVS=['fnv','pnv','sug','nrv'],avN=()=>{const L=AVS.filter(i=>!$(i).hidden);$('avs').hidden=!L.length;$('avs_n').textContent=L.length;$('avs_t').textContent=L.length?$(L[0]+'_t').textContent+(L.length>1?' …':''):'';};
+const AVS=['rqv','fnv','pnv','sug','nrv'],avN=()=>{const L=AVS.filter(i=>!$(i).hidden);$('avs').hidden=!L.length;$('avs_n').textContent=L.length;$('avs_t').textContent=L.length?$(L[0]+'_t').textContent+(L.length>1?' …':''):'';};
 {const mo=new MutationObserver(avN);AVS.forEach(i=>mo.observe($(i),{attributes:true,attributeFilter:['hidden'],childList:true,subtree:true,characterData:true}));}
 qOc.addEventListener('click',()=>{vf.value=vf.value=='h'?'':'h';draw();});
+qRv.addEventListener('click',()=>{vf.value=vf.value=='r'?'':'r';draw();});
 qLi.addEventListener('click',()=>{lf.value=lf.value=='ok'?'':'ok';draw();});
 $('sug_ver').addEventListener('click',()=>{vf.value='c';lf.value='';sf.value='';q.value='';af.value='';tf.value='';cat='Todos';drawChips();draw();$('gr').scrollIntoView({block:'start'});});
 $('sug_k').addEventListener('click',()=>{
@@ -1330,9 +1345,11 @@ $('tx_v').addEventListener('click',()=>{const id=TXID,ant=S.ds[id];delete S.ds[i
 $('txtf').addEventListener('submit',ev=>{ev.preventDefault();const id=TXID,x=ALL().find(d=>d.id==id);if(!x)return;
  const t=$('tx_t').value.trim(),d=$('tx_x').value.replace(/\r/g,'').trim().slice(0,1500);
  const r=$('tx_r').value.split(/[\r\n]+/).map(l=>l.trim()).filter(Boolean).join('\n').slice(0,300);
+ const rq=revDe(x),ta=x.t+'\n'+incDe(x)+'\n'+txtBase(x).trim();
  if(!r)delete S.inc[id];else if(r!==incDe(x))S.inc[id]=r;
  if(t)x.t=t.slice(0,160);
  if(d!==txtBase(x).trim()){if(d){S.ds[id]=d;x.x=d.split('\n')[0].slice(0,300);}else{delete S.ds[id];}}
+ if(rq&&ta!==x.t+'\n'+incDe(x)+'\n'+txtBase(x).trim())S.rv[id]=rq.k;   /* corrigiu: sai da revisão */
  fecharTxt();const mostrar=!!S.auto[id]&&!motivoAuto(x);refresh();
  if(mostrar&&confirm(`Agora o texto parece estar em português. Mostrar "${x.t}" no site?`)){delete S.hid[id];delete S.auto[id];S.ok[id]=1;refresh();say(`"${x.t}" voltou a aparecer no site.`);}
  else say('Texto atualizado.');});
@@ -1353,6 +1370,7 @@ $('gr').addEventListener('click',ev=>{const b=ev.target.closest('button[data-act
  else if(a=='del'&&x.src=='man'){M=M.filter(m=>m.id!=id);delete S.hid[id];refresh();say(`"${x.t}" foi apagado.`,()=>{M.unshift(x);refresh();});}
  else if(a=='del'){S.ex[id]=new Date().toLocaleDateString('pt-BR');refresh();say(`"${x.t}" foi excluído do catálogo.`,()=>{delete S.ex[id];refresh();});}
  else if(a=='res'){const d=S.ex[id];delete S.ex[id];refresh();say(`"${x.t}" voltou ao catálogo.`,()=>{S.ex[id]=d;refresh();});}
+ else if(a=='rvk'||a=='rvs'){const r=revDe(x);if(!r)return;const pv=S.rv[id],pi=S.inc[id];S.rv[id]=r.k;if(a=='rvs')S.inc[id]=r.s;refresh();say(a=='rvs'?'Texto sugerido aplicado.':'Marcada como certa.',()=>{if(pv===undefined)delete S.rv[id];else S.rv[id]=pv;if(a=='rvs'){if(pi===undefined)delete S.inc[id];else S.inc[id]=pi;}refresh();});}
  else if(a=='txt'){
 abrirTxt(x);}
  else if(a=='nor'&&x.t0){const ant={t:x.t,x:x.x,g:x.g,t0:x.t0,x0:x.x0,g0:x.g0,ga:x.ga,na:x.na,da:x.da,nv:x.nv};
@@ -1427,8 +1445,8 @@ $('bak').addEventListener('click',()=>{try{const o=stateObj();delete o.token;del
 $('imp').addEventListener('change',async ev=>{const f=ev.target.files[0];if(!f)return;
  try{const o=JSON.parse(await f.text());
   if(!confirm('Importar substitui as escolhas atuais deste painel. Continuar?')){ev.target.value='';return;}
-  const ns={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{},mr:{},mp:{},mx:{},it:{},ds:{},inc:{},gl:{},fx:{},gp:{},cs:{},ct:{},cn:{},sc:{},sn:{},sk:S.sk||'',cores:''};
-  if(o.v==2){ns.ex=o.ex||{};ns.hid=o.hid||{};ns.lib=o.lib||{};ns.auto=o.auto||{};ns.ok=o.ok||{};ns.pv=o.pv||{};ns.mk=limpaMk(o.mk);ns.mkd=o.mkd||'';ns.mq=o.mq||{};ns.mr=o.mr||{};ns.mp=o.mp||{};ns.mx=o.mx||{};ns.it=o.it||{};ns.ds=o.ds||{};ns.inc=o.inc||{};ns.gl=o.gl||{};ns.fx=o.fx||{};ns.gp=o.gp||{};ns.cs=o.cs||{};ns.ct=o.ct||{};ns.cn=o.cn||{};ns.sc=o.sc||{};ns.sn=o.sn||{};ns.cores=o.cores||'';M=o.man||[];IMP=o.imp||[];if(o.P)P={...P0,...o.P};}
+  const ns={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{},mr:{},mp:{},mx:{},it:{},ds:{},inc:{},rv:{},gl:{},fx:{},gp:{},cs:{},ct:{},cn:{},sc:{},sn:{},sk:S.sk||'',cores:''};
+  if(o.v==2){ns.ex=o.ex||{};ns.hid=o.hid||{};ns.lib=o.lib||{};ns.auto=o.auto||{};ns.ok=o.ok||{};ns.pv=o.pv||{};ns.mk=limpaMk(o.mk);ns.mkd=o.mkd||'';ns.mq=o.mq||{};ns.mr=o.mr||{};ns.mp=o.mp||{};ns.mx=o.mx||{};ns.it=o.it||{};ns.ds=o.ds||{};ns.inc=o.inc||{};ns.rv=o.rv||{};ns.gl=o.gl||{};ns.fx=o.fx||{};ns.gp=o.gp||{};ns.cs=o.cs||{};ns.ct=o.ct||{};ns.cn=o.cn||{};ns.sc=o.sc||{};ns.sn=o.sn||{};ns.cores=o.cores||'';M=o.man||[];IMP=o.imp||[];if(o.P)P={...P0,...o.P};}
   else{(o.excluidos||[]).forEach(x=>ns.ex[x.id]=x.em||'importado');(o.ocultos_no_site||[]).forEach(x=>ns.hid[x.id]=1);
    if(Array.isArray(o.itens_manuais))M=o.itens_manuais.map((y,i)=>({id:y.id,src:'man',t:y.nome,g:y.categoria,s:y.subcategoria||'',x:y.descricao||'',i:'',idata:(y.imagem||'').startsWith('data:')?y.imagem:'',w:+y.peso_g||0,h:+y.tempo_s||0,cl:+y.cores||1,a:y.ams?1:0,lc:y.licenca||'Verificar',u:y.link||'',c:'NUMA',l:0,d:0,p:0,np:1,mn:+y.tempo_s||0,mx:+y.tempo_s||0,pf:'Manual',criado:y.criado||'',o:-1e13+i}));
    if(o.parametros_preco)P={...P0,...o.parametros_preco};}
@@ -1645,7 +1663,7 @@ async function lerPublico(arq){
   if(!r.ok)return null;const j=await r.json();return j&&j.itens&&typeof j.itens=='object'?j.itens:null;}catch(_){return null;}
 }
 async function carregarDescr(){
- const [d,c]=await Promise.all([lerPublico('descricoes.json'),lerPublico('conteudo.json')]);if(d)DESCR=d;if(c)CONT=c;
+ const [d,c,rv]=await Promise.all([lerPublico('descricoes.json'),lerPublico('conteudo.json'),lerPublico('admin/revisao.json')]);if(rv)REV=rv;if(d)DESCR=d;if(c)CONT=c;
 }
 async function carregarNomes(){
  try{
@@ -1753,6 +1771,7 @@ $('par_l').addEventListener('click',ev=>{
   if(old)ks.forEach(q=>delete S.ok[q]);else S.ok[ks[0]]=1;refresh();drawPar();
   say(old?`"${g.n}": grupo reaberto.`:`"${g.n}": decidido, fica como está.`,()=>{prev.forEach(([q,v])=>{if(v)S.ok[q]=v;else delete S.ok[q];});refresh();drawPar();});}
 });
+$('rqv_ver').addEventListener('click',()=>{vf.value='r';lf.value='';sf.value='';q.value='';af.value='';tf.value='';cat='Todos';drawChips();draw();$('gr').scrollIntoView({block:'start'});});
 $('nrv_ver').addEventListener('click',()=>{vf.value='n';lf.value='';sf.value='';q.value='';af.value='';tf.value='';cat='Todos';drawChips();draw();$('gr').scrollIntoView({block:'start'});});
 
 /* ===== entrada (senha) ===== */
@@ -1783,7 +1802,7 @@ function soDecor(){IMP=IMP.filter(x=>DECOR.has(x.id));M=M.filter(x=>['Casa e dec
  const tem=new Set([...IMP,...M,...D].map(x=>x.id));for(const k of ['ex','hid','lib','auto','ok','pv','mk','mq','mr','mp','mx','gl','fx','gp','cs','ct','sc'])for(const i of Object.keys(S[k]))if(!tem.has(k=='ok'?i.replace(/^p:/,''):i))delete S[k][i];
  for(const x of [...IMP,...D])if(!['Casa e decoração','Arte e esculturas'].includes(S.ct[x.id]||x.g)){S.ct[x.id]='Casa e decoração';delete S.sc[x.id];}
  const uso=new Set([...IMP,...M,...D].map(x=>S.ct[x.id]||x.g));for(const c of Object.keys(S.cn))if(!uso.has(c))delete S.cn[c];for(const c of Object.keys(S.sn))if(!uso.has(S.sn[c].c))delete S.sn[c];FILTROU=true;}
-function applyState(s){TOKEN=s.token||'';S={ex:s.ex||{},hid:s.hid||{},lib:s.lib||{},auto:s.auto||{},ok:s.ok||{},pv:s.pv||{},mk:limpaMk(s.mk),mkd:s.mkd||'',mq:s.mq||{},mr:s.mr||{},mp:s.mp||{},mx:s.mx||{},it:s.it||{},ds:s.ds||{},inc:s.inc||{},gl:s.gl||{},fx:s.fx||{},gp:s.gp||{},cs:s.cs||{},ct:s.ct||{},cn:s.cn||{},sc:s.sc||{},sn:s.sn||{},sk:s.sk||'',cores:s.cores||''};M=s.man||[];IMP=s.imp||[];P={...P0,...(s.P||{})};if(!s.rd&&IMP.length)soDecor();catMigra();M.sort((a,b)=>a.o-b.o);}
+function applyState(s){TOKEN=s.token||'';S={ex:s.ex||{},hid:s.hid||{},lib:s.lib||{},auto:s.auto||{},ok:s.ok||{},pv:s.pv||{},mk:limpaMk(s.mk),mkd:s.mkd||'',mq:s.mq||{},mr:s.mr||{},mp:s.mp||{},mx:s.mx||{},it:s.it||{},ds:s.ds||{},inc:s.inc||{},rv:s.rv||{},gl:s.gl||{},fx:s.fx||{},gp:s.gp||{},cs:s.cs||{},ct:s.ct||{},cn:s.cn||{},sc:s.sc||{},sn:s.sn||{},sk:s.sk||'',cores:s.cores||''};M=s.man||[];IMP=s.imp||[];P={...P0,...(s.P||{})};if(!s.rd&&IMP.length)soDecor();catMigra();M.sort((a,b)=>a.o-b.o);}
 function abrir(){$('gate').hidden=true;$('app').hidden=false;[0,250,800,2000,5000].forEach(ms=>setTimeout(limpaAuto,ms));drawCfg();fromHash();stats();drawChips();draw();if(PEND||VEIOIMP){abrirImp();if(PEND)mostrarImport(PEND);}else if(PENDMK||location.hash=='#mercado'){abrirMk();if(PENDMK)aplicarMk(PENDMK);}}
 async function boot(){
  try{ENC=await loadEnc();}catch(_){gmsg.textContent='Não consegui verificar o acesso agora. Confira a internet e recarregue a página.';return;}

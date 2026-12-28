@@ -1,0 +1,110 @@
+{
+"v": 1,
+"em": "2026-12-28",
+"itens": {
+"1339226": {
+"tp": "qtd",
+"m": "O anúncio diz 1 vaso, mas o peso cobre os 3 modelos.",
+"o": "O perfil (760 g) traz 3 vasos externos diferentes (238, 253 e 206 g) e 1 base (63 g).",
+"k": "d4c16453"
+},
+"1867830": {
+"tp": "qtd",
+"m": "O preço parece cobrir 2 duplas, e o anúncio promete 1.",
+"o": "O arquivo (318 g) traz 4 elefantes: um grande e um filhote em claro, e outro par em escuro. Uma dupla pesa cerca de 159 g.",
+"k": "42cd8c9b"
+},
+"2021710": {
+"tp": "qtd",
+"m": "O peso conta o presépio duas vezes.",
+"o": "O perfil (884 g) traz a cena já montada (744 g) e as mesmas figuras em partes para colar (140 g).",
+"k": "51e9b3ca"
+},
+"2081246": {
+"tp": "qtd",
+"m": "O peso cobre dois jogos, e a contagem não fecha.",
+"o": "A página fala em 7 bolas diferentes, mas o arquivo tem 8 desenhos, e o perfil (686 g) repete todas. Um jogo pesa cerca de 345 g.",
+"k": "fd6ac973"
+},
+"2232134": {
+"tp": "conteudo",
+"m": "O anúncio não diz quais silhuetas acompanham o aro.",
+"o": "O arquivo (214 g) traz o aro de 25 cm, os suportes, a palavra HOME e 3 grupos de flores e folhas. O cliente escolhe o que montar.",
+"k": "fe930a4b"
+},
+"2540334": {
+"tp": "titulo",
+"m": "O título diz \"Tigela\", mas a peça é uma bandeja rasa.",
+"o": "Tem 23,5 cm de diâmetro e só 2 cm de altura. Já troquei o texto de \"O que você recebe\".",
+"k": "6d972f3c"
+},
+"2975192": {
+"tp": "qtd",
+"m": "O anúncio não diz quantos porta-copos o preço cobre.",
+"o": "A caneca guarda até 10. O perfil padrão (162 g) traz a caneca e 2 porta-copos de 10 cm; o que a NUMA usa (261 g) traz a caneca e 5.",
+"s": "1 caneca com 5 porta-copos\nCabem até 10. Para mais unidades, combine pelo WhatsApp.",
+"k": "091ad815"
+},
+"2993762": {
+"tp": "titulo",
+"m": "O título diz \"Conjunto\", mas o peso é de 1 vaso só.",
+"o": "São 3 tamanhos: 349 g, 609 g e 1.349 g, cada um com o vaso e o reservatório.",
+"k": "0e164f9e"
+},
+"3005774": {
+"tp": "qtd",
+"m": "O peso conta o vaso externo duas vezes.",
+"o": "O perfil (516 g) traz 2 versões do vaso (uma delas para parede), o prato, a grelha e o vaso interno. Um vaso completo pesa cerca de 316 g.",
+"s": "1 vaso com vaso interno, grelha e prato\nA versão de parede é combinada pelo WhatsApp. A planta não acompanha.",
+"k": "7cf9f57a"
+},
+"3198342": {
+"tp": "qtd",
+"m": "O título diz \"Conjunto\" e a origem fala em trio, mas o anúncio entrega 1.",
+"o": "O perfil padrão (80 g) é de 1 abóbora. O trio completo está em outro perfil, com 241 g.",
+"k": "f180d992"
+},
+"3466807": {
+"tp": "conteudo",
+"m": "A bandeja pode não estar no arquivo.",
+"o": "A página fala em suporte e bandeja \"Home\", mas a única chapa (41 g) mostra só o suporte.",
+"k": "e39cb9ac"
+},
+"3483612": {
+"tp": "qtd",
+"m": "O peso inclui o molde, que não vai para o cliente.",
+"o": "Dos 73 g, 54 g são o molde. A árvore pesa menos de 19 g.",
+"k": "ae7727aa"
+},
+"3508326": {
+"tp": "qtd",
+"m": "O peso inclui o molde, que não vai para o cliente.",
+"o": "Dos 147 g, 129 g são o molde. A bola pesa 18 g.",
+"k": "ab1b9059"
+},
+"3572485": {
+"tp": "qtd",
+"m": "O peso inclui o molde, que não vai para o cliente.",
+"o": "Dos 142 g, 125 g são o molde. A bola pesa 17 g.",
+"k": "915a253c"
+},
+"3632221": {
+"tp": "qtd",
+"m": "O peso inclui o molde, que não vai para o cliente.",
+"o": "Dos 128 g, 99 g são o molde. A caixinha pesa 29 g.",
+"k": "69fa5f65"
+},
+"3733692": {
+"tp": "qtd",
+"m": "O peso inclui o molde e 3 renas.",
+"o": "Dos 145 g, 57 g são o molde. As outras chapas trazem 3 renas de cerca de 30 g.",
+"k": "62ebad92"
+},
+"547051": {
+"tp": "qtd",
+"m": "O anúncio não diz quantos porta-copos o preço cobre.",
+"o": "O perfil padrão (258 g) traz 5 chapas com 4 porta-copos cada (20 no total) e 2 suportes, para 4 e para 8.",
+"k": "55ceccc0"
+}
+}
+}
