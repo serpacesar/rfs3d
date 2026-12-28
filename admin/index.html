@@ -301,6 +301,7 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 /* os números do rodapé do cartão usam a mesma classe (.ft) dos quadros de fotos: aqui voltam a ser uma linha */
 .card .bd .ft{display:flex;flex-direction:row;overflow:visible;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding-top:9px;margin-top:4px}
 .ds{overflow-wrap:anywhere}
+.rcl{margin:0;font-size:13px;overflow-wrap:anywhere}
 /* janela Fotos: quadros todos do mesmo tamanho (o corte 4:3 é o mesmo do cartão da vitrine) e botões separados */
 #fot_g,.prs .fgal{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));align-items:stretch}
 #fot_g .ft,.prs .ft{flex-wrap:nowrap;gap:0;padding:0;font-size:14px}
@@ -516,6 +517,8 @@ body{font-family:Montserrat,system-ui,sans-serif;font-size:15.5px}h1,.brand h1,.
 <div class="fa"><button type="button" id="mk_can">Fechar</button></div></div></div>
 <div class="mdl" id="txtm" hidden><form class="frm" id="txtf" role="dialog" aria-modal="true" aria-labelledby="tx_h" novalidate><h2 id="tx_h">Título e descrição</h2>
 <label>Título<input id="tx_t" maxlength="160"></label>
+<label>O que o cliente recebe<textarea id="tx_r" rows="3" maxlength="300" style="width:100%;resize:vertical"></textarea></label>
+<p class="cn2" style="margin:4px 0">Na 1ª linha, a quantidade que o preço cobre (exemplo: "1 vaso" ou "Conjunto com 3 peças"). Na 2ª, se precisar, o que a foto mostra a mais. Para voltar ao texto do Claude, deixe vazio e salve.</p>
 <label>Descrição detalhada<textarea id="tx_x" rows="11" maxlength="1500" style="width:100%;resize:vertical"></textarea></label>
 <p class="cn2" style="margin:4px 0">O primeiro parágrafo aparece no alto do anúncio; os outros, em "Sobre a peça". O peso e as cores entram sozinhos. <span id="tx_n"></span></p>
 <p class="cn2" id="tx_s" style="margin:4px 0"></p>
@@ -657,7 +660,7 @@ const k=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1).replace('.',',')+' mil':String
 
 /* licenças */
 const LICOK=new Set(['BY','BY-SA','BY-ND','CC0','Própria','Comercial adquirida']);
-let S={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{},mr:{},mp:{},mx:{},it:{},ds:{},gl:{},fx:{},gp:{},cs:{},ct:{},cn:{},sc:{},sn:{},sk:'',cores:''};
+let S={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{},mr:{},mp:{},mx:{},it:{},ds:{},inc:{},gl:{},fx:{},gp:{},cs:{},ct:{},cn:{},sc:{},sn:{},sk:'',cores:''};
 let M=[];
 let IMP=[];
 let NOMES=null;
@@ -734,7 +737,10 @@ const cortado=t=>/^[^\n]{60,190}…$/.test(String(t||'').trim());
 const dsMinha=x=>(!(DESCR&&DESCR[x.id]&&cortado(S.ds[x.id]))&&S.ds[x.id])||(x.src=='man'?(x.x||'').trim():'');
 const descDe=x=>dsMinha(x)||(DESCR&&DESCR[x.id])||'';
 const semDesc=x=>!!DESCR&&naVit(x)&&(!descDe(x)||(!DESCR[x.id]&&cortado(S.ds[x.id])));
-const comDesc=(x,o)=>{const m=dsMinha(x);if(m)o.ds=m;if(naVit(x)){if(x.w>0)o.w=x.w;if(x.cl>0)o.cl=x.cl;}
+/* o que o cliente recebe: S.inc[id] = o que você escreveu; CONT = arquivo conteudo.json, mantido pelo Claude. O seu sempre vale; sem nenhum, a vitrine mostra "1 unidade" */
+let CONT=null;
+const incDe=x=>S.inc[x.id]||(CONT&&CONT[x.id])||'1 unidade';
+const comDesc=(x,o)=>{const m=dsMinha(x);if(m)o.ds=m;if(S.inc[x.id])o.inc=S.inc[x.id];if(naVit(x)){if(x.w>0)o.w=x.w;if(x.cl>0)o.cl=x.cl;}
  if(semDesc(x)){if((x.x0||x.x||'').trim())o.xa=(x.x0||x.x).trim();const f=fotosOk(x).slice(0,4);if(f.length>1)o.fd=f;}return o;};
 const shopItem=x=>{const o={id:x.id,t:x.t,c:x.src=='man'?'':x.c,lic:(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,g:catDe(x),x:x.x||'',w:x.w,cl:x.cl,h:x.h,d:x.d||0,pr:price(x),u:x.u||'',i:capaFoto(x)||x.i||''};const g=fotosOk(x);if(galeria(x).length>1&&!gPend(x)&&g.length>1)o.ims=g;const sb=subDe(x);if(sb)o.sb=sb;return comDesc(x,o);};
 const consultaItem=x=>{const o={id:x.id,t:x.t,c:x.src=='man'?'':x.c,lic:(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,g:catDe(x),u:x.u||'',i:x.i||''};if(consulteVis(x)){o.v=1;o.d=x.d||0;const g=fotosOk(x);if(galeria(x).length>1&&!gPend(x)&&g.length){o.i=capaFoto(x);if(g.length>1)o.ims=g;}const sb=subDe(x);if(sb)o.sb=sb;}return comDesc(x,o);};
@@ -779,8 +785,8 @@ async function lerLoja(){try{const r=await fetch(GH+'loja-itens.json?ref='+BR+'&
 /* ===== salvar ===== */
 /* versão do formato das escolhas guardadas: aumentar sempre que o painel passar a guardar um campo novo.
    Uma página mais antiga que os dados já salvos se recusa a gravar (senão apagaria o que ela não conhece). */
-const BUILD=9;
-const stateObj=()=>({v:2,ver:BUILD,token:TOKEN,ex:S.ex,hid:S.hid,lib:S.lib,auto:S.auto,ok:S.ok,pv:S.pv,mk:S.mk,mkd:S.mkd,mq:S.mq,mr:S.mr,mp:S.mp,mx:S.mx,it:S.it,ds:S.ds,sk:S.sk,gl:S.gl,fx:S.fx,gp:S.gp,cs:S.cs,ct:S.ct,cn:S.cn,sc:S.sc,sn:S.sn,cores:S.cores,rd:1,man:M.map(({idata,...r})=>r),imp:IMP,P});
+const BUILD=10;
+const stateObj=()=>({v:2,ver:BUILD,token:TOKEN,ex:S.ex,hid:S.hid,lib:S.lib,auto:S.auto,ok:S.ok,pv:S.pv,mk:S.mk,mkd:S.mkd,mq:S.mq,mr:S.mr,mp:S.mp,mx:S.mx,it:S.it,ds:S.ds,inc:S.inc,sk:S.sk,gl:S.gl,fx:S.fx,gp:S.gp,cs:S.cs,ct:S.ct,cn:S.cn,sc:S.sc,sn:S.sn,cores:S.cores,rd:1,man:M.map(({idata,...r})=>r),imp:IMP,P});
 async function doSave(){
  if(ENCSHA){const cur=await ghSha('admin/estado.enc.json');if(cur!==ENCSHA){await juntar();ENCSHA=cur;}}
  for(const m of M){if(m.idata){await ghPut('img/'+m.id+'.jpg',m.idata.split(',')[1],'Imagem: '+m.t);m.i='img/'+m.id+'.jpg?v='+Date.now();delete m.idata;}}
@@ -793,7 +799,7 @@ let BASE=null;
 const J=x=>JSON.stringify(x);
 function mergeMap(b,l,r){b=b||{};l=l||{};const o={...(r||{})};for(const k of new Set([...Object.keys(b),...Object.keys(l)])){if(J(b[k])===J(l[k]))continue;if(l[k]===undefined)delete o[k];else o[k]=l[k];}return o;}
 function mergeArr(b,l,r){const m=a=>Object.fromEntries((a||[]).map(x=>[x.id,x])),mm=mergeMap(m(b),m(l),m(r)),vis=new Set(),out=[];for(const x of [...(l||[]),...(r||[])])if(mm[x.id]&&!vis.has(x.id)){vis.add(x.id);out.push(mm[x.id]);}return out;}
-function merge3(b,l,r){const o={...r};for(const k of ['ex','hid','lib','auto','ok','pv','mq','mr','mp','mx','it','ds','mk','P','gl','fx','gp','cs','ct','cn','sc','sn'])o[k]=mergeMap(b[k],l[k],r[k]);for(const k of ['man','imp'])o[k]=mergeArr(b[k],l[k],r[k]);for(const k of ['mkd','sk','cores'])o[k]=J(b[k])!==J(l[k])?l[k]:r[k];o.v=2;o.token=TOKEN;return o;}
+function merge3(b,l,r){const o={...r};for(const k of ['ex','hid','lib','auto','ok','pv','mq','mr','mp','mx','it','ds','inc','mk','P','gl','fx','gp','cs','ct','cn','sc','sn'])o[k]=mergeMap(b[k],l[k],r[k]);for(const k of ['man','imp'])o[k]=mergeArr(b[k],l[k],r[k]);for(const k of ['mkd','sk','cores'])o[k]=J(b[k])!==J(l[k])?l[k]:r[k];o.v=2;o.token=TOKEN;return o;}
 async function lerRemoto(){const r=await fetch(GH+'admin/estado.enc.json?ref='+BR+'&t='+Date.now(),{headers:{...hd(),Accept:'application/vnd.github.raw+json'},cache:'no-store'});if(!r.ok)throw 0;const f=await r.json();if(f.salt!==b64e(SALT))throw 0;
  const o=await abreTxt(f,await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(f.iv)},KEY,b64d(f.ct)));
  if((o.ver||0)>BUILD){const e=new Error('PAGINA_ANTIGA');e.antiga=true;throw e;}
@@ -859,7 +865,7 @@ function card(x){
  const img=im?`<img loading="lazy" src="${e(im)}" alt="${e(x.t)}" referrerpolicy="no-referrer">`:'';
  const chip=isEx(x)?'':off?'<span class="oh">Oculto no site</span>':licOk(x)?'<span class="oh on">No site</span>':consulteVis(x)?'<span class="oh cs" title="Aparece na vitrine sem preço e sem cesta: só Consulte">Sob consulta</span>':'<span class="oh nolic" title="Fora do site: sem licença de venda">Fora do site</span>';
  const head=`<div class="img">${img}<span class="tm">${hm(x.h)}</span>${x.a?'<span class="am">AMS</span>':''}${chip}<span class="badges">${warn}${src}</span></div>`;
- const body=`<div class="bd"><span class="tag">${e(subDe(x)||S.ct[x.id]||x.s||catDe(x))}</span><h3>${e(x.t)}</h3>${man?'':`<span class="by">por ${e(x.c)}</span>`}<p class="ds">${semDesc(x)?'<b>Descrição detalhada em preparo.</b> ':''}${e(descDe(x)||x.x)}</p>
+ const body=`<div class="bd"><span class="tag">${e(subDe(x)||S.ct[x.id]||x.s||catDe(x))}</span><h3>${e(x.t)}</h3>${man?'':`<span class="by">por ${e(x.c)}</span>`}<p class="ds">${semDesc(x)?'<b>Descrição detalhada em preparo.</b> ':''}${e(descDe(x)||x.x)}</p><p class="rcl"><b>Cliente recebe:</b> ${e(incDe(x).split('\n')[0])}</p>
 <div class="lic ${licOk(x)?'ok':'no'}">${licOk(x)?OK:TRI}<span><b>${licOk(x)?'Pode vender':'Atenção'}:</b> ${e(licTxt(x))}</span></div>
 <div class="pr"><b>${hm(x.h)}</b> · ${x.w} g de filamento · ${x.cl} ${x.cl>1?'cores':'cor'}${man?'':`<br>Perfil: ${e(x.pf)}${x.np>1?`<br>${x.np} perfis: de ${hm(x.mn)} a ${hm(x.mx)}`:''}`}</div>
 <div class="ft">${man?`<span>Inserido em ${e(x.criado)}</span>`:`<span>♥ ${k(x.l)}</span><span>↓ ${k(x.dl||x.d)}</span><span>${k(x.p)} impressões</span>`}${x.u?`<span class="go">${man?'Ver referência':'Ver modelo'} →</span>`:''}</div></div>`;
@@ -1312,7 +1318,7 @@ document.addEventListener('keydown',ev=>{if(ev.key=='Escape'&&!ctm.hidden)ctm.hi
 const txtm=$('txtm');let TXID=null;
 const txtBase=x=>descDe(x)||x.x||'';
 const txtConta=()=>{$('tx_n').textContent=$('tx_x').value.length+' de 1500 letras';};
-function abrirTxt(x){TXID=x.id;$('tx_t').value=x.t;$('tx_x').value=txtBase(x);txtConta();
+function abrirTxt(x){TXID=x.id;$('tx_t').value=x.t;$('tx_x').value=txtBase(x);$('tx_r').value=incDe(x);txtConta();
  $('tx_s').textContent=S.ds[x.id]&&dsMinha(x)?'Esta descrição foi escrita por você.':DESCR&&DESCR[x.id]?'Descrição feita pelo Claude a partir das fotos e dos dados do modelo. Se você mudar, vale a sua.':'Ainda sem descrição detalhada. Se a peça está na vitrine, o Claude escreve em até um dia e publica depois do seu OK.';
  $('tx_v').hidden=!(S.ds[x.id]&&dsMinha(x)&&DESCR&&DESCR[x.id]);txtm.hidden=false;$('tx_x').focus();}
 const fecharTxt=()=>{txtm.hidden=true;TXID=null;};
@@ -1323,6 +1329,8 @@ document.addEventListener('keydown',ev=>{if(ev.key=='Escape'&&!txtm.hidden)fecha
 $('tx_v').addEventListener('click',()=>{const id=TXID,ant=S.ds[id];delete S.ds[id];fecharTxt();refresh();say('Voltou à descrição do Claude.',()=>{S.ds[id]=ant;refresh();});});
 $('txtf').addEventListener('submit',ev=>{ev.preventDefault();const id=TXID,x=ALL().find(d=>d.id==id);if(!x)return;
  const t=$('tx_t').value.trim(),d=$('tx_x').value.replace(/\r/g,'').trim().slice(0,1500);
+ const r=$('tx_r').value.split(/[\r\n]+/).map(l=>l.trim()).filter(Boolean).join('\n').slice(0,300);
+ if(!r)delete S.inc[id];else if(r!==incDe(x))S.inc[id]=r;
  if(t)x.t=t.slice(0,160);
  if(d!==txtBase(x).trim()){if(d){S.ds[id]=d;x.x=d.split('\n')[0].slice(0,300);}else{delete S.ds[id];}}
  fecharTxt();const mostrar=!!S.auto[id]&&!motivoAuto(x);refresh();
@@ -1419,8 +1427,8 @@ $('bak').addEventListener('click',()=>{try{const o=stateObj();delete o.token;del
 $('imp').addEventListener('change',async ev=>{const f=ev.target.files[0];if(!f)return;
  try{const o=JSON.parse(await f.text());
   if(!confirm('Importar substitui as escolhas atuais deste painel. Continuar?')){ev.target.value='';return;}
-  const ns={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{},mr:{},mp:{},mx:{},it:{},ds:{},gl:{},fx:{},gp:{},cs:{},ct:{},cn:{},sc:{},sn:{},sk:S.sk||'',cores:''};
-  if(o.v==2){ns.ex=o.ex||{};ns.hid=o.hid||{};ns.lib=o.lib||{};ns.auto=o.auto||{};ns.ok=o.ok||{};ns.pv=o.pv||{};ns.mk=limpaMk(o.mk);ns.mkd=o.mkd||'';ns.mq=o.mq||{};ns.mr=o.mr||{};ns.mp=o.mp||{};ns.mx=o.mx||{};ns.it=o.it||{};ns.ds=o.ds||{};ns.gl=o.gl||{};ns.fx=o.fx||{};ns.gp=o.gp||{};ns.cs=o.cs||{};ns.ct=o.ct||{};ns.cn=o.cn||{};ns.sc=o.sc||{};ns.sn=o.sn||{};ns.cores=o.cores||'';M=o.man||[];IMP=o.imp||[];if(o.P)P={...P0,...o.P};}
+  const ns={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{},mr:{},mp:{},mx:{},it:{},ds:{},inc:{},gl:{},fx:{},gp:{},cs:{},ct:{},cn:{},sc:{},sn:{},sk:S.sk||'',cores:''};
+  if(o.v==2){ns.ex=o.ex||{};ns.hid=o.hid||{};ns.lib=o.lib||{};ns.auto=o.auto||{};ns.ok=o.ok||{};ns.pv=o.pv||{};ns.mk=limpaMk(o.mk);ns.mkd=o.mkd||'';ns.mq=o.mq||{};ns.mr=o.mr||{};ns.mp=o.mp||{};ns.mx=o.mx||{};ns.it=o.it||{};ns.ds=o.ds||{};ns.inc=o.inc||{};ns.gl=o.gl||{};ns.fx=o.fx||{};ns.gp=o.gp||{};ns.cs=o.cs||{};ns.ct=o.ct||{};ns.cn=o.cn||{};ns.sc=o.sc||{};ns.sn=o.sn||{};ns.cores=o.cores||'';M=o.man||[];IMP=o.imp||[];if(o.P)P={...P0,...o.P};}
   else{(o.excluidos||[]).forEach(x=>ns.ex[x.id]=x.em||'importado');(o.ocultos_no_site||[]).forEach(x=>ns.hid[x.id]=1);
    if(Array.isArray(o.itens_manuais))M=o.itens_manuais.map((y,i)=>({id:y.id,src:'man',t:y.nome,g:y.categoria,s:y.subcategoria||'',x:y.descricao||'',i:'',idata:(y.imagem||'').startsWith('data:')?y.imagem:'',w:+y.peso_g||0,h:+y.tempo_s||0,cl:+y.cores||1,a:y.ams?1:0,lc:y.licenca||'Verificar',u:y.link||'',c:'NUMA',l:0,d:0,p:0,np:1,mn:+y.tempo_s||0,mx:+y.tempo_s||0,pf:'Manual',criado:y.criado||'',o:-1e13+i}));
    if(o.parametros_preco)P={...P0,...o.parametros_preco};}
@@ -1632,9 +1640,12 @@ window.addEventListener('beforeunload',ev=>{if(PRSB||prsMudou()){ev.preventDefau
 /* ===== nomes revisados e peças parecidas =====
    nomes-rfs.json é um arquivo público que o Claude mantém (nome e descrição em português, termo de busca, grupos de peças parecidas).
    O painel só lê esse arquivo. Nada é trocado em peça que você já editou à mão. */
+async function lerPublico(arq){
+ try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),8000);let r;try{r=await fetch('../'+arq+'?t='+Date.now(),{cache:'no-store',signal:ctl.signal});}finally{clearTimeout(tm);}
+  if(!r.ok)return null;const j=await r.json();return j&&j.itens&&typeof j.itens=='object'?j.itens:null;}catch(_){return null;}
+}
 async function carregarDescr(){
- try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),8000);let r;try{r=await fetch('../descricoes.json?t='+Date.now(),{cache:'no-store',signal:ctl.signal});}finally{clearTimeout(tm);}
-  if(!r.ok)return;const j=await r.json();if(j&&j.itens&&typeof j.itens=='object')DESCR=j.itens;}catch(_){}
+ const [d,c]=await Promise.all([lerPublico('descricoes.json'),lerPublico('conteudo.json')]);if(d)DESCR=d;if(c)CONT=c;
 }
 async function carregarNomes(){
  try{
@@ -1772,7 +1783,7 @@ function soDecor(){IMP=IMP.filter(x=>DECOR.has(x.id));M=M.filter(x=>['Casa e dec
  const tem=new Set([...IMP,...M,...D].map(x=>x.id));for(const k of ['ex','hid','lib','auto','ok','pv','mk','mq','mr','mp','mx','gl','fx','gp','cs','ct','sc'])for(const i of Object.keys(S[k]))if(!tem.has(k=='ok'?i.replace(/^p:/,''):i))delete S[k][i];
  for(const x of [...IMP,...D])if(!['Casa e decoração','Arte e esculturas'].includes(S.ct[x.id]||x.g)){S.ct[x.id]='Casa e decoração';delete S.sc[x.id];}
  const uso=new Set([...IMP,...M,...D].map(x=>S.ct[x.id]||x.g));for(const c of Object.keys(S.cn))if(!uso.has(c))delete S.cn[c];for(const c of Object.keys(S.sn))if(!uso.has(S.sn[c].c))delete S.sn[c];FILTROU=true;}
-function applyState(s){TOKEN=s.token||'';S={ex:s.ex||{},hid:s.hid||{},lib:s.lib||{},auto:s.auto||{},ok:s.ok||{},pv:s.pv||{},mk:limpaMk(s.mk),mkd:s.mkd||'',mq:s.mq||{},mr:s.mr||{},mp:s.mp||{},mx:s.mx||{},it:s.it||{},ds:s.ds||{},gl:s.gl||{},fx:s.fx||{},gp:s.gp||{},cs:s.cs||{},ct:s.ct||{},cn:s.cn||{},sc:s.sc||{},sn:s.sn||{},sk:s.sk||'',cores:s.cores||''};M=s.man||[];IMP=s.imp||[];P={...P0,...(s.P||{})};if(!s.rd&&IMP.length)soDecor();catMigra();M.sort((a,b)=>a.o-b.o);}
+function applyState(s){TOKEN=s.token||'';S={ex:s.ex||{},hid:s.hid||{},lib:s.lib||{},auto:s.auto||{},ok:s.ok||{},pv:s.pv||{},mk:limpaMk(s.mk),mkd:s.mkd||'',mq:s.mq||{},mr:s.mr||{},mp:s.mp||{},mx:s.mx||{},it:s.it||{},ds:s.ds||{},inc:s.inc||{},gl:s.gl||{},fx:s.fx||{},gp:s.gp||{},cs:s.cs||{},ct:s.ct||{},cn:s.cn||{},sc:s.sc||{},sn:s.sn||{},sk:s.sk||'',cores:s.cores||''};M=s.man||[];IMP=s.imp||[];P={...P0,...(s.P||{})};if(!s.rd&&IMP.length)soDecor();catMigra();M.sort((a,b)=>a.o-b.o);}
 function abrir(){$('gate').hidden=true;$('app').hidden=false;[0,250,800,2000,5000].forEach(ms=>setTimeout(limpaAuto,ms));drawCfg();fromHash();stats();drawChips();draw();if(PEND||VEIOIMP){abrirImp();if(PEND)mostrarImport(PEND);}else if(PENDMK||location.hash=='#mercado'){abrirMk();if(PENDMK)aplicarMk(PENDMK);}}
 async function boot(){
  try{ENC=await loadEnc();}catch(_){gmsg.textContent='Não consegui verificar o acesso agora. Confira a internet e recarregue a página.';return;}
