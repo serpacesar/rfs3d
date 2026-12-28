@@ -750,6 +750,9 @@ const revBox=x=>{const r=revDe(x);if(!r)return '';const b=(a,t)=>`<button type="
  return `<div class="rvq"><p><b>Revisar ${e((RVT[r.tp]||'conteúdo').toLowerCase())}:</b> ${e(r.m)}</p>${r.o?`<p><b>Na origem:</b> ${e(r.o)}</p>`:''}<p><b>No anúncio:</b> ${e(incDe(x).split('\n').join('. '))}</p>${r.s?`<p><b>Texto sugerido:</b> ${e(r.s.split('\n').join('. '))}</p>`:''}<div class="rvb">${r.s?b('rvs','Usar sugestão'):''}${x.imp?b('txt','Editar texto'):''}${b('rvk','Está certo')}</div></div>`;};
 /* o que o cliente recebe: S.inc[id] = o que você escreveu; CONT = arquivo conteudo.json, mantido pelo Claude. O seu sempre vale; sem nenhum, a vitrine mostra "1 unidade" */
 let CONT=null;
+/* pesos.json, mantido pelo Claude: peso (g) e tempo (s) de peças vendidas em conjunto, quando o perfil do modelo traz só uma unidade. Custo, preço e vitrine passam a usar o total */
+let PESOS=null;
+const pesosConj=()=>{if(PESOS)for(const x of IMP){const p=PESOS[x.id];if(p&&p.w>0&&p.h>0){x.w=p.w;x.h=p.h;}}};
 const incDe=x=>S.inc[x.id]||(CONT&&CONT[x.id])||'1 unidade';
 const comDesc=(x,o)=>{const m=dsMinha(x);if(m)o.ds=m;if(S.inc[x.id])o.inc=S.inc[x.id];if(naVit(x)){if(x.w>0)o.w=x.w;if(x.cl>0)o.cl=x.cl;}
  if(semDesc(x)){if((x.x0||x.x||'').trim())o.xa=(x.x0||x.x).trim();const f=fotosOk(x).slice(0,4);if(f.length>1)o.fd=f;}return o;};
@@ -830,7 +833,7 @@ async function flush(){
  finally{busy=false;if(dirty){clearTimeout(tmr);tmr=setTimeout(flush,bad?10000:800);}}
 }
 window.addEventListener('beforeunload',ev=>{if(dirty||busy){ev.preventDefault();ev.returnValue='';}});
-const refresh=()=>{stats();drawChips();draw();touch();};
+const refresh=()=>{pesosConj();stats();drawChips();draw();touch();};
 
 /* ===== catálogo ===== */
 const stats=()=>{mkBtn();intConta();const A=V(),n=A.length||1;$('st').innerHTML=[[A.length,'modelos'],[A.filter(shopVis).length,'no site de vendas'],...(A.some(consulteVis)?[[A.filter(consulteVis).length,'sob consulta (sem preço)']]:[]),[A.filter(licOk).length,'com licença para vender'],[hm(([...A].sort((a,b)=>a.h-b.h)[n>>1]||{h:0}).h),'tempo típico (mediana)'],[brl((A.map(price).sort((a,b)=>a-b))[n>>1]||0),'preço de venda típico']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
@@ -1663,7 +1666,7 @@ async function lerPublico(arq){
   if(!r.ok)return null;const j=await r.json();return j&&j.itens&&typeof j.itens=='object'?j.itens:null;}catch(_){return null;}
 }
 async function carregarDescr(){
- const [d,c,rv]=await Promise.all([lerPublico('descricoes.json'),lerPublico('conteudo.json'),lerPublico('admin/revisao.json')]);if(rv)REV=rv;if(d)DESCR=d;if(c)CONT=c;
+ const [d,c,rv,ps]=await Promise.all([lerPublico('descricoes.json'),lerPublico('conteudo.json'),lerPublico('admin/revisao.json'),lerPublico('pesos.json')]);if(rv)REV=rv;if(d)DESCR=d;if(c)CONT=c;if(ps){PESOS=ps;pesosConj();}
 }
 async function carregarNomes(){
  try{

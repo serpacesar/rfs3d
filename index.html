@@ -352,6 +352,9 @@ const card=x=>`<article class="card">${fotoCard(x)}<div class="bd"><span class="
 /* o que o cliente recebe por unidade: o texto do painel (x.inc) vale mais que o do arquivo conteudo.json, mantido pelo Claude. Sem nenhum, "1 unidade".
    A 1ª linha diz a quantidade; a 2ª, opcional, explica o que a foto mostra a mais e o que não acompanha. */
 let CONT={};
+/* pesos.json: peso de peças vendidas em conjunto, quando o perfil do modelo traz só uma unidade */
+let PESOS={};
+const pesoDe=x=>+(PESOS[x.id]||{}).w||x.w;
 const recDe=x=>{const L=String(x.inc||CONT[x.id]||'1 unidade').split(/\n+/).map(t=>t.trim()).filter(Boolean);return{q:L[0]||'1 unidade',n:L.slice(1).join(' ')};};
 const recCard=x=>`<span class="rec">Você recebe: <b>${e(recDe(x).q)}</b></span>`;
 const recHtml=x=>{const r=recDe(x);return `<h2>O que você recebe</h2><p class="rq">${e(r.q)}</p>${r.n?`<p>${e(r.n)}</p>`:''}`;};
@@ -450,7 +453,7 @@ const cortado=t=>/^[^\n]{60,190}…$/.test(String(t||'').trim());
 const parDe=x=>String((cortado(x.ds)&&DESCR[x.id])||x.ds||DESCR[x.id]||x.x||'').split(/\n+/).map(t=>t.trim()).filter(Boolean);
 const leadHtml=x=>{const t=parDe(x)[0]||'';return t?`<p class="ds">${e(t)}</p>`:'';};
 const sobreHtml=x=>{const L=parDe(x).slice(1).map(t=>`<p>${e(t)}</p>`),f=[];
- if(x.w>0)f.push(['Peso aproximado',x.w>=1000?(x.w/1000).toLocaleString('pt-BR',{maximumFractionDigits:2})+' kg':Math.round(x.w)+' g']);
+ const w=pesoDe(x);if(w>0)f.push(['Peso aproximado',w>=1000?(w/1000).toLocaleString('pt-BR',{maximumFractionDigits:2})+' kg':Math.round(w)+' g']);
  if(x.cl>0)f.push(['Cores na versão da foto',x.cl]);
  return L.length||f.length?`<h2>Sobre a peça</h2>${L.join('')}${f.length?`<dl>${f.map(([a,b])=>`<div><dt>${a}</dt><dd>${e(b)}</dd></div>`).join('')}</dl>`:''}`:'';};
 function anuncio(x){
@@ -565,7 +568,7 @@ Promise.all([lerExc(),lerJson('loja-itens.json'),DATA.raw?lerJson(DATA.raw):null
 lerJson('descricoes.json').then(j=>j&&j.itens?j:lerJson(PRAW+'descricoes.json')).then(j=>{if(!j||!j.itens||typeof j.itens!='object')return;DESCR=j.itens;
  const x=byAll.get(pid());if(x&&$('dl')){$('dl').innerHTML=leadHtml(x);$('sob').innerHTML=sobreHtml(x);}});
 /* o que o cliente recebe (arquivo mantido pelo Claude) */
-lerJson('conteudo.json').then(j=>j&&j.itens?j:lerJson(PRAW+'conteudo.json')).then(j=>{if(!j||!j.itens||typeof j.itens!='object')return;CONT=j.itens;draw();drawExc();
- const x=byAll.get(pid());if(x&&$('rcb')){$('rcb').innerHTML=recHtml(x);if($('rcp'))$('rcp').innerHTML=recPreco(x);}if(!$('dr').hidden)drawCart();});
+Promise.all([lerJson('conteudo.json').then(j=>j&&j.itens?j:lerJson(PRAW+'conteudo.json')),lerJson('pesos.json')]).then(([j,ps])=>{if(ps&&ps.itens&&typeof ps.itens=='object')PESOS=ps.itens;if(!j||!j.itens||typeof j.itens!='object')return;CONT=j.itens;draw();drawExc();
+ const x=byAll.get(pid());if(x&&$('rcb')){$('rcb').innerHTML=recHtml(x);if($('sob')&&PESOS[x.id])$('sob').innerHTML=sobreHtml(x);if($('rcp'))$('rcp').innerHTML=recPreco(x);}if(!$('dr').hidden)drawCart();});
 }
 </script></body></html>
