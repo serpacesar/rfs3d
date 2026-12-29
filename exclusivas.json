@@ -12,6 +12,12 @@
    "t": "Sousplat",
    "p": "Folhas em relevo que emolduram o prato e levam o jardim para a mesa posta.",
    "i": "img/exclusivas/sousplat-quatro-cantos-1-c.webp"
+  },
+  {
+   "id": "lanternas",
+   "t": "Lanternas",
+   "p": "Lanternas de jeito antigo, com cúpula rendilhada e vitrais em relevo, para uma luz quente e acolhedora.",
+   "i": "img/exclusivas/lanterna-marrom-2-c.webp"
   }
  ],
  "itens": [
@@ -217,6 +223,34 @@
    ],
    "ds": "Um galho atravessa a mesa e as folhas se abrem dos dois lados, como um ramo recém-colhido.\nNatureza em estado simples, para mesas rústicas e almoços ao ar livre. O galho que aparece ao lado do prato é o seu charme.\nAs folhas são texturizadas, com nervuras em relevo. Pés e tiras emborrachados ajudam a firmar o sousplat na mesa e o prato sobre ele.\nCerca de 30 cm de ponta a ponta. Pensado para pratos com o pé (o anel de baixo) de 13 a 19 cm de diâmetro. O prato não acompanha.",
    "col": "sousplat"
+  },
+  {
+   "id": "numa-lanterna-marrom",
+   "t": "Lanterna Antiga Marrom",
+   "g": "Decoração",
+   "sb": "Velas e Castiçais",
+   "ex": 1,
+   "i": "img/exclusivas/lanterna-marrom-1-c.webp",
+   "ims": [
+    "img/exclusivas/lanterna-marrom-1.webp",
+    "img/exclusivas/lanterna-marrom-2.webp"
+   ],
+   "ds": "Parece encontrada em um antiquário: rendilhado na cúpula, vitrais cor de âmbar e uma luz quente que muda o clima da sala.\nLembra as lanternas de ruas antigas e as noites de conversa longa. Fica acolhedora no aparador, na varanda coberta ou no chão, ao lado da poltrona.\nTem seis lados, porta que abre com dobradiça e trinco, cúpula vazada e argola no alto. Feita para vela de LED, que não acompanha. Não use vela com chama. Estrutura marrom e painéis âmbar com desenhos em relevo.\nCerca de 32 cm de altura e 15 cm de largura na base.",
+   "col": "lanternas"
+  },
+  {
+   "id": "numa-lanterna-branca",
+   "t": "Lanterna Antiga Branca",
+   "g": "Decoração",
+   "sb": "Velas e Castiçais",
+   "ex": 1,
+   "i": "img/exclusivas/lanterna-branca-1-c.webp",
+   "ims": [
+    "img/exclusivas/lanterna-branca-1.webp",
+    "img/exclusivas/lanterna-branca-2.webp"
+   ],
+   "ds": "A mesma lanterna de antiquário em uma versão clara e serena, com a luz suave atravessando os vitrais em relevo.\nTraz um ar romântico e delicado para o quarto, a mesa posta ou a decoração de uma festa. Faz par com a versão marrom.\nTem seis lados, porta que abre com dobradiça e trinco, cúpula vazada e argola no alto. Feita para vela de LED, que não acompanha. Não use vela com chama. Estrutura branca e painéis claros com desenhos em relevo.\nCerca de 32 cm de altura e 15 cm de largura na base.",
+   "col": "lanternas"
   }
  ]
 }
