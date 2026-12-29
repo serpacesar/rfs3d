@@ -745,16 +745,18 @@ const descDe=x=>dsMinha(x)||(DESCR&&DESCR[x.id])||'';
 const semDesc=x=>!!DESCR&&naVit(x)&&(!descDe(x)||(!DESCR[x.id]&&cortado(S.ds[x.id])));
 /* revisão de conteúdo e quantidade: admin/revisao.json (mantido pelo Claude) = {id:{k,tp,m,o,s}}; S.rv[id]=k quando você resolve. Dúvida nova muda o k e a peça volta */
 let REV=null;const RVT={qtd:'Quantidade',conteudo:'Conteúdo',titulo:'Título',origem:'Origem'};
-const revDe=x=>REV&&!isEx(x)&&REV[x.id]&&S.rv[x.id]!==REV[x.id].k?REV[x.id]:null;
+/* só na NUMA: peça posta na vitrine sem ter sido conferida entra na revisão e só aparece no site depois */
+const RNOVA={k:'nova',tp:'conteudo',m:'Peça nova, ainda não conferida com o arquivo de origem.',o:'O Claude confere na próxima rodada. Se você já conferiu, clique em "Está certo".'};
+const revDe=x=>!REV||isEx(x)?null:REV[x.id]?(S.rv[x.id]!==REV[x.id].k?REV[x.id]:null):CONT&&!CONT[x.id]&&!S.inc[x.id]&&!S.rv[x.id]&&naVit(x)?RNOVA:null;
 const revBox=x=>{const r=revDe(x);if(!r)return '';const b=(a,t)=>`<button type="button" data-act="${a}" data-id="${e(x.id)}">${t}</button>`;
- return `<div class="rvq"><p><b>Revisar ${e((RVT[r.tp]||'conteúdo').toLowerCase())}:</b> ${e(r.m)}</p>${r.o?`<p><b>Na origem:</b> ${e(r.o)}</p>`:''}<p><b>No anúncio:</b> ${e(incDe(x).split('\n').join('. '))}</p>${r.s?`<p><b>Texto sugerido:</b> ${e(r.s.split('\n').join('. '))}</p>`:''}<div class="rvb">${r.s?b('rvs','Usar sugestão'):''}${x.imp?b('txt','Editar texto'):''}${b('rvk','Está certo')}</div></div>`;};
+ return `<div class="rvq">${naVit(x)?'<p><b>Fora da vitrine</b> até você resolver.</p>':''}<p><b>Revisar ${e((RVT[r.tp]||'conteúdo').toLowerCase())}:</b> ${e(r.m)}</p>${r.o?`<p><b>Na origem:</b> ${e(r.o)}</p>`:''}<p><b>No anúncio:</b> ${e(incDe(x).split('\n').join('. '))}</p>${r.s?`<p><b>Texto sugerido:</b> ${e(r.s.split('\n').join('. '))}</p>`:''}<div class="rvb">${r.s?b('rvs','Usar sugestão'):''}${x.imp?b('txt','Editar texto'):''}${b('rvk','Está certo')}</div></div>`;};
 /* o que o cliente recebe: S.inc[id] = o que você escreveu; CONT = arquivo conteudo.json, mantido pelo Claude. O seu sempre vale; sem nenhum, a vitrine mostra "1 unidade" */
 let CONT=null;
 /* pesos.json, mantido pelo Claude: peso (g) e tempo (s) de peças vendidas em conjunto, quando o perfil do modelo traz só uma unidade. Custo, preço e vitrine passam a usar o total */
 let PESOS=null;
 const pesosConj=()=>{if(PESOS)for(const x of IMP){const p=PESOS[x.id];if(p&&p.w>0&&p.h>0){x.w=p.w;x.h=p.h;}}};
 const incDe=x=>S.inc[x.id]||(CONT&&CONT[x.id])||'1 unidade';
-const comDesc=(x,o)=>{const m=dsMinha(x);if(m)o.ds=m;if(S.inc[x.id])o.inc=S.inc[x.id];if(naVit(x)){if(x.w>0)o.w=x.w;if(x.cl>0)o.cl=x.cl;}
+const comDesc=(x,o)=>{const m=dsMinha(x);if(m)o.ds=m;if(S.inc[x.id])o.inc=S.inc[x.id];if(S.rv[x.id])o.rv=S.rv[x.id];if(naVit(x)){if(x.w>0)o.w=x.w;if(x.cl>0)o.cl=x.cl;}
  if(semDesc(x)){if((x.x0||x.x||'').trim())o.xa=(x.x0||x.x).trim();const f=fotosOk(x).slice(0,4);if(f.length>1)o.fd=f;}return o;};
 const shopItem=x=>{const o={id:x.id,t:x.t,c:x.src=='man'?'':x.c,lic:(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,g:catDe(x),x:x.x||'',w:x.w,cl:x.cl,h:x.h,d:x.d||0,pr:price(x),u:x.u||'',i:capaFoto(x)||x.i||''};const g=fotosOk(x);if(galeria(x).length>1&&!gPend(x)&&g.length>1)o.ims=g;const sb=subDe(x);if(sb)o.sb=sb;return comDesc(x,o);};
 const consultaItem=x=>{const o={id:x.id,t:x.t,c:x.src=='man'?'':x.c,lic:(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,g:catDe(x),u:x.u||'',i:x.i||''};if(consulteVis(x)){o.v=1;o.d=x.d||0;const g=fotosOk(x);if(galeria(x).length>1&&!gPend(x)&&g.length){o.i=capaFoto(x);if(g.length>1)o.ims=g;}const sb=subDe(x);if(sb)o.sb=sb;}return comDesc(x,o);};
@@ -919,7 +921,7 @@ function draw(){
  $('fnv').hidden=!nf;$('fnv_t').textContent=`${nf} modelo${nf==1?'':'s'} com fotos novas ${nf==1?'aguarda':'aguardam'} a sua revisão. As fotos extras só vão para a vitrine depois que você publicar; até lá a vitrine continua só com a capa.`;$('fnv_pub').textContent=nf==1?'Publicar':'Publicar todas';
  $('nrv').hidden=!nn;$('nrv_t').textContent=`${nn} peça${nn==1?'':'s'} com licença de venda ${nn==1?'ainda não passou':'ainda não passaram'} pela revisão de nome e descrição (as importações novas aparecem aqui). O Claude revisa uma vez por dia e publica depois do seu OK no projeto; em seguida, entre no painel de novo para os nomes serem trocados.`;
  const nr=VV.filter(revDe).length;$('n_rv').textContent=nr;qRv.hidden=!nr;if(!nr&&vf.value=='r')vf.value='';
- $('rqv').hidden=!nr;$('rqv_t').textContent=`${nr} peça${nr==1?'':'s'} com dúvida de conteúdo ou quantidade: o anúncio pode não bater com o arquivo de origem.`;
+ $('rqv').hidden=!nr;$('rqv_t').textContent=`${nr} peça${nr==1?'':'s'} com dúvida de conteúdo ou quantidade: o anúncio pode não bater com o arquivo de origem. Enquanto a dúvida estiver aberta, a peça fica fora da vitrine.`;
  parUpdate();
  $('sug').hidden=!nc;$('sug_t').textContent=`${nc} modelo${nc==1?'':'s'} da vitrine ${nc==1?'parece':'parecem'} estar em outro idioma ou ${nc==1?'tem':'têm'} nome de personagem ou marca. A vitrine é em português.`;$('sug_o').textContent=`Ocultar ${nc==1?'este':'esses '+nc}`;$('sug_k').textContent=nc==1?'Está certo, manter':`Estão certos, manter os ${nc}`;
  const t=q.value.trim().toLowerCase();

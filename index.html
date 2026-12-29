@@ -537,7 +537,12 @@ $('df').addEventListener('submit',ev=>{ev.preventDefault();
  say('Abrimos o WhatsApp com a sua encomenda. Se não abriu, tente de novo.');
 });
 
+/* só peças revisadas: SEG = vitrine-revisao.json (dúvidas abertas, id -> k), CTR = conteudo.json (já conferidas). x.rv = dúvida resolvida no painel */
+let SEG=null,CTR=null;
+const revisada=x=>{const k=SEG&&SEG[x.id];return !SEG||(k?x.rv===k||(!x.rv&&!!x.inc):!CTR||!!(CTR[x.id]||x.inc||x.rv));};
+const semVit=({pr,v,...x})=>x;
 function setItems(list,cons,cores,nova){
+ if(SEG){const c=Array.isArray(cons)?cons:[];cons=[...c.map(x=>x&&x.v&&!revisada(x)?semVit(x):x),...list.filter(x=>!revisada(x)).map(semVit)];list=list.filter(revisada);}
  const jaE=new Set(EXC.map(x=>x.id));list=[...EXC.filter(x=>x.pr>0),...list.filter(x=>!jaE.has(x.id))];cons=[...EXC.filter(x=>!(x.pr>0)).map(x=>({...x,v:1})),...(Array.isArray(cons)?cons:[]).filter(x=>x&&!jaE.has(x.id))];
  /* ordem padrão da vitrine: mais baixados primeiro (d = downloads no site de origem) */
  IT=[...list].sort((a,b)=>(b.d||0)-(a.d||0));CS=Array.isArray(cons)?cons.filter(x=>x&&x.id):[];{const vend=new Set(IT.map(x=>x.id));CV=CS.filter(x=>x.v&&x.t&&!vend.has(x.id));}
@@ -556,7 +561,9 @@ setItems(DATA.itens);
    Lê a cópia do site e a cópia direto do repositório (atualiza mais rápido) e usa a mais nova. */
 const lerJson=u=>fetch(u+'?t='+(Date.now()/60000|0),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
 const lerExc=()=>lerJson('exclusivas.json').then(j=>j&&Array.isArray(j.itens)?j:lerJson(PRAW+'exclusivas.json'));
-Promise.all([lerExc(),lerJson('loja-itens.json'),DATA.raw?lerJson(DATA.raw):null]).then(([ex,...rs])=>{
+const lerIt=a=>lerJson(a).then(j=>j&&j.itens?j:lerJson(PRAW+a)).then(j=>j&&j.itens&&typeof j.itens=='object'?j.itens:null);
+Promise.all([lerExc(),lerIt('vitrine-revisao.json'),lerIt('conteudo.json'),lerJson('loja-itens.json'),DATA.raw?lerJson(DATA.raw):null]).then(([ex,sg,ct,...rs])=>{
+ SEG=sg;CTR=ct;
  const okE=!!(ex&&Array.isArray(ex.itens));if(okE)EXC=ex.itens.filter(x=>x&&x.id&&x.t);
  const ok=rs.filter(j=>j&&Array.isArray(j.itens));
  LOADED=true;FALHOU=!ok.length;
