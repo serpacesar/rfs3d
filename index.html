@@ -537,6 +537,8 @@ $('df').addEventListener('submit',ev=>{ev.preventDefault();
  say('Abrimos o WhatsApp com a sua encomenda. Se não abriu, tente de novo.');
 });
 
+/* categorias fora do site (pedido do César, 28/12/2026): nem na vitrine, nem na busca, nem por link. Para trazer de volta, tirar o nome daqui e do CATFORA do painel */
+const CATFORA=[];
 /* só peças revisadas: SEG = vitrine-revisao.json (dúvidas abertas, id -> k), CTR = conteudo.json (já conferidas). x.rv = dúvida resolvida no painel */
 let SEG=null,CTR=null;
 const revisada=x=>{const k=SEG&&SEG[x.id];return !SEG||(k?x.rv===k||(!x.rv&&!!x.inc):!CTR||!!(CTR[x.id]||x.inc||x.rv));};
@@ -544,6 +546,7 @@ const semVit=({pr,v,...x})=>x;
 function setItems(list,cons,cores,nova){
  if(SEG){const c=Array.isArray(cons)?cons:[];cons=[...c.map(x=>x&&x.v&&!revisada(x)?semVit(x):x),...list.filter(x=>!revisada(x)).map(semVit)];list=list.filter(revisada);}
  const jaE=new Set(EXC.map(x=>x.id));list=[...EXC.filter(x=>x.pr>0),...list.filter(x=>!jaE.has(x.id))];cons=[...EXC.filter(x=>!(x.pr>0)).map(x=>({...x,v:1})),...(Array.isArray(cons)?cons:[]).filter(x=>x&&!jaE.has(x.id))];
+ {const f=x=>x&&!CATFORA.includes(x.g);list=list.filter(f);if(Array.isArray(cons))cons=cons.filter(f);}
  /* ordem padrão da vitrine: mais baixados primeiro (d = downloads no site de origem) */
  IT=[...list].sort((a,b)=>(b.d||0)-(a.d||0));CS=Array.isArray(cons)?cons.filter(x=>x&&x.id):[];{const vend=new Set(IT.map(x=>x.id));CV=CS.filter(x=>x.v&&x.t&&!vend.has(x.id));}
  byId=Object.assign(Object.create(null),Object.fromEntries(IT.map(x=>[x.id,x])));
