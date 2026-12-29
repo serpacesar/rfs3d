@@ -1,5 +1,19 @@
 {
  "v": 1,
+ "colecoes": [
+  {
+   "id": "bailarina-e-o-vento",
+   "t": "Bailarina e o vento",
+   "p": "Bailarinas que dançam com uma folha levada pelo vento. Esculturas de parede para quem gosta de leveza e movimento.",
+   "i": "img/exclusivas/arabesque-1-p.webp"
+  },
+  {
+   "id": "sousplat",
+   "t": "Sousplat",
+   "p": "Folhas em relevo que emolduram o prato e levam o jardim para a mesa posta.",
+   "i": "img/exclusivas/sousplat-quatro-cantos-1-p.webp"
+  }
+ ],
  "itens": [
   {
    "id": "numa-arabesque",
@@ -13,7 +27,8 @@
     "img/exclusivas/arabesque-2.webp",
     "img/exclusivas/arabesque-3.webp"
    ],
-   "ds": "O instante em que a dança vira voo: apoiada em um pé só, ela se lança para a frente e leva a folha como se fosse asa.\nUma escultura de parede para quem gosta de leveza e movimento. Fica linda na sala de estar, no hall de entrada ou em um estúdio de dança, sozinha ou ao lado das outras bailarinas da coleção.\nA folha é marrom, com nervuras em relevo; o vestido é creme, a pele é caramelo e o cabelo é café escuro, com textura trançada. Superfície lisa e cores sólidas. O encaixe para pendurar em parafuso fica escondido atrás da bailarina.\nCerca de 23 cm de altura por 17 cm de largura."
+   "ds": "O instante em que a dança vira voo: apoiada em um pé só, ela se lança para a frente e leva a folha como se fosse asa.\nUma escultura de parede para quem gosta de leveza e movimento. Fica linda na sala de estar, no hall de entrada ou em um estúdio de dança, sozinha ou ao lado das outras bailarinas da coleção.\nA folha é marrom, com nervuras em relevo; o vestido é creme, a pele é caramelo e o cabelo é café escuro, com textura trançada. Superfície lisa e cores sólidas. O encaixe para pendurar em parafuso fica escondido atrás da bailarina.\nCerca de 23 cm de altura por 17 cm de largura.",
+   "col": "bailarina-e-o-vento"
   },
   {
    "id": "numa-pirueta",
@@ -27,7 +42,8 @@
     "img/exclusivas/pirueta-2.webp",
     "img/exclusivas/pirueta-3.webp"
    ],
-   "ds": "Um giro que o vento começou. Braços erguidos, saia aberta, e a folha girando junto com ela.\nRepresenta a alegria de quem dança sem plateia, só pelo prazer. Combina com quarto, cantinho de leitura ou aquela parede que pede um pouco de vida, e é um presente delicado para quem ama balé.\nA folha é marrom, com nervuras em relevo; o vestido é creme, a pele é caramelo e o cabelo é café escuro, com textura trançada. Superfície lisa e cores sólidas. O encaixe para pendurar em parafuso fica escondido atrás da bailarina.\nCerca de 19 cm de altura por 20 cm de largura."
+   "ds": "Um giro que o vento começou. Braços erguidos, saia aberta, e a folha girando junto com ela.\nRepresenta a alegria de quem dança sem plateia, só pelo prazer. Combina com quarto, cantinho de leitura ou aquela parede que pede um pouco de vida, e é um presente delicado para quem ama balé.\nA folha é marrom, com nervuras em relevo; o vestido é creme, a pele é caramelo e o cabelo é café escuro, com textura trançada. Superfície lisa e cores sólidas. O encaixe para pendurar em parafuso fica escondido atrás da bailarina.\nCerca de 19 cm de altura por 20 cm de largura.",
+   "col": "bailarina-e-o-vento"
   },
   {
    "id": "numa-grand-jete",
@@ -41,7 +57,8 @@
     "img/exclusivas/grand-jete-2.webp",
     "img/exclusivas/grand-jete-3.webp"
    ],
-   "ds": "O grande salto do balé, congelado no ponto mais alto: por um segundo, o chão não faz falta.\nUma peça sobre coragem e liberdade, para lembrar todo dia que vale a pena saltar. Seu desenho aberto, quase horizontal, fica bem acima de um aparador, da cabeceira ou da mesa de trabalho.\nA folha é marrom, com nervuras em relevo; o vestido é creme, a pele é caramelo e o cabelo é café escuro, com textura trançada. Superfície lisa e cores sólidas. O encaixe para pendurar em parafuso fica escondido atrás da bailarina.\nCerca de 19 cm de altura por 20 cm de largura."
+   "ds": "O grande salto do balé, congelado no ponto mais alto: por um segundo, o chão não faz falta.\nUma peça sobre coragem e liberdade, para lembrar todo dia que vale a pena saltar. Seu desenho aberto, quase horizontal, fica bem acima de um aparador, da cabeceira ou da mesa de trabalho.\nA folha é marrom, com nervuras em relevo; o vestido é creme, a pele é caramelo e o cabelo é café escuro, com textura trançada. Superfície lisa e cores sólidas. O encaixe para pendurar em parafuso fica escondido atrás da bailarina.\nCerca de 19 cm de altura por 20 cm de largura.",
+   "col": "bailarina-e-o-vento"
   },
   {
    "id": "numa-attitude",
@@ -55,7 +72,8 @@
     "img/exclusivas/attitude-2.webp",
     "img/exclusivas/attitude-3.webp"
    ],
-   "ds": "Na ponta do pé, bem no coração da folha, ela encontra o equilíbrio e solta os cabelos ao vento.\nFala de firmeza com doçura: a folha é o palco e ela é dona dele. Uma escultura de parede com presença, para a sala, o escritório ou o quarto de quem está começando uma fase nova.\nA folha é marrom, com nervuras em relevo; o vestido é creme, a pele é caramelo e o cabelo é café escuro, com textura trançada. Superfície lisa e cores sólidas. O encaixe para pendurar em parafuso fica escondido atrás da bailarina.\nCerca de 21 cm de altura por 19 cm de largura."
+   "ds": "Na ponta do pé, bem no coração da folha, ela encontra o equilíbrio e solta os cabelos ao vento.\nFala de firmeza com doçura: a folha é o palco e ela é dona dele. Uma escultura de parede com presença, para a sala, o escritório ou o quarto de quem está começando uma fase nova.\nA folha é marrom, com nervuras em relevo; o vestido é creme, a pele é caramelo e o cabelo é café escuro, com textura trançada. Superfície lisa e cores sólidas. O encaixe para pendurar em parafuso fica escondido atrás da bailarina.\nCerca de 21 cm de altura por 19 cm de largura.",
+   "col": "bailarina-e-o-vento"
   },
   {
    "id": "numa-cambre",
@@ -69,7 +87,8 @@
     "img/exclusivas/cambre-2.webp",
     "img/exclusivas/cambre-3.webp"
    ],
-   "ds": "O corpo se curva para trás, o cabelo cai solto e a folha acolhe. É a dança no seu momento de entrega.\nRepresenta confiança e descanso, a beleza de se deixar levar. Pede um ambiente calmo, como o quarto, um canto de meditação ou a parede ao lado da poltrona preferida.\nA folha é marrom, com nervuras em relevo; o vestido é creme, a pele é caramelo e o cabelo é café escuro, com textura trançada. Superfície lisa e cores sólidas. O encaixe para pendurar em parafuso fica escondido atrás da bailarina.\nCerca de 19 cm de altura por 20 cm de largura."
+   "ds": "O corpo se curva para trás, o cabelo cai solto e a folha acolhe. É a dança no seu momento de entrega.\nRepresenta confiança e descanso, a beleza de se deixar levar. Pede um ambiente calmo, como o quarto, um canto de meditação ou a parede ao lado da poltrona preferida.\nA folha é marrom, com nervuras em relevo; o vestido é creme, a pele é caramelo e o cabelo é café escuro, com textura trançada. Superfície lisa e cores sólidas. O encaixe para pendurar em parafuso fica escondido atrás da bailarina.\nCerca de 19 cm de altura por 20 cm de largura.",
+   "col": "bailarina-e-o-vento"
   },
   {
    "id": "numa-reverencia",
@@ -83,7 +102,8 @@
     "img/exclusivas/reverencia-2.webp",
     "img/exclusivas/reverencia-3.webp"
    ],
-   "ds": "O gesto que encerra o espetáculo: ela se inclina e agradece, com a folha aberta atrás como uma cortina.\nUma escultura sobre gratidão. É um presente cheio de significado para professoras, mães e amigas, e fica acolhedora no hall de entrada, recebendo quem chega.\nA folha é marrom, com nervuras em relevo; o vestido é creme, a pele é caramelo e o cabelo é café escuro, com textura trançada. Superfície lisa e cores sólidas. O encaixe para pendurar em parafuso fica escondido atrás da bailarina.\nCerca de 17 cm de altura por 20 cm de largura."
+   "ds": "O gesto que encerra o espetáculo: ela se inclina e agradece, com a folha aberta atrás como uma cortina.\nUma escultura sobre gratidão. É um presente cheio de significado para professoras, mães e amigas, e fica acolhedora no hall de entrada, recebendo quem chega.\nA folha é marrom, com nervuras em relevo; o vestido é creme, a pele é caramelo e o cabelo é café escuro, com textura trançada. Superfície lisa e cores sólidas. O encaixe para pendurar em parafuso fica escondido atrás da bailarina.\nCerca de 17 cm de altura por 20 cm de largura.",
+   "col": "bailarina-e-o-vento"
   },
   {
    "id": "numa-folha",
@@ -97,7 +117,8 @@
     "img/exclusivas/folha-2.webp",
     "img/exclusivas/folha-3.webp"
    ],
-   "ds": "Segura por uma das mãos, ela desce com a folha no vento de outono, sem pressa de chegar ao chão.\nLembra que mudar de estação também pode ser bonito e leva poesia para a sala, o corredor ou o quarto.\nA folha é marrom, com nervuras em relevo; o vestido é creme, a pele é caramelo e o cabelo é café escuro, com textura em relevo. Superfície lisa e cores sólidas.\nCerca de 20 cm de altura por 16 cm de largura."
+   "ds": "Segura por uma das mãos, ela desce com a folha no vento de outono, sem pressa de chegar ao chão.\nLembra que mudar de estação também pode ser bonito e leva poesia para a sala, o corredor ou o quarto.\nA folha é marrom, com nervuras em relevo; o vestido é creme, a pele é caramelo e o cabelo é café escuro, com textura em relevo. Superfície lisa e cores sólidas.\nCerca de 20 cm de altura por 16 cm de largura.",
+   "col": "bailarina-e-o-vento"
   },
   {
    "id": "numa-garrafa-sisal",
@@ -112,6 +133,90 @@
     "img/exclusivas/garrafa-sisal-3.webp"
    ],
    "ds": "Lembra casa de vó e tarde de domingo: a garrafa enrolada em corda e um punhado de flores que nunca murcham.\nUm arranjo pronto, com jeito artesanal, para aquecer o aparador, a mesa de jantar ou a estante. Combina com madeira, fibras naturais e ambientes rústicos ou boho.\nA garrafa tem cor de palha e textura que imita as voltas da corda de sisal. As flores são brancas, com contorno marrom e miolo terracota, em hastes marrons. A peça toda é impressa em 3D, sem sisal natural.\nCerca de 38 cm de altura com as flores; a garrafa tem 23,6 cm de altura por 7 cm de diâmetro."
+  },
+  {
+   "id": "numa-sousplat-quatro-cantos",
+   "t": "Sousplat Quatro Cantos",
+   "g": "Mesa Posta",
+   "sb": "Sousplats",
+   "ex": 1,
+   "i": "img/exclusivas/sousplat-quatro-cantos-1-p.webp",
+   "ims": [
+    "img/exclusivas/sousplat-quatro-cantos-1.webp",
+    "img/exclusivas/sousplat-quatro-cantos-2.webp"
+   ],
+   "ds": "Quatro folhas largas se encontram no centro e outras quatro despontam entre elas, como uma flor aberta sob o prato.\nO desenho mais equilibrado da coleção. Leva o verde do jardim para o almoço de domingo e combina com louça branca, madeira e linho.\nAs folhas são texturizadas, com nervuras em relevo. Pés e tiras emborrachados ajudam a firmar o sousplat na mesa e o prato sobre ele.\nCerca de 30 cm de ponta a ponta. Pensado para pratos com o pé (o anel de baixo) de 13 a 19 cm de diâmetro. O prato não acompanha.",
+   "col": "sousplat"
+  },
+  {
+   "id": "numa-sousplat-tres-tamanhos",
+   "t": "Sousplat Três Tamanhos",
+   "g": "Mesa Posta",
+   "sb": "Sousplats",
+   "ex": 1,
+   "i": "img/exclusivas/sousplat-tres-tamanhos-1-p.webp",
+   "ims": [
+    "img/exclusivas/sousplat-tres-tamanhos-1.webp",
+    "img/exclusivas/sousplat-tres-tamanhos-2.webp"
+   ],
+   "ds": "Uma folha grande, uma média e uma pequena, sobrepostas como se tivessem acabado de cair ali.\nAssimétrico e descontraído, para quem gosta de mesa com personalidade.\nAs folhas são texturizadas, com nervuras em relevo. Pés e tiras emborrachados ajudam a firmar o sousplat na mesa e o prato sobre ele.\nCerca de 30 cm de ponta a ponta. Pensado para pratos com o pé (o anel de baixo) de 13 a 19 cm de diâmetro. O prato não acompanha.",
+   "col": "sousplat"
+  },
+  {
+   "id": "numa-sousplat-cata-vento",
+   "t": "Sousplat Cata-vento",
+   "g": "Mesa Posta",
+   "sb": "Sousplats",
+   "ex": 1,
+   "i": "img/exclusivas/sousplat-cata-vento-1-p.webp",
+   "ims": [
+    "img/exclusivas/sousplat-cata-vento-1.webp",
+    "img/exclusivas/sousplat-cata-vento-2.webp"
+   ],
+   "ds": "Quatro folhas giram em torno de uma folha menor, no movimento de um cata-vento.\nTraz energia e leveza para a mesa. Fica lindo repetido em todos os lugares, em jantares de outono ou em um café da tarde caprichado.\nAs folhas são texturizadas, com nervuras em relevo. Pés e tiras emborrachados ajudam a firmar o sousplat na mesa e o prato sobre ele.\nCerca de 30 cm de ponta a ponta. Pensado para pratos com o pé (o anel de baixo) de 13 a 19 cm de diâmetro. O prato não acompanha.",
+   "col": "sousplat"
+  },
+  {
+   "id": "numa-sousplat-trama",
+   "t": "Sousplat Trama",
+   "g": "Mesa Posta",
+   "sb": "Sousplats",
+   "ex": 1,
+   "i": "img/exclusivas/sousplat-trama-1-p.webp",
+   "ims": [
+    "img/exclusivas/sousplat-trama-1.webp",
+    "img/exclusivas/sousplat-trama-2.webp"
+   ],
+   "ds": "Folhas deitadas e folhas em pé se cruzam, como a trama de um cesto feito à mão.\nLembra o trançado das fibras naturais em uma versão de folhagem. Vai bem com cerâmica, bambu e uma mesa de varanda.\nAs folhas são texturizadas, com nervuras em relevo. Pés e tiras emborrachados ajudam a firmar o sousplat na mesa e o prato sobre ele.\nCerca de 30 cm de ponta a ponta. Pensado para pratos com o pé (o anel de baixo) de 13 a 19 cm de diâmetro. O prato não acompanha.",
+   "col": "sousplat"
+  },
+  {
+   "id": "numa-sousplat-moldura",
+   "t": "Sousplat Moldura",
+   "g": "Mesa Posta",
+   "sb": "Sousplats",
+   "ex": 1,
+   "i": "img/exclusivas/sousplat-moldura-1-p.webp",
+   "ims": [
+    "img/exclusivas/sousplat-moldura-1.webp",
+    "img/exclusivas/sousplat-moldura-2.webp"
+   ],
+   "ds": "Uma coroa cheia de folhas em volta do prato, camada sobre camada, como a moldura de um quadro.\nO mais exuberante da coleção, para o jantar especial, a ceia e as datas em que a mesa é a protagonista.\nAs folhas são texturizadas, com nervuras em relevo. Pés e tiras emborrachados ajudam a firmar o sousplat na mesa e o prato sobre ele.\nCerca de 30 cm de ponta a ponta. Pensado para pratos com o pé (o anel de baixo) de 13 a 19 cm de diâmetro. O prato não acompanha.",
+   "col": "sousplat"
+  },
+  {
+   "id": "numa-sousplat-ramo",
+   "t": "Sousplat Ramo",
+   "g": "Mesa Posta",
+   "sb": "Sousplats",
+   "ex": 1,
+   "i": "img/exclusivas/sousplat-ramo-1-p.webp",
+   "ims": [
+    "img/exclusivas/sousplat-ramo-1.webp",
+    "img/exclusivas/sousplat-ramo-2.webp"
+   ],
+   "ds": "Um galho atravessa a mesa e as folhas se abrem dos dois lados, como um ramo recém-colhido.\nNatureza em estado simples, para mesas rústicas e almoços ao ar livre. O galho que aparece ao lado do prato é o seu charme.\nAs folhas são texturizadas, com nervuras em relevo. Pés e tiras emborrachados ajudam a firmar o sousplat na mesa e o prato sobre ele.\nCerca de 30 cm de ponta a ponta. Pensado para pratos com o pé (o anel de baixo) de 13 a 19 cm de diâmetro. O prato não acompanha.",
+   "col": "sousplat"
   }
  ]
 }

@@ -276,17 +276,57 @@ footer{padding-block:0 44px}
 .exc :focus-visible{outline-color:#e9d7be}
 .selo{display:inline-block;align-self:flex-start;background:var(--oliva);color:#f8f4ec;border-radius:4px;padding:5px 11px;font-size:13px;font-weight:600;margin-bottom:10px}
 .pgi .nt.ilu{margin-top:14px}
-@media (max-width:900px){.excg{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(220px,38%);overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-20px;padding:4px 20px 12px;scroll-padding-inline:20px;scrollbar-color:#e9d7be transparent}.excg .card{scroll-snap-align:start}}
-@media (max-width:560px){.exc{padding:34px 0 30px}.excg{grid-auto-columns:72%;gap:16px}}
+.exc[hidden],.excv[hidden]{display:none}
+.excv{font:inherit;font-weight:600;font-size:15px;color:#f8f4ec;background:transparent;border:1.5px solid #e9d7be;border-radius:4px;min-height:44px;padding:0 16px;margin:0 0 20px;cursor:pointer}
+.excv:hover{background:#e9d7be;color:#33331a}
+.excg.cap{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cov{display:block;color:#f8f4ec;text-decoration:none}
+.cov img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;background:var(--areia)}
+.cov b{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(23px,2.5vw,30px);line-height:1.08;margin:14px 0 6px}
+.cov span span{display:block;font-size:15px;line-height:1.45;color:#e9d7be}
+.cov .vj{color:#f8f4ec;font-weight:600;margin-top:8px;text-decoration:underline;text-underline-offset:4px}
+.cov:hover .vj{color:#e9d7be}
+@media (max-width:900px){.excg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.exc{padding:34px 0 30px}.excg,.excg.cap{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}
+.cov .dc{display:none}.cov.so{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}
+.exc .card h3{font-size:20px}.exc .card .btn{padding-inline:6px;font-size:14px}}
+
+/* ===== menu fixo ===== */
+header.top,body.ad header.top{display:contents} /* solta o menu do cabeçalho, para ele ficar preso na página toda */
+.mnu{position:sticky;top:0;z-index:30;background:var(--oliva);color:#f8f4ec;box-shadow:0 2px 10px rgba(61,44,30,.22)}
+.mnu[hidden],.mnp[hidden]{display:none}
+.mnb{display:flex;align-items:stretch;gap:4px;min-height:54px}
+.mnb button{font:inherit;font-size:15px;font-weight:600;color:inherit;background:transparent;border:0;border-bottom:3px solid transparent;border-top:3px solid transparent;padding:0 14px;cursor:pointer;white-space:nowrap}
+.mnb button:hover{border-bottom-color:#e9d7be}
+.mnb button[aria-pressed=true]{border-bottom-color:#e3a27c}
+#mbt{display:inline-flex;align-items:center;gap:9px;background:var(--acc);padding-inline:16px;border:0}
+#mbt:hover{background:var(--acc-d)}
+#mbt svg{flex:none}
+.mnl{display:flex;min-width:0}
+#nexc{margin-left:auto}
+.mnp{position:absolute;left:0;right:0;top:100%;background:var(--bg);color:var(--ink);max-height:calc(100vh - 54px);max-height:calc(100dvh - 54px);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 14px 30px rgba(61,44,30,.28)}
+.mnp .w{padding-block:20px 28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 36px}
+.mng h2{font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.1;color:var(--oliva);margin:0 0 10px}
+.mng div{display:flex;flex-wrap:wrap;gap:8px}
+.mng button{font:inherit;font-size:14.5px;font-weight:500;min-height:42px;padding:6px 13px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
+.mng button:hover{border-color:var(--acc)}
+.mng button[aria-pressed=true]{background:var(--oliva);border-color:var(--oliva);color:#fff}
+.mng small{font-size:12.5px;opacity:.8;margin-left:5px}
+.mnu :focus-visible{outline:3px solid #e3a27c;outline-offset:-3px}
+#exc,#pcs,#how{scroll-margin-top:54px}#pcs{scroll-margin-top:70px}
+/* as categorias e subcategorias quebram em linhas: nenhuma fica escondida fora da tela */
+.chips{flex-wrap:wrap;overflow:visible}
+@media (max-width:760px){.mnl{display:none}.mnb.w{padding-inline:0}.mnb button{padding-inline:16px}#mbt{min-width:0;flex:1 1 auto}#mbt span{overflow:hidden;text-overflow:ellipsis}.mnp .w{grid-template-columns:1fr}}
 </style></head><body>
 <header class="top"><p class="aviso">Sua casa, seu jeito de sentir.</p><div class="w">
 <div class="bar"><a class="brand" href="./" data-home aria-label="NUMA Casa &amp; Afeto, início"><img src="logo.svg?v=2" alt="NUMA Casa &amp; Afeto" width="132" height="84"></a>
-<nav class="nav" aria-label="Seções"><a href="#exc" data-rola="exc" id="nexc" hidden>Exclusivas</a><a href="#pcs" data-rola="pcs">Peças</a><a href="#how" data-rola="how">Como funciona</a></nav>
+<nav class="nav" aria-label="Seções"><a href="#pcs" data-rola="pcs">Peças</a><a href="#how" data-rola="how">Como funciona</a></nav>
 <button type="button" class="cartb" id="abrir" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18l-1.7 9.1a2 2 0 0 1-2 1.6H6.7a2 2 0 0 1-2-1.6z"/><path d="M7.5 10 11 4M16.5 10 13 4"/><path d="M9.5 14v3.5M14.5 14v3.5"/></svg><span>Cesta<span class="cx"> de encomendas</span></span> <span class="n" id="nq" data-z="1">0</span></button></div>
 </div>
+<nav class="mnu" id="mnu" aria-label="Categorias" hidden><div class="w mnb"><button type="button" id="mbt" aria-expanded="false" aria-controls="mnp"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/></svg><span id="mbn">Categorias</span></button><div class="mnl" id="mnl"></div><button type="button" id="nexc" data-mx="" hidden>Coleções exclusivas</button></div><div class="mnp" id="mnp" hidden><div class="w" id="mng"></div></div></nav>
 <div class="hero"><div class="hero_t"><h1>Pequenos detalhes, grandes sensações.</h1><svg class="onda" viewBox="316 312 1064 140" fill="#A84E20" aria-hidden="true"><path d="M320 350C400 303 484 304 566 344C646 388 706 413 800 403C724 430 648 420 568 372C484 324 402 308 320 350Z"/><path d="M776 402L800 398C862 438 950 438 1036 392C1150 330 1262 306 1377 375C1262 320 1164 344 1062 400C962 458 868 462 792 408Z"/></svg><p>Peças de decoração para deixar cada cantinho com a sua personalidade. Escolha as suas e envie o pedido pelo WhatsApp.</p><a class="btn" href="#vit" data-rola="vit">Ver as peças</a></div><img class="hero_f" src="img/abertura.webp?v=2" alt="Vasos, livros e um porta-velas em tons de terracota e areia sobre uma mesa de madeira" width="1920" height="1201" fetchpriority="high"></div></header>
 <main class="w" id="vit">
-<section class="exc" id="exc" aria-labelledby="exh" hidden><h2 id="exh">Peças exclusivas da NUMA</h2><p>Criações nossas, que você só encontra aqui. Cada uma nasce de uma história e é feita sob encomenda para a sua casa.</p><div class="excg" id="exg"></div></section>
+<section class="exc" id="exc" aria-labelledby="exh" hidden><button type="button" class="excv" id="exv" hidden>← Todas as coleções</button><h2 id="exh" tabindex="-1">Coleções exclusivas</h2><p id="exd"></p><div class="excg" id="exg"></div></section>
 <div class="tools" id="pcs"><div class="chips" id="ch" hidden></div><div class="chips sub" id="sch" role="group" aria-label="Subcategorias" hidden></div><input id="q" type="search" placeholder="Buscar peça" aria-label="Buscar peça" hidden><select id="so" aria-label="Ordenar peças" hidden><option value="d">Mais baixados</option><option value="p">Menor preço</option><option value="P">Maior preço</option><option value="t">Nome (A–Z)</option></select></div>
 <p class="cnt" id="cn" role="status"></p>
 <div class="grid" id="gr"></div>
@@ -340,9 +380,29 @@ const ORD0={d:(a,b)=>(b.d||0)-(a.d||0),p:(a,b)=>(a.pr??1e9)-(b.pr??1e9),P:(a,b)=
 const ORD={d:ORD0.d,p:(a,b)=>ORD0.p(a,b)||ORD0.d(a,b),P:(a,b)=>ORD0.P(a,b)||ORD0.d(a,b),t:ORD0.t};   /* sem preço (Consulte) vai para o fim nas duas ordens de preço */
 const drawChips=()=>{ch.innerHTML=cats.map(c=>`<button type="button" data-c="${e(c)}" aria-pressed="${c==cat}">${e(c)}</button>`).join('');drawSub();};
 /* subcategorias da categoria aberta (só as que têm peça) */
-const drawSub=()=>{const L=cat=='Todas'?[]:[...new Set([...IT,...CV].filter(x=>x.g==cat&&x.sb).map(x=>x.sb))].sort((a,b)=>a.localeCompare(b,'pt'));if(!L.includes(sub))sub='';$('sch').hidden=!L.length;$('sch').innerHTML=L.length?['',...L].map(c=>`<button type="button" data-s="${e(c)}" aria-pressed="${c==sub}">${c?e(c):'Tudo'}</button>`).join(''):'';};
+const subsDe=c=>[...new Set([...IT,...CV].filter(x=>x.g==c&&x.sb).map(x=>x.sb))].sort((a,b)=>a.localeCompare(b,'pt'));
+const drawSub=()=>{const L=cat=='Todas'?[]:subsDe(cat);if(!L.includes(sub))sub='';drawMnu();$('sch').hidden=!L.length;$('sch').innerHTML=L.length?['',...L].map(c=>`<button type="button" data-s="${e(c)}" aria-pressed="${c==sub}">${c?e(c):'Tudo'}</button>`).join(''):'';};
 $('sch').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;sub=b.dataset.s;drawSub();draw();});
 ch.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;cat=b.dataset.c;sub='';drawChips();draw();});
+/* menu fixo: categorias e todas as subcategorias que têm peça na vitrine */
+const mnA=on=>{$('mnp').hidden=!on;$('mbt').setAttribute('aria-expanded',String(on));};
+function drawMnu(){
+ const T=[...IT,...CV],G=cats.filter(c=>c!='Todas'),X=EXC.length?COLS:[];$('mnu').hidden=!T.length;
+ $('mbn').textContent=cat=='Todas'?'Categorias':sub||cat;
+ $('mnl').innerHTML=G.map(c=>`<button type="button" data-mc="${e(c)}" aria-pressed="${c==cat}">${e(c)}</button>`).join('');
+ const bt=(c,s,n,t)=>`<button type="button" data-mc="${e(c)}" data-ms="${e(s)}" aria-pressed="${c==cat&&s==sub}">${e(t)}<small>${n}</small></button>`;
+ $('mng').innerHTML=(X.length?`<section class="mng"><h2>Coleções exclusivas</h2><div>${X.map(c=>`<button type="button" data-mx="${e(c.id)}">${e(c.t)}<small>${doCol(c.id).length}</small></button>`).join('')}</div></section>`:'')
+  +G.map(c=>{const L=T.filter(x=>x.g==c);return `<section class="mng"><h2>${e(c)}</h2><div>${bt(c,'',L.length,'Ver tudo')}${subsDe(c).map(s=>bt(c,s,L.filter(x=>x.sb==s).length,s)).join('')}</div></section>`;}).join('')
+  +`<section class="mng"><h2>Loja inteira</h2><div>${bt('Todas','',T.filter(x=>!x.ex).length,'Todas as peças')}</div></section>`;
+}
+$('mbt').addEventListener('click',()=>mnA($('mnp').hidden));
+document.addEventListener('keydown',ev=>{if(ev.key=='Escape'&&!$('mnp').hidden){mnA(false);$('mbt').focus();}});
+document.addEventListener('click',ev=>{if(!$('mnp').hidden&&!ev.target.closest('#mnu'))mnA(false);});
+$('mnu').addEventListener('click',ev=>{const b=ev.target.closest('[data-mc],[data-mx]');if(!b)return;mnA(false);
+ if(b.dataset.mx!=null){irCol(b.dataset.mx);return;}
+ cat=b.dataset.mc;sub=b.dataset.ms||'';q.value='';drawChips();draw();
+ if(pid()||cid()){vai(location.pathname);route();}
+ $('pcs').scrollIntoView();});
 const href=x=>'?p='+encodeURIComponent(x.id);
 /* foto do cartão: com mais de uma foto vira carrossel (setas e arrastar com o dedo). Só a foto da vez é carregada; as outras, quando a pessoa usa as setas. */
 const setas=t=>`<button type="button" class="cb a" data-cg="-1" aria-label="Foto anterior de ${e(t)}">${SETA['-1']}</button><button type="button" class="cb p" data-cg="1" aria-label="Próxima foto de ${e(t)}">${SETA['1']}</button>`;
@@ -366,8 +426,26 @@ const msgCons=x=>`Estou interessado(a) no modelo: ${abs(x)}`;
 const ZAP='<svg class="zi" viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></svg>';
 const cardC=x=>`<article class="card co">${fotoCard(x)}<div class="bd"><span class="tag">${e(x.sb||x.g)}</span><h3><a href="${href(x)}" data-p="${e(x.id)}">${e(x.t)}</a></h3><div class="buy"><span class="pr">Consulte condições</span>${recCard(x)}<a class="btn zap" href="${e(wa(msgCons(x)))}" target="_blank" rel="noopener" aria-label="Consulte ${e(x.t)} pelo WhatsApp">${ZAP}Consulte</a></div></div></article>`;
 const semCar=x=>({...x,ims:null});
-function drawExc(){const L=EXC.map(x=>byAll.get(x.id)).filter(Boolean);$('exc').hidden=$('nexc').hidden=!L.length;
- $('exg').innerHTML=L.map(x=>(byId[x.id]?card:cardC)(semCar(x)).replace(/(<span class="tag">)[^<]*/,'$1Exclusiva NUMA').replace('Consulte condições','Valor sob consulta')).join('');}
+let COLS=[];
+const EXD='Criações da NUMA, que você só encontra aqui, feitas sob encomenda para a sua casa. Toque em uma coleção para ver as peças.';
+const cid=()=>{try{return pid()?'':new URLSearchParams(location.search).get('c')||''}catch(_){return ''}};
+const doCol=c=>EXC.filter(x=>x.col==c).map(x=>byAll.get(x.id)).filter(Boolean);
+const cardX=x=>(byId[x.id]?card:cardC)(semCar(x)).replace(/(<span class="tag">)[^<]*/,'$1Exclusiva NUMA').replace('Consulte condições','Valor sob consulta');
+const capa=(a,i,t,d,v,k)=>`<a class="cov${k}" ${a}><img loading="lazy" src="${e(i)}" alt=""><span><b>${e(t)}</b><span class="dc">${e(d)}</span><span class="vj">${v}</span></span></a>`;
+function drawExc(){
+ const c=COLS.find(c=>c.id==cid()),so=EXC.filter(x=>!COLS.some(c=>c.id==x.col)).map(x=>byAll.get(x.id)).filter(Boolean);
+ $('exc').hidden=$('nexc').hidden=!EXC.length;$('exv').hidden=!c;$('exg').classList.toggle('cap',!c);
+ $('exh').textContent=c?c.t:'Coleções exclusivas';$('exd').textContent=c?c.p:EXD;
+ $('exg').innerHTML=c?doCol(c.id).map(cardX).join(''):COLS.map(c=>{const n=doCol(c.id).length;return n?capa(`href="?c=${e(c.id)}" data-col="${e(c.id)}"`,c.i,c.t,c.p,`Ver as ${n} peças`,''):'';}).join('')+so.map(x=>capa(`href="${href(x)}" data-p="${e(x.id)}"`,x.i,x.t,parDe(x)[0]||'','Ver a peça',' so')).join('');
+ if(c)document.title=c.t+' – NUMA';
+ if(c&&COLD){COLD=false;setTimeout(()=>$('exc').scrollIntoView(),60);}
+}
+/* a posição da rolagem fica guardada em cada passo, para o botão voltar do aparelho */
+const vai=u=>{SY=window.scrollY;history.replaceState({y:SY},'');NAV=false;history.pushState(null,'',u);};
+let COLD=/[?&]c=/.test(location.search);
+function irCol(c){COLD=false;if(c!==cid()||pid()){vai(c?'?c='+encodeURIComponent(c):location.pathname);route();}$('exc').scrollIntoView();$('exh').focus({preventScroll:true});}
+$('exv').addEventListener('click',()=>irCol(''));
+$('exg').addEventListener('click',ev=>{const a=ev.target.closest('[data-col]');if(!a||ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;ev.preventDefault();irCol(a.dataset.col);});
 function draw(){
  const t=q.value.trim().toLowerCase();
  const r=[...IT,...CV].filter(x=>(cat=='Todas'?!x.ex||t:x.g==cat)&&(!sub||x.sb==sub)&&(!t||(x.t+' '+(x.x||'')+' '+x.g+' '+(x.sb||'')).toLowerCase().includes(t))).sort((a,b)=>(a.v?1:0)-(b.v?1:0)||(ORD[so.value]||ORD.d)(a,b)); /* com preço sempre antes das "Consulte", em qualquer ordem */
@@ -468,7 +546,7 @@ const pid=()=>{try{return new URLSearchParams(location.search).get('p')||''}catc
 function route(foco){
  const id=pid(),on=!!id;
  document.body.classList.toggle('ad',on);$('vit').hidden=on;$('anu').hidden=!on;
- if(!on){$('ter').hidden=false;document.title=TIT;$('how').hidden=false;creditos();return;}
+ if(!on){$('ter').hidden=false;document.title=TIT;drawExc();$('how').hidden=false;creditos();return;}
  const x=byAll.get(id);
  creditos(x,true);$('ter').hidden=!!(x&&x.ex);
  document.body.classList.toggle('vd',!!x&&!!byId[x.id]);   /* só o anúncio de peça à venda mantém o carrinho no topo */
@@ -481,10 +559,10 @@ document.addEventListener('click',ev=>{
  if(!a||ev.defaultPrevented||ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;
  ev.preventDefault();
  if(a.hasAttribute('data-home')){if(NAV){NAV=false;history.back();}else{history.pushState(null,'',location.pathname);route(1);}return;}
- SY=window.scrollY;NAV=true;history.pushState(null,'','?p='+encodeURIComponent(a.dataset.p));route(1);
+ SY=window.scrollY;history.replaceState({y:SY},'');NAV=true;history.pushState(null,'','?p='+encodeURIComponent(a.dataset.p));route(1);
 });
 document.addEventListener('click',ev=>{const r=ev.target.closest('[data-rola]');if(!r)return;ev.preventDefault();$(r.dataset.rola).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});
-window.addEventListener('popstate',()=>{route();if(!pid())window.scrollTo(0,SY);});
+window.addEventListener('popstate',ev=>{route();if(!pid())window.scrollTo(0,ev.state&&ev.state.y!=null?ev.state.y:SY);});
 $('anu').addEventListener('error',ev=>{const i=ev.target;if(i.tagName=='IMG'&&i.dataset.fb&&i.getAttribute('src')!==i.dataset.fb)i.src=i.dataset.fb;},true);
 $('anu').addEventListener('click',ev=>{const q=ev.target.closest('[data-aq]');if(!q)return;const i=$('aq');i.value=Math.max(1,Math.min(99,(parseInt(i.value,10)||1)+(+q.dataset.aq)));});
 $('anu').addEventListener('change',ev=>{if(ev.target.id=='aq')ev.target.value=qAnu();});
@@ -557,7 +635,7 @@ function setItems(list,cons,cores,nova){
  cats=['Todas',...[...new Set(TD.map(x=>x.g))].sort((a,b)=>TD.filter(x=>x.g==b).length-TD.filter(x=>x.g==a).length)];
  if(!cats.includes(cat))cat='Todas';
  ch.hidden=!(cats.length>2);q.hidden=!(TD.length>8);so.hidden=!(TD.length>2);
- drawChips();draw();drawExc();badge();route();
+ drawChips();draw();badge();route();
 }
 setItems(DATA.itens);
 /* a vitrine vem do arquivo loja-itens.json, que o painel atualiza; a lista embutida é só reserva.
@@ -567,7 +645,7 @@ const lerExc=()=>lerJson('exclusivas.json').then(j=>j&&Array.isArray(j.itens)?j:
 const lerIt=a=>lerJson(a).then(j=>j&&j.itens?j:lerJson(PRAW+a)).then(j=>j&&j.itens&&typeof j.itens=='object'?j.itens:null);
 Promise.all([lerExc(),lerIt('vitrine-revisao.json'),lerIt('conteudo.json'),lerJson('loja-itens.json'),DATA.raw?lerJson(DATA.raw):null]).then(([ex,sg,ct,...rs])=>{
  SEG=sg;CTR=ct;
- const okE=!!(ex&&Array.isArray(ex.itens));if(okE)EXC=ex.itens.filter(x=>x&&x.id&&x.t);
+ const okE=!!(ex&&Array.isArray(ex.itens));if(okE){EXC=ex.itens.filter(x=>x&&x.id&&x.t);COLS=(ex.colecoes||[]).filter(c=>c&&c.id&&c.t&&EXC.some(x=>x.col==c.id));}
  const ok=rs.filter(j=>j&&Array.isArray(j.itens));
  LOADED=true;FALHOU=!ok.length;
  if(!ok.length){setItems(DATA.itens);return;}
