@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NUMA Casa &amp; Afeto – Decoração impressa em 3D sob encomenda</title>
+<title>NUMA Casa &amp; Afeto – Decoração sob encomenda</title>
 <meta name="description" content="Peças de decoração feitas sob encomenda. Veja os modelos e peça pelo WhatsApp.">
-<link rel="canonical" href="https://numacasaeafeto.com.br/"><meta property="og:url" content="https://numacasaeafeto.com.br/"><meta property="og:image" content="https://numacasaeafeto.com.br/img/abertura.jpg"><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="NUMA Casa &amp; Afeto – Decoração impressa em 3D sob encomenda"><meta property="og:description" content="Peças de decoração feitas sob encomenda. Veja os modelos e peça pelo WhatsApp.">
+<link rel="canonical" href="https://numacasaeafeto.com.br/"><meta property="og:url" content="https://numacasaeafeto.com.br/"><meta property="og:image" content="https://numacasaeafeto.com.br/img/abertura.jpg"><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="NUMA Casa &amp; Afeto – Decoração sob encomenda"><meta property="og:description" content="Peças de decoração feitas sob encomenda. Veja os modelos e peça pelo WhatsApp.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -340,9 +340,9 @@ header.top,body.ad header.top{display:contents} /* solta o menu do cabeçalho, p
 <div class="grid" id="gr"></div>
 </main>
 <main class="w anu" id="anu" hidden></main>
-<div class="how" id="how"><p><b>Tudo é feito sob encomenda.</b> Não temos estoque: cada peça é impressa depois do seu pedido. O valor da cesta é uma estimativa e o valor final é confirmado pelo WhatsApp.</p></div>
+<div class="how" id="how"><p><b>Tudo é feito sob encomenda.</b> Não temos estoque: cada peça é confeccionada depois do seu pedido. O valor da cesta é uma estimativa e o valor final é confirmado pelo WhatsApp.</p></div>
 <div class="pe"><img src="logo.svg?v=2" alt="NUMA Casa &amp; Afeto" width="163" height="104" loading="lazy"><p class="frase">Sua casa, seu jeito de sentir.</p></div>
-<footer class="w"><p id="ter">As peças exclusivas são criações da NUMA. Os demais modelos 3D são criações de terceiros, usados conforme a licença de cada um.</p><p id="cr" hidden></p><details class="crl" id="crl" hidden><summary>Créditos dos modelos</summary><ul id="crul"></ul></details></footer>
+<footer class="w"><p id="ter">As peças exclusivas são criações da NUMA. Os demais modelos são criações de terceiros, usados conforme a licença de cada um.</p><p id="cr" hidden></p><details class="crl" id="crl" hidden><summary>Créditos dos modelos</summary><ul id="crul"></ul></details></footer>
 
 <div class="ov" id="ov" hidden></div>
 <aside class="dr" id="dr" role="dialog" aria-modal="true" aria-labelledby="dt" hidden>
@@ -629,7 +629,9 @@ const CATFORA=[];
 let SEG=null,CTR=null;
 const revisada=x=>{const k=SEG&&SEG[x.id];return !SEG||(k?x.rv===k||(!x.rv&&!!x.inc):!CTR||!!(CTR[x.id]||x.inc||x.rv));};
 const semVit=({pr,v,...x})=>x;
+const TITN={"Enfeite Estrela de Natal – Ornamento 3D com Sinos e Pássaro de Inverno": "Enfeite Estrela de Natal com Sinos e Pássaro de Inverno", "A Maravilha de Inverno Definitiva em 3D": "A Maravilha de Inverno Definitiva", "Arte em Linha de Vinho - Arte de Parede 3D": "Arte em Linha de Vinho - Arte de Parede", "Enfeite combinado de cactos de malha | Montagem roscada | Impressão fácil sem suporte": "Enfeite combinado de cactos de malha", "A Torre Eiffel: Uma peça, sem suporte, impressão de 7\"": "A Torre Eiffel", "Suporte de Impressão 3D Silhueta de Árvore de Casal Apaixonado": "Silhueta de Árvore de Casal Apaixonado", "Suporte para Joias com Formato de Mão, Digitalizado em 3D, Sem Suporte!": "Suporte para Joias com Formato de Mão"};
 function setItems(list,cons,cores,nova){
+ for(const x of [...list,...(Array.isArray(cons)?cons:[])])if(x&&Object.hasOwn(TITN,x.t))x.t=TITN[x.t];
  if(SEG){const c=Array.isArray(cons)?cons:[];cons=[...c.map(x=>x&&x.v&&!revisada(x)?semVit(x):x),...list.filter(x=>!revisada(x)).map(semVit)];list=list.filter(revisada);}
  const jaE=new Set(EXC.map(x=>x.id));list=[...EXC.filter(x=>x.pr>0),...list.filter(x=>!jaE.has(x.id))];cons=[...EXC.filter(x=>!(x.pr>0)).map(x=>({...x,v:1})),...(Array.isArray(cons)?cons:[]).filter(x=>x&&!jaE.has(x.id))];
  {const f=x=>x&&!CATFORA.includes(x.g);list=list.filter(f);if(Array.isArray(cons))cons=cons.filter(f);}
