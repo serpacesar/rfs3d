@@ -268,8 +268,7 @@ footer{padding-block:0 44px}
 .exc{position:relative;color:#f8f4ec;background:var(--oliva);box-shadow:0 0 0 100vmax var(--oliva);clip-path:inset(0 -100vmax);margin:-34px 0 40px;padding:44px 0 46px}
 .exc h2{font-family:var(--serif);font-weight:600;font-size:clamp(34px,4.4vw,50px);line-height:1.04;margin:0 0 10px;text-wrap:balance}
 .exc>p{margin:0 0 26px;max-width:58ch;font-size:16px;line-height:1.6;color:#e9d7be}
-.excg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 22px}
-.exc .card .img{aspect-ratio:1}
+.excg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:30px 22px} /* o mesmo tamanho dos cartões da lista */
 .exc .card h3,.exc .card h3 a,.exc .card .pr{color:#f8f4ec}.exc .card .tag,.exc .card.co .pr,.exc .card .pr small,.exc .card .rec{color:#e9d7be}
 .exc .card .btn,.exc .card.co .btn.zap{color:#f8f4ec;border-color:#e9d7be;background:transparent}
 .exc .card .btn:hover,.exc .card.co .btn.zap:hover{background:#e9d7be;color:#33331a}
@@ -279,15 +278,13 @@ footer{padding-block:0 44px}
 .exc[hidden],.excv[hidden]{display:none}
 .excv{font:inherit;font-weight:600;font-size:15px;color:#f8f4ec;background:transparent;border:1.5px solid #e9d7be;border-radius:4px;min-height:44px;padding:0 16px;margin:0 0 20px;cursor:pointer}
 .excv:hover{background:#e9d7be;color:#33331a}
-.excg.cap{grid-template-columns:repeat(3,minmax(0,1fr))}
 .cov{display:block;color:#f8f4ec;text-decoration:none}
-.cov img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;background:var(--areia)}
-.cov b{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(23px,2.5vw,30px);line-height:1.08;margin:14px 0 6px}
+.cov img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;background:var(--areia)}
+.cov b{display:block;font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.12;margin:12px 0 4px}
 .cov span span{display:block;font-size:15px;line-height:1.45;color:#e9d7be}
 .cov .vj{color:#f8f4ec;font-weight:600;margin-top:8px;text-decoration:underline;text-underline-offset:4px}
 .cov:hover .vj{color:#e9d7be}
-@media (max-width:900px){.excg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.exc{padding:34px 0 30px}.excg,.excg.cap{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}
+@media (max-width:560px){.exc{padding:34px 0 30px}.excg{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}
 .cov .dc{display:none}.cov.so{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}
 .exc .card h3{font-size:20px}.exc .card .btn{padding-inline:6px;font-size:14px}}
 
@@ -434,7 +431,7 @@ const cardX=x=>(byId[x.id]?card:cardC)(semCar(x)).replace(/(<span class="tag">)[
 const capa=(a,i,t,d,v,k)=>`<a class="cov${k}" ${a}><img loading="lazy" src="${e(i)}" alt=""><span><b>${e(t)}</b><span class="dc">${e(d)}</span><span class="vj">${v}</span></span></a>`;
 function drawExc(){
  const c=COLS.find(c=>c.id==cid()),so=EXC.filter(x=>!COLS.some(c=>c.id==x.col)).map(x=>byAll.get(x.id)).filter(Boolean);
- $('exc').hidden=$('nexc').hidden=!EXC.length;$('exv').hidden=!c;$('exg').classList.toggle('cap',!c);
+ $('exc').hidden=$('nexc').hidden=!EXC.length;$('exv').hidden=!c;
  $('exh').textContent=c?c.t:'Coleções exclusivas';$('exd').textContent=c?c.p:EXD;
  $('exg').innerHTML=c?doCol(c.id).map(cardX).join(''):COLS.map(c=>{const n=doCol(c.id).length;return n?capa(`href="?c=${e(c.id)}" data-col="${e(c.id)}"`,c.i,c.t,c.p,`Ver as ${n} peças`,''):'';}).join('')+so.map(x=>capa(`href="${href(x)}" data-p="${e(x.id)}"`,x.i,x.t,parDe(x)[0]||'','Ver a peça',' so')).join('');
  if(c)document.title=c.t+' – NUMA';
@@ -487,7 +484,7 @@ const EXF=/^img\/exclusivas\/[a-z0-9-]+\.webp$/;
 const FOTO_OK=/^https:\/\/(?:[a-z0-9.-]+\.(?:bblmw\.com|bambulab\.com|creality\.com)|media\.printables\.com)\//i;
 const fotosDe=x=>Array.isArray(x&&x.ims)?x.ims.filter(u=>typeof u==='string'&&(FOTO_OK.test(u)||EXF.test(u))).slice(0,12):[];
 /* MakerWorld e Creality redimensionam pelo parâmetro do endereço; o Printables tem miniaturas prontas (320, 480 e 800 px) dentro do caminho */
-const gfoto=(k,w)=>EXF.test(k)?(w<=640?k.replace('.webp','-p.webp'):k):/^https:\/\/[a-z0-9.-]+\.(?:bblmw\.com|bambulab\.com|creality\.com)\//i.test(k)?k+'?x-oss-process=image/resize,w_'+w+'/format,webp':k.replace(/\/thumbs\/cover\/\d+x\d+\//,'/thumbs/cover/'+(w<=320?'320x320':w<=480?'480x480':'800x800')+'/');
+const gfoto=(k,w)=>EXF.test(k)?(w==480?k.replace('.webp','-c.webp'):w<=640?k.replace('.webp','-p.webp'):k):/^https:\/\/[a-z0-9.-]+\.(?:bblmw\.com|bambulab\.com|creality\.com)\//i.test(k)?k+'?x-oss-process=image/resize,w_'+w+'/format,webp':k.replace(/\/thumbs\/cover\/\d+x\d+\//,'/thumbs/cover/'+(w<=320?'320x320':w<=480?'480x480':'800x800')+'/');
 const SETA={'-1':'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>','1':'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
 let GL=[],GI=0,GT='';
 function galHtml(x,L){
@@ -650,6 +647,7 @@ Promise.all([lerExc(),lerIt('vitrine-revisao.json'),lerIt('conteudo.json'),lerJs
  LOADED=true;FALHOU=!ok.length;
  if(!ok.length){setItems(DATA.itens);return;}
  ok.sort((a,b)=>String(b.gerado||'').localeCompare(String(a.gerado||'')));
+ {const px=ok[0].exclusivas||{};EXC=EXC.map(x=>px[x.id]>0?{...x,pr:+px[x.id]}:x);}
  setItems(ok[0].itens,ok[0].consulta,ok[0].cores,okE);
 });
 /* descrições detalhadas (arquivo mantido pelo Claude): se o anúncio já estiver aberto, só o texto é trocado, sem mexer na cor e na quantidade escolhidas */

@@ -5,13 +5,13 @@
    "id": "bailarina-e-o-vento",
    "t": "Bailarina e o vento",
    "p": "Bailarinas que dançam com uma folha levada pelo vento. Esculturas de parede para quem gosta de leveza e movimento.",
-   "i": "img/exclusivas/arabesque-1-p.webp"
+   "i": "img/exclusivas/arabesque-1-c.webp"
   },
   {
    "id": "sousplat",
    "t": "Sousplat",
    "p": "Folhas em relevo que emolduram o prato e levam o jardim para a mesa posta.",
-   "i": "img/exclusivas/sousplat-quatro-cantos-1-p.webp"
+   "i": "img/exclusivas/sousplat-quatro-cantos-1-c.webp"
   }
  ],
  "itens": [
@@ -21,7 +21,7 @@
    "g": "Decoração",
    "sb": "Esculturas e Adornos",
    "ex": 1,
-   "i": "img/exclusivas/arabesque-1-p.webp",
+   "i": "img/exclusivas/arabesque-1-c.webp",
    "ims": [
     "img/exclusivas/arabesque-1.webp",
     "img/exclusivas/arabesque-2.webp",
@@ -36,7 +36,7 @@
    "g": "Decoração",
    "sb": "Esculturas e Adornos",
    "ex": 1,
-   "i": "img/exclusivas/pirueta-1-p.webp",
+   "i": "img/exclusivas/pirueta-1-c.webp",
    "ims": [
     "img/exclusivas/pirueta-1.webp",
     "img/exclusivas/pirueta-2.webp",
@@ -51,7 +51,7 @@
    "g": "Decoração",
    "sb": "Esculturas e Adornos",
    "ex": 1,
-   "i": "img/exclusivas/grand-jete-1-p.webp",
+   "i": "img/exclusivas/grand-jete-1-c.webp",
    "ims": [
     "img/exclusivas/grand-jete-1.webp",
     "img/exclusivas/grand-jete-2.webp",
@@ -66,7 +66,7 @@
    "g": "Decoração",
    "sb": "Esculturas e Adornos",
    "ex": 1,
-   "i": "img/exclusivas/attitude-1-p.webp",
+   "i": "img/exclusivas/attitude-1-c.webp",
    "ims": [
     "img/exclusivas/attitude-1.webp",
     "img/exclusivas/attitude-2.webp",
@@ -81,7 +81,7 @@
    "g": "Decoração",
    "sb": "Esculturas e Adornos",
    "ex": 1,
-   "i": "img/exclusivas/cambre-1-p.webp",
+   "i": "img/exclusivas/cambre-1-c.webp",
    "ims": [
     "img/exclusivas/cambre-1.webp",
     "img/exclusivas/cambre-2.webp",
@@ -96,7 +96,7 @@
    "g": "Decoração",
    "sb": "Esculturas e Adornos",
    "ex": 1,
-   "i": "img/exclusivas/reverencia-1-p.webp",
+   "i": "img/exclusivas/reverencia-1-c.webp",
    "ims": [
     "img/exclusivas/reverencia-1.webp",
     "img/exclusivas/reverencia-2.webp",
@@ -111,7 +111,7 @@
    "g": "Decoração",
    "sb": "Esculturas e Adornos",
    "ex": 1,
-   "i": "img/exclusivas/folha-1-p.webp",
+   "i": "img/exclusivas/folha-1-c.webp",
    "ims": [
     "img/exclusivas/folha-1.webp",
     "img/exclusivas/folha-2.webp",
@@ -126,7 +126,7 @@
    "g": "Decoração",
    "sb": "Vasos e Cachepôs",
    "ex": 1,
-   "i": "img/exclusivas/garrafa-sisal-1-p.webp",
+   "i": "img/exclusivas/garrafa-sisal-1-c.webp",
    "ims": [
     "img/exclusivas/garrafa-sisal-1.webp",
     "img/exclusivas/garrafa-sisal-2.webp",
@@ -140,7 +140,7 @@
    "g": "Mesa Posta",
    "sb": "Sousplats",
    "ex": 1,
-   "i": "img/exclusivas/sousplat-quatro-cantos-1-p.webp",
+   "i": "img/exclusivas/sousplat-quatro-cantos-1-c.webp",
    "ims": [
     "img/exclusivas/sousplat-quatro-cantos-1.webp",
     "img/exclusivas/sousplat-quatro-cantos-2.webp"
@@ -154,7 +154,7 @@
    "g": "Mesa Posta",
    "sb": "Sousplats",
    "ex": 1,
-   "i": "img/exclusivas/sousplat-tres-tamanhos-1-p.webp",
+   "i": "img/exclusivas/sousplat-tres-tamanhos-1-c.webp",
    "ims": [
     "img/exclusivas/sousplat-tres-tamanhos-1.webp",
     "img/exclusivas/sousplat-tres-tamanhos-2.webp"
@@ -168,7 +168,7 @@
    "g": "Mesa Posta",
    "sb": "Sousplats",
    "ex": 1,
-   "i": "img/exclusivas/sousplat-cata-vento-1-p.webp",
+   "i": "img/exclusivas/sousplat-cata-vento-1-c.webp",
    "ims": [
     "img/exclusivas/sousplat-cata-vento-1.webp",
     "img/exclusivas/sousplat-cata-vento-2.webp"
@@ -182,7 +182,7 @@
    "g": "Mesa Posta",
    "sb": "Sousplats",
    "ex": 1,
-   "i": "img/exclusivas/sousplat-trama-1-p.webp",
+   "i": "img/exclusivas/sousplat-trama-1-c.webp",
    "ims": [
     "img/exclusivas/sousplat-trama-1.webp",
     "img/exclusivas/sousplat-trama-2.webp"
@@ -196,7 +196,7 @@
    "g": "Mesa Posta",
    "sb": "Sousplats",
    "ex": 1,
-   "i": "img/exclusivas/sousplat-moldura-1-p.webp",
+   "i": "img/exclusivas/sousplat-moldura-1-c.webp",
    "ims": [
     "img/exclusivas/sousplat-moldura-1.webp",
     "img/exclusivas/sousplat-moldura-2.webp"
@@ -210,7 +210,7 @@
    "g": "Mesa Posta",
    "sb": "Sousplats",
    "ex": 1,
-   "i": "img/exclusivas/sousplat-ramo-1-p.webp",
+   "i": "img/exclusivas/sousplat-ramo-1-c.webp",
    "ims": [
     "img/exclusivas/sousplat-ramo-1.webp",
     "img/exclusivas/sousplat-ramo-2.webp"

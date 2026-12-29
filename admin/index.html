@@ -691,7 +691,7 @@ const k=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1).replace('.',',')+' mil':String
 
 /* licenças */
 const LICOK=new Set(['BY','BY-SA','BY-ND','CC0','Própria','Comercial adquirida']);
-let S={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{},mr:{},mp:{},mx:{},it:{},ds:{},inc:{},rv:{},wh:{},vc:{},gl:{},fx:{},gp:{},cs:{},ct:{},cn:{},sc:{},sn:{},sk:'',cores:''};
+let S={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{},mr:{},mp:{},mx:{},it:{},ds:{},inc:{},rv:{},wh:{},vc:{},gl:{},fx:{},gp:{},cs:{},ct:{},cn:{},sc:{},sn:{},xp:{},sk:'',cores:''};
 let M=[];
 let IMP=[];
 let NOMES=null;
@@ -792,12 +792,13 @@ const shopItem=x=>{const o={id:x.id,t:x.t,c:x.src=='man'?'':x.c,lic:(S.lib[x.id]
 const consultaItem=x=>{const o={id:x.id,t:x.t,c:x.src=='man'?'':x.c,lic:(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,g:catDe(x),u:x.u||'',i:x.i||''};if(consulteVis(x)){o.v=1;o.d=x.d||0;const g=fotosOk(x);if(galeria(x).length>1&&!gPend(x)&&g.length){o.i=capaFoto(x);if(g.length>1)o.ims=g;}const sb=subDe(x);if(sb)o.sb=sb;}return comDesc(x,o);};
 /* cores que a pessoa pode escolher: texto separado por vírgula; vazio = lista padrão da vitrine */
 const listaCores=t=>[...new Set(String(t||'').split(/[,;\n]+/).map(c=>c.replace(/[|\r\n]/g,' ').replace(/\s+/g,' ').trim().slice(0,30)).filter(Boolean))].slice(0,24);
-const shopData=()=>{const A=V(),cr=listaCores(S.cores),o={itens:A.filter(shopVis).map(shopItem).sort((a,b)=>b.d-a.d),consulta:A.filter(x=>!shopVis(x)).map(consultaItem)};if(cr.length)o.cores=cr;return o;};
-const shopSig=d=>JSON.stringify([d.itens,d.consulta,d.cores&&d.cores.length?d.cores:null]);
+const shopData=()=>{const A=V(),cr=listaCores(S.cores),o={itens:A.filter(shopVis).map(shopItem).sort((a,b)=>b.d-a.d),consulta:A.filter(x=>!shopVis(x)).map(consultaItem)};if(cr.length)o.cores=cr;const xp=Object.entries(S.xp).filter(([,v])=>v>0).sort((a,b)=>a[0]<b[0]?-1:1);if(xp.length)o.exclusivas=Object.fromEntries(xp);return o;};
+const shopSig=d=>JSON.stringify([d.itens,d.consulta,d.cores&&d.cores.length?d.cores:null,d.exclusivas||null]);
 const SITE=location.origin+location.pathname.replace(/admin\/(index\.html)?$/,'');
 const linkDe=x=>SITE+'?p='+encodeURIComponent(x.id);
 const imgSrc=x=>x.idata||capaFoto(x)||(x.i&&!/^(https?:|data:)/.test(x.i)?'../'+x.i:x.i||'');
-const EXT='Excluídos';
+const EXT='Excluídos',EXN='Exclusivas';
+let EXCL=[];   /* exclusivas.json: anúncios das peças da NUMA, mantidos pelo Claude. Aqui só o preço muda (S.xp) */
 const cats=()=>{const n={};for(const c of Object.keys(S.cn))n[c]=0;for(const x of ALL()){const c=catDe(x);n[c]=(n[c]||0)+1;}return['Todos',...Object.keys(n).sort((a,b)=>n[b]-n[a])];};
 let cat='Todos';
 
@@ -831,13 +832,13 @@ async function lerLoja(){try{const r=await fetch(GH+'loja-itens.json?ref='+BR+'&
 /* ===== salvar ===== */
 /* versão do formato das escolhas guardadas: aumentar sempre que o painel passar a guardar um campo novo.
    Uma página mais antiga que os dados já salvos se recusa a gravar (senão apagaria o que ela não conhece). */
-const BUILD=12;
-const stateObj=()=>({v:2,ver:BUILD,token:TOKEN,ex:S.ex,hid:S.hid,lib:S.lib,auto:S.auto,ok:S.ok,pv:S.pv,mk:S.mk,mkd:S.mkd,mq:S.mq,mr:S.mr,mp:S.mp,mx:S.mx,it:S.it,ds:S.ds,inc:S.inc,rv:S.rv,wh:S.wh,vc:S.vc,sk:S.sk,gl:S.gl,fx:S.fx,gp:S.gp,cs:S.cs,ct:S.ct,cn:S.cn,sc:S.sc,sn:S.sn,cores:S.cores,rd:1,man:M.map(({idata,...r})=>r),imp:IMP,P});
+const BUILD=13;
+const stateObj=()=>({v:2,ver:BUILD,token:TOKEN,ex:S.ex,hid:S.hid,lib:S.lib,auto:S.auto,ok:S.ok,pv:S.pv,mk:S.mk,mkd:S.mkd,mq:S.mq,mr:S.mr,mp:S.mp,mx:S.mx,it:S.it,ds:S.ds,inc:S.inc,rv:S.rv,wh:S.wh,vc:S.vc,sk:S.sk,gl:S.gl,fx:S.fx,gp:S.gp,cs:S.cs,ct:S.ct,cn:S.cn,sc:S.sc,sn:S.sn,xp:S.xp,cores:S.cores,rd:1,man:M.map(({idata,...r})=>r),imp:IMP,P});
 async function doSave(){
  if(ENCSHA){const cur=await ghSha('admin/estado.enc.json');if(cur!==ENCSHA){await juntar();ENCSHA=cur;}}
  for(const m of M){if(m.idata){await ghPut('img/'+m.id+'.jpg',m.idata.split(',')[1],'Imagem: '+m.t);m.i='img/'+m.id+'.jpg?v='+Date.now();delete m.idata;}}
  const dd=shopData(),sj=shopSig(dd);
- if(sj!==LASTSHOP){await ghPut('loja-itens.json',utf8b64(JSON.stringify({gerado:new Date().toISOString(),itens:dd.itens,consulta:dd.consulta,...(dd.cores?{cores:dd.cores}:{})})),'Atualiza a vitrine ('+dd.itens.length+' peças) e os anúncios por link ('+dd.consulta.length+')');LASTSHOP=sj;}
+ if(sj!==LASTSHOP){await ghPut('loja-itens.json',utf8b64(JSON.stringify({gerado:new Date().toISOString(),itens:dd.itens,consulta:dd.consulta,...(dd.cores?{cores:dd.cores}:{}),...(dd.exclusivas?{exclusivas:dd.exclusivas}:{})})),'Atualiza a vitrine ('+dd.itens.length+' peças) e os anúncios por link ('+dd.consulta.length+')');LASTSHOP=sj;}
  const obj=stateObj();ENCSHA=await ghPut('admin/estado.enc.json',utf8b64(JSON.stringify(await seal(obj))),'Atualiza escolhas do painel');BASE=JSON.parse(JSON.stringify(obj));
 }
 /* outra janela do painel salvou antes: junta as mudanças desta janela (desde a última leitura) com as de lá, em vez de travar */
@@ -845,7 +846,7 @@ let BASE=null;
 const J=x=>JSON.stringify(x);
 function mergeMap(b,l,r){b=b||{};l=l||{};const o={...(r||{})};for(const k of new Set([...Object.keys(b),...Object.keys(l)])){if(J(b[k])===J(l[k]))continue;if(l[k]===undefined)delete o[k];else o[k]=l[k];}return o;}
 function mergeArr(b,l,r){const m=a=>Object.fromEntries((a||[]).map(x=>[x.id,x])),mm=mergeMap(m(b),m(l),m(r)),vis=new Set(),out=[];for(const x of [...(l||[]),...(r||[])])if(mm[x.id]&&!vis.has(x.id)){vis.add(x.id);out.push(mm[x.id]);}return out;}
-function merge3(b,l,r){const o={...r};for(const k of ['ex','hid','lib','auto','ok','pv','mq','mr','mp','mx','it','ds','inc','rv','wh','vc','mk','P','gl','fx','gp','cs','ct','cn','sc','sn'])o[k]=mergeMap(b[k],l[k],r[k]);for(const k of ['man','imp'])o[k]=mergeArr(b[k],l[k],r[k]);for(const k of ['mkd','sk','cores'])o[k]=J(b[k])!==J(l[k])?l[k]:r[k];o.v=2;o.token=TOKEN;return o;}
+function merge3(b,l,r){const o={...r};for(const k of ['ex','hid','lib','auto','ok','pv','mq','mr','mp','mx','it','ds','inc','rv','wh','vc','mk','P','gl','fx','gp','cs','ct','cn','sc','sn','xp'])o[k]=mergeMap(b[k],l[k],r[k]);for(const k of ['man','imp'])o[k]=mergeArr(b[k],l[k],r[k]);for(const k of ['mkd','sk','cores'])o[k]=J(b[k])!==J(l[k])?l[k]:r[k];o.v=2;o.token=TOKEN;return o;}
 async function lerRemoto(){const r=await fetch(GH+'admin/estado.enc.json?ref='+BR+'&t='+Date.now(),{headers:{...hd(),Accept:'application/vnd.github.raw+json'},cache:'no-store'});if(!r.ok)throw 0;const f=await r.json();if(f.salt!==b64e(SALT))throw 0;
  const o=await abreTxt(f,await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(f.iv)},KEY,b64d(f.ct)));
  if((o.ver||0)>BUILD){const e=new Error('PAGINA_ANTIGA');e.antiga=true;throw e;}
@@ -872,8 +873,8 @@ const stats=()=>{mkBtn();intConta();valConta();const A=V(),n=A.length||1;$('st')
  const nh=A.filter(isHid).length,ne=ALL().length-A.length;$('escs').textContent=`· ${nh} ocult${nh==1?'o':'os'}, ${ne} excluíd${ne==1?'o':'os'}, ${M.length} manua${M.length==1?'l':'is'}`;};
 const ch=$('ch');
 const slug=c=>c.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const tabs=()=>[...semFora(cats()),...(ALL().some(isEx)?[EXT]:[])];
-const cnt=c=>c==EXT?ALL().filter(isEx).length:c=='Todos'?V().length:V().filter(x=>catDe(x)==c).length;
+const tabs=()=>[...(L=>EXCL.length?[L[0],EXN,...L.slice(1)]:L)(semFora(cats())),...(ALL().some(isEx)?[EXT]:[])];
+const cnt=c=>c==EXN?EXCL.length:c==EXT?ALL().filter(isEx).length:c=='Todos'?V().length:V().filter(x=>catDe(x)==c).length;
 const drawChips=()=>{const T=tabs();if(!T.includes(cat))cat='Todos';ch.innerHTML=T.map(c=>`<button role="tab" aria-selected="${c==cat}" data-c="${e(c)}">${e(c)} <i>${cnt(c)}</i></button>`).join('');ch.querySelector('[aria-selected=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});};
 const pick=c=>{cat=c;SUBF='';drawChips();draw();};
 ch.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;try{history.replaceState(null,'','#'+slug(b.dataset.c))}catch(_){}pick(b.dataset.c);window.scrollTo({top:Math.min(window.scrollY,document.querySelector('header').offsetHeight)});});
@@ -903,6 +904,13 @@ function precoBox(x){
 <div class="pzn">${nota}</div>
 <div class="pzl pzm"><span>Preço médio no mercado</span>${mkt}</div>${st.n?`<div class="pzl"><span>Menor preço no mercado</span><b>${brl(st.min)}</b></div><div class="pzl"><span>Maior preço no mercado</span><b>${brl(st.max)}</b></div>`:''}${mkn}</div>`;
 }
+const pxDe=x=>S.xp[x.id]>0?S.xp[x.id]:x.pr>0?x.pr:0;
+function cardEx(x){const p=pxDe(x);
+ return `<article class="card" data-ex="${e(x.id)}"><div style="display:flex;flex-direction:column;flex:1"><div class="img"><img loading="lazy" src="../${e(x.i)}" alt="${e(x.t)}"><span class="oh${p?' on':' cs'}">${p?'No site':'Sob consulta'}</span></div><div class="bd"><span class="tag">Exclusiva NUMA · ${e(x.sb||x.g)}</span><h3>${e(x.t)}</h3><p class="ds">${e(String(x.ds||'').split('\n')[0])}</p></div></div>
+<div class="pz"><label class="pzl pzv${p?' ed':''}"><span>Preço de venda</span><span class="pin">R$<input type="number" inputmode="decimal" min="0" step="0.01" data-xp="${e(x.id)}" value="${p?p.toFixed(2):''}" placeholder="0,00" aria-label="Preço de venda de ${e(x.t)}"></span></label><div class="pzn">${p?'É o preço que vai para o site, com cesta. Apague para voltar a "Valor sob consulta".':'Sem preço: o site mostra "Valor sob consulta". Digite o preço para vender pela cesta.'}</div></div>
+<div class="act"><div class="lnr"><button type="button" class="cp" data-xl="${e(x.id)}">Copiar link</button><a href="${e(linkDe(x))}" target="_blank" rel="noopener">Ver anúncio</a></div></div></article>`;}
+/* na aba Exclusivas, todas; em Todos e na categoria delas, junto com as outras, se nenhum filtro estiver ligado */
+const exLista=t=>EXCL.filter(x=>(cat==EXN||(!FL.some(f=>f.value)&&(cat=='Todos'||cat==x.g)&&(!SUBF||SUBF==x.sb)))&&(!t||(x.t+' exclusiva '+x.g+' '+(x.sb||'')+' '+(x.ds||'')).toLowerCase().includes(t)));
 function card(x){
  const off=isHid(x)&&!isEx(x),man=x.src=='man';
  const src=man?`<span class="src man" title="Inserido manualmente">${IC_MAN}Manual</span>`:x.src=='cc'?`<span class="src cc" title="Importado do Creality Cloud">${IC_CC}Creality</span>`:x.src=='pr'?`<span class="src pr" title="Importado do Printables">${IC_PR}Printables</span>`:`<span class="src mw" title="Importado do MakerWorld">${IC_MW}MakerWorld</span>`;
@@ -958,7 +966,7 @@ function draw(){
  CATOPS=semFora(cats().slice(1)).sort((a,b)=>a.localeCompare(b,'pt'));
  SUBOPS={};for(const c of CATOPS)SUBOPS[c]=subs(c);
  {const L=SUBOPS[cat]||[],el=$('sbf');if(SUBF&&SUBF!='__0'&&!L.includes(SUBF))SUBF='';if(!L.length)SUBF='';el.hidden=!L.length;el.innerHTML='<option value="">Todas as subcategorias</option>'+L.map(c=>`<option${c==SUBF?' selected':''}>${e(c)}</option>`).join('')+`<option value="__0"${SUBF=='__0'?' selected':''}>Sem subcategoria</option>`;}
- let r=(cat==EXT?ALL().filter(isEx):V().filter(x=>cat=='Todos'||catDe(x)==cat)).filter(x=>!t||(x.t+' '+(x.t0||'')+' '+(x.c||'')+' '+x.x+' '+(x.s||'')+' '+subDe(x)).toLowerCase().includes(t));
+ const rx=exLista(t);let r=(cat==EXN?[]:cat==EXT?ALL().filter(isEx):V().filter(x=>cat=='Todos'||catDe(x)==cat)).filter(x=>!t||(x.t+' '+(x.t0||'')+' '+(x.c||'')+' '+x.x+' '+(x.s||'')+' '+subDe(x)).toLowerCase().includes(t));
  if(tf.value){const[a,b]=tf.value.split('-').map(Number);r=r.filter(x=>x.h>a&&x.h<=b||(a==0&&x.h<=b));}
  if(af.value==='0')r=r.filter(x=>!x.a);
  if(vf.value&&cat!=EXT)r=r.filter(x=>vf.value=='v'?shopVis(x):vf.value=='h'?isHid(x):vf.value=='c'?cand(x):vf.value=='f'?fRev(x):vf.value=='n'?semNome(x):vf.value=='d'?semDesc(x):vf.value=='r'?!!revDe(x):vf.value=='s'?consulteVis(x):!shopVis(x));
@@ -970,9 +978,9 @@ function draw(){
  LISTA=r;csBanner();selBar();   /* a lista que está na tela (já com todos os filtros) */
  const s=so.value;
  r.sort(s=='v'?(a,b)=>price(a)-price(b):s=='V'?(a,b)=>price(b)-price(a):s=='0'?(a,b)=>a.o-b.o:s=='t'?(a,b)=>a.t.localeCompare(b.t,'pt'):s=='h'?(a,b)=>a.h-b.h:s=='H'?(a,b)=>b.h-a.h:(a,b)=>(b[s]||0)-(a[s]||0));
- $('ctt').textContent=cat=='Todos'?'Todos os modelos':cat==EXT?'Excluídos do catálogo':cat;
- $('cn').textContent=r.length+(r.length==1?' modelo':' modelos');
- $('gr').innerHTML=r.length?r.map(card).join(''):'<div class="empty">Nenhum modelo encontrado com esses filtros.</div>';
+ $('ctt').textContent=cat=='Todos'?'Todos os modelos':cat==EXT?'Excluídos do catálogo':cat==EXN?'Peças exclusivas da NUMA':cat;
+ $('cn').textContent=[r.length||!rx.length?r.length+(r.length==1?' modelo':' modelos'):'',rx.length?rx.length+(rx.length==1?' exclusiva':' exclusivas'):''].filter(Boolean).join(' + ');
+ $('gr').innerHTML=r.length||rx.length?rx.map(cardEx).join('')+r.map(card).join(''):'<div class="empty">Nenhum modelo encontrado com esses filtros.</div>';
 }
 q.addEventListener('input',draw);[so,tf,af,vf,lf,sf].forEach(el=>el.addEventListener('change',draw));
 /* A busca começa sempre vazia. O Chrome já chegou a pôr nela o usuário salvo da página; só se limpa o que o próprio Chrome marcou como preenchido sozinho, o que a pessoa digita nunca é apagado. */
@@ -1496,7 +1504,13 @@ abrirTxt(x);}
  else if(a=='pvr'){const old=S.pv[id];delete S.pv[id];refresh();say(`"${x.t}" voltou ao preço automático (${brl(autoP(x))}).`,()=>{S.pv[id]=old;refresh();});}
 });
 /* sugestão de venda: vale ao sair do campo ou apertar Enter */
-$('gr').addEventListener('keydown',ev=>{if(ev.key=='Enter'&&ev.target.matches('input[data-pv]')){ev.preventDefault();ev.target.blur();}});
+$('gr').addEventListener('click',ev=>{const b=ev.target.closest('[data-xl]');if(b)copiarLink(EXCL.find(x=>x.id==b.dataset.xl));});
+$('gr').addEventListener('change',ev=>{const i=ev.target.closest('input[data-xp]');if(!i)return;const id=i.dataset.xp,x=EXCL.find(d=>d.id==id);if(!x)return;
+ const v=Math.round(parseFloat(String(i.value).replace(',','.'))*100)/100,old=S.xp[id];
+ if(v>0)S.xp[id]=v;else delete S.xp[id];
+ if(S.xp[id]===old)return draw();
+ refresh();say(v>0?`Preço de "${x.t}": ${brl(v)}.`:`"${x.t}" voltou a "Valor sob consulta".`,()=>{if(old)S.xp[id]=old;else delete S.xp[id];refresh();});});
+$('gr').addEventListener('keydown',ev=>{if(ev.key=='Enter'&&ev.target.matches('input[data-pv],input[data-xp]')){ev.preventDefault();ev.target.blur();}});
 $('gr').addEventListener('change',ev=>{const inp=ev.target.closest('input[data-pv]');if(!inp)return;const id=inp.dataset.pv,x=ALL().find(d=>d.id==id);if(!x)return;
  const v=Math.round(parseFloat(String(inp.value).replace(',','.'))*100)/100,old=S.pv[id];
  if(!(v>0)||Math.abs(v-autoP(x))<0.005)delete S.pv[id];else S.pv[id]=v;
@@ -1556,8 +1570,8 @@ $('bak').addEventListener('click',()=>{try{const o=stateObj();delete o.token;del
 $('imp').addEventListener('change',async ev=>{const f=ev.target.files[0];if(!f)return;
  try{const o=JSON.parse(await f.text());
   if(!confirm('Importar substitui as escolhas atuais deste painel. Continuar?')){ev.target.value='';return;}
-  const ns={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{},mr:{},mp:{},mx:{},it:{},ds:{},inc:{},rv:{},wh:{},vc:{},gl:{},fx:{},gp:{},cs:{},ct:{},cn:{},sc:{},sn:{},sk:S.sk||'',cores:''};
-  if(o.v==2){ns.ex=o.ex||{};ns.hid=o.hid||{};ns.lib=o.lib||{};ns.auto=o.auto||{};ns.ok=o.ok||{};ns.pv=o.pv||{};ns.mk=limpaMk(o.mk);ns.mkd=o.mkd||'';ns.mq=o.mq||{};ns.mr=o.mr||{};ns.mp=o.mp||{};ns.mx=o.mx||{};ns.it=o.it||{};ns.ds=o.ds||{};ns.inc=o.inc||{};ns.rv=o.rv||{};ns.wh=o.wh||{};ns.vc=o.vc||{};ns.gl=o.gl||{};ns.fx=o.fx||{};ns.gp=o.gp||{};ns.cs=o.cs||{};ns.ct=o.ct||{};ns.cn=o.cn||{};ns.sc=o.sc||{};ns.sn=o.sn||{};ns.cores=o.cores||'';M=o.man||[];IMP=o.imp||[];if(o.P)P={...P0,...o.P};}
+  const ns={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{},mr:{},mp:{},mx:{},it:{},ds:{},inc:{},rv:{},wh:{},vc:{},gl:{},fx:{},gp:{},cs:{},ct:{},cn:{},sc:{},sn:{},xp:{},sk:S.sk||'',cores:''};
+  if(o.v==2){ns.ex=o.ex||{};ns.hid=o.hid||{};ns.lib=o.lib||{};ns.auto=o.auto||{};ns.ok=o.ok||{};ns.pv=o.pv||{};ns.mk=limpaMk(o.mk);ns.mkd=o.mkd||'';ns.mq=o.mq||{};ns.mr=o.mr||{};ns.mp=o.mp||{};ns.mx=o.mx||{};ns.it=o.it||{};ns.ds=o.ds||{};ns.inc=o.inc||{};ns.rv=o.rv||{};ns.wh=o.wh||{};ns.vc=o.vc||{};ns.gl=o.gl||{};ns.fx=o.fx||{};ns.gp=o.gp||{};ns.cs=o.cs||{};ns.ct=o.ct||{};ns.cn=o.cn||{};ns.sc=o.sc||{};ns.sn=o.sn||{};ns.xp=o.xp||{};ns.cores=o.cores||'';M=o.man||[];IMP=o.imp||[];if(o.P)P={...P0,...o.P};}
   else{(o.excluidos||[]).forEach(x=>ns.ex[x.id]=x.em||'importado');(o.ocultos_no_site||[]).forEach(x=>ns.hid[x.id]=1);
    if(Array.isArray(o.itens_manuais))M=o.itens_manuais.map((y,i)=>({id:y.id,src:'man',t:y.nome,g:y.categoria,s:y.subcategoria||'',x:y.descricao||'',i:'',idata:(y.imagem||'').startsWith('data:')?y.imagem:'',w:+y.peso_g||0,h:+y.tempo_s||0,cl:+y.cores||1,a:y.ams?1:0,lc:y.licenca||'Verificar',u:y.link||'',c:'NUMA',l:0,d:0,p:0,np:1,mn:+y.tempo_s||0,mx:+y.tempo_s||0,pf:'Manual',criado:y.criado||'',o:-1e13+i}));
    if(o.parametros_preco)P={...P0,...o.parametros_preco};}
@@ -1774,6 +1788,8 @@ async function lerPublico(arq){
  try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),8000);let r;try{r=await fetch('../'+arq+'?t='+Date.now(),{cache:'no-store',signal:ctl.signal});}finally{clearTimeout(tm);}
   if(!r.ok)return null;const j=await r.json();return j&&j.itens&&typeof j.itens=='object'?j.itens:null;}catch(_){return null;}
 }
+async function carregarExcl(){let L=await lerPublico('exclusivas.json');if(!L)try{const r=await fetch(`https://raw.githubusercontent.com/${REPO}/${BR}/exclusivas.json?t=${Date.now()}`,{cache:'no-store'});L=r.ok?(await r.json()).itens:null;}catch(_){}
+ if(Array.isArray(L))EXCL=L.filter(x=>x&&x.id&&x.t);}
 async function carregarDescr(){
  const [d,c,rv,ps]=await Promise.all([lerPublico('descricoes.json'),lerPublico('conteudo.json'),lerPublico('admin/revisao.json'),lerPublico('pesos.json')]);if(rv)REV=rv;if(d)DESCR=d;if(c)CONT=c;if(ps){PESOS=ps;pesosConj();}
 }
@@ -1923,7 +1939,7 @@ function soDecor(){IMP=IMP.filter(x=>DECOR.has(x.id));M=M.filter(x=>['Casa e dec
  const tem=new Set([...IMP,...M,...D].map(x=>x.id));for(const k of ['ex','hid','lib','auto','ok','pv','mk','mq','mr','mp','mx','gl','fx','gp','cs','ct','sc'])for(const i of Object.keys(S[k]))if(!tem.has(k=='ok'?i.replace(/^p:/,''):i))delete S[k][i];
  for(const x of [...IMP,...D])if(!['Casa e decoração','Arte e esculturas'].includes(S.ct[x.id]||x.g)){S.ct[x.id]='Casa e decoração';delete S.sc[x.id];}
  const uso=new Set([...IMP,...M,...D].map(x=>S.ct[x.id]||x.g));for(const c of Object.keys(S.cn))if(!uso.has(c))delete S.cn[c];for(const c of Object.keys(S.sn))if(!uso.has(S.sn[c].c))delete S.sn[c];FILTROU=true;}
-function applyState(s){TOKEN=s.token||'';S={ex:s.ex||{},hid:s.hid||{},lib:s.lib||{},auto:s.auto||{},ok:s.ok||{},pv:s.pv||{},mk:limpaMk(s.mk),mkd:s.mkd||'',mq:s.mq||{},mr:s.mr||{},mp:s.mp||{},mx:s.mx||{},it:s.it||{},ds:s.ds||{},inc:s.inc||{},rv:s.rv||{},wh:s.wh||{},vc:s.vc||{},gl:s.gl||{},fx:s.fx||{},gp:s.gp||{},cs:s.cs||{},ct:s.ct||{},cn:s.cn||{},sc:s.sc||{},sn:s.sn||{},sk:s.sk||'',cores:s.cores||''};M=s.man||[];IMP=s.imp||[];P={...P0,...(s.P||{})};if(!s.rd&&IMP.length)soDecor();catMigra();M.sort((a,b)=>a.o-b.o);pesosConj();}
+function applyState(s){TOKEN=s.token||'';S={ex:s.ex||{},hid:s.hid||{},lib:s.lib||{},auto:s.auto||{},ok:s.ok||{},pv:s.pv||{},mk:limpaMk(s.mk),mkd:s.mkd||'',mq:s.mq||{},mr:s.mr||{},mp:s.mp||{},mx:s.mx||{},it:s.it||{},ds:s.ds||{},inc:s.inc||{},rv:s.rv||{},wh:s.wh||{},vc:s.vc||{},gl:s.gl||{},fx:s.fx||{},gp:s.gp||{},cs:s.cs||{},ct:s.ct||{},cn:s.cn||{},sc:s.sc||{},sn:s.sn||{},xp:s.xp||{},sk:s.sk||'',cores:s.cores||''};M=s.man||[];IMP=s.imp||[];P={...P0,...(s.P||{})};if(!s.rd&&IMP.length)soDecor();catMigra();M.sort((a,b)=>a.o-b.o);pesosConj();}
 function abrir(){$('gate').hidden=true;$('app').hidden=false;[0,250,800,2000,5000].forEach(ms=>setTimeout(limpaAuto,ms));drawCfg();fromHash();stats();drawChips();draw();if(PEND||VEIOIMP){abrirImp();if(PEND)mostrarImport(PEND);}else if(PENDMK||location.hash=='#mercado'){abrirMk();if(PENDMK)aplicarMk(PENDMK);}}
 async function boot(){
  try{ENC=await loadEnc();}catch(_){gmsg.textContent='Não consegui verificar o acesso agora. Confira a internet e recarregue a página.';return;}
@@ -1938,8 +1954,8 @@ $('gform').addEventListener('submit',async ev=>{ev.preventDefault();gerr.textCon
    applyState(s0);BASE=JSON.parse(JSON.stringify(stateObj()));
    try{ENCSHA=ENCTXT?await blobSha(ENCTXT):null;}catch(_){ENCSHA=null;}
    await sincronizarNaEntrada();
-   const pub=await lerLoja();if(pub)LASTSHOP=shopSig({itens:pub.itens,consulta:pub.consulta||[],cores:pub.cores});
-   const [nA]=await Promise.all([carregarNomes(),carregarDescr()]);
+   const pub=await lerLoja();if(pub)LASTSHOP=shopSig({itens:pub.itens,consulta:pub.consulta||[],cores:pub.cores,exclusivas:pub.exclusivas});
+   const [nA]=await Promise.all([carregarNomes(),carregarDescr(),carregarExcl()]);
    abrir();revVigia();if(FILTROU||nA||shopSig(shopData())!==LASTSHOP)touch();}
   else{
    const pw=$('gpw').value,pw2=$('gpw2').value,tk=$('gtk').value.trim();
