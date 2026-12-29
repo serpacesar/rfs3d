@@ -528,7 +528,7 @@ body{font-family:Montserrat,system-ui,sans-serif;font-size:15.5px}h1,.brand h1,.
 <div class="mks"><h3>4. Revisar</h3>
 <p class="cn2" style="margin:0">No fim de cada busca, clique em <b>Abrir o painel e enviar</b>. Depois revise as fotos: marque <b>Igual</b>, <b>Parecida</b> ou <b>Diferente</b> em cada anúncio. As escolhas ficam guardadas para as próximas buscas. Gostou de um objeto? Marque <b>Tenho interesse</b> para guardar a foto em <b>Objetos em interesse</b> e procurar o arquivo depois.</p>
 <div class="row2"><button type="button" id="rv_start" class="addb" style="background:#1f7a46">Começar a revisão</button><button type="button" id="mk_int" class="addb" style="background:#60452f">Objetos em interesse</button><span class="cn2" id="mk_pend"></span></div></div>
-<p class="cn2" id="mk_dica" style="margin:8px 0 0"><b>Mais fácil:</b> faça a busca só no painel do BFS 3D e clique lá em <b>Enviar preços para a NUMA</b>. Aqui você só precisa buscar o que não existe no BFS 3D.</p>
+<p class="cn2" id="mk_dica" style="margin:8px 0 0">Faça a busca das peças da NUMA <b>aqui</b>. O BFS 3D não tem mais decoração, artes e esculturas; o que já foi pesquisado lá ainda pode ser trazido com <b>Enviar preços para a NUMA</b>, no painel dele.</p>
 <div class="mks" id="mk_out" hidden style="display:none"><h3>5. Passar para a NUMA</h3>
 <p class="cn2" style="margin:0">Leva os anúncios e as revisões daqui para o painel da NUMA, só das peças que existem lá. Assim a busca é feita uma vez só. O que você já revisou na NUMA não muda.</p>
 <div class="row2"><button type="button" id="mk_env" class="addb" style="background:#1f7a46">Enviar preços para a NUMA</button></div></div>
@@ -719,13 +719,13 @@ function catMigra(){for(const i in S.ct)S.ct[i]=catNm(S.ct[i]);for(const c in CA
 /* subcategoria: só vale a que você escolheu (S.sc) ou a digitada num item manual; as etiquetas dos sites (x.s) não vão para a vitrine. S.sn guarda as criadas, mesmo vazias */
 const subDe=x=>S.sc[x.id]!==undefined?S.sc[x.id]:x.src=='man'?(x.s||''):'';
 const subs=c=>[...new Set([...Object.values(S.sn).filter(y=>y.c==c).map(y=>y.s),...ALL().filter(x=>catDe(x)==c).map(subDe).filter(Boolean)])].sort((a,b)=>a.localeCompare(b,'pt'));
-const isEx=x=>!!S.ex[x.id],isHid=x=>!!S.hid[x.id];
+/* categorias excluídas (pedido do César, 28/12/2026): toda peça delas conta como excluída do catálogo, inclusive as que forem importadas depois. Nada é apagado: elas ficam em Excluídos e voltam ao mudar de categoria. Para trazer a categoria de volta, tirar o nome daqui e do CATFORA do index.html */
+const CATFORA=[],catFora=x=>CATFORA.includes(catDe(x)),semFora=L=>L.filter(c=>!CATFORA.includes(c));
+const isEx=x=>!!S.ex[x.id]||catFora(x),isHid=x=>!!S.hid[x.id];
 const V=()=>ALL().filter(x=>!isEx(x));
-/* categorias fora do site (pedido do César, 28/12/2026): as peças ficam guardadas aqui, com preço e fotos, mas não vão para a vitrine nem abrem por link. Para trazer de volta, tirar o nome daqui e do CATFORA do index.html */
-const CATFORA=[],catFora=x=>CATFORA.includes(catDe(x));
-const shopVis0=x=>!isEx(x)&&!isHid(x)&&licOk(x),shopVis=x=>shopVis0(x)&&!catFora(x);
+const shopVis=x=>!isEx(x)&&!isHid(x)&&licOk(x);
 /* "Consulte": modelo SEM licença de venda que você escolheu mostrar na vitrine sem preço e sem cesta (botão para consultar pelo WhatsApp) */
-const consulteVis0=x=>!!S.cs[x.id]&&!isEx(x)&&!isHid(x)&&!licOk(x),consulteVis=x=>consulteVis0(x)&&!catFora(x);
+const consulteVis=x=>!!S.cs[x.id]&&!isEx(x)&&!isHid(x)&&!licOk(x);
 /* sugestões: personagem de marca conhecida ou texto que não está em português (a vitrine é em português) */
 const AUTOC=new Map();
 const motivoAuto0=x=>{if(!x||x.src=='man')return '';const k=x.id+'|'+x.t+'|'+x.x+'|'+(x.s||'');let r=AUTOC.get(k);
@@ -739,7 +739,7 @@ const motivoTxt=r=>r.startsWith('marca:')?'tem nome de personagem ou marca conhe
 const motivoCurto=r=>r.startsWith('marca:')?'personagem ou marca':NOMEIDI[r.slice(7)]||'outro idioma';
 const cand=x=>shopVis(x)&&!S.ok[x.id]&&!!motivoAuto(x);
 /* quem entra na ação em lote do "Consulte": fora os ocultos, os manuais e os que parecem estar em outro idioma ou ser de marca/personagem (a vitrine é em português) */
-const csOk=x=>!isEx(x)&&!isHid(x)&&!catFora(x)&&!licOk(x)&&x.src!='man'&&(!motivoAuto(x)||!!S.ok[x.id]);
+const csOk=x=>!isEx(x)&&!isHid(x)&&!licOk(x)&&x.src!='man'&&(!motivoAuto(x)||!!S.ok[x.id]);
 const nomeDe=x=>NOMES&&NOMES.itens&&NOMES.itens[x.id]||null;
 /* peça importada, com licença de venda, que ainda não passou pela revisão de nome e descrição */
 const semNome=x=>!!NOMES&&!!x.imp&&!isEx(x)&&licOk(x)&&x.nv==null&&!nomeDe(x);
@@ -871,7 +871,7 @@ const stats=()=>{mkBtn();intConta();valConta();const A=V(),n=A.length||1;$('st')
  const nh=A.filter(isHid).length,ne=ALL().length-A.length;$('escs').textContent=`· ${nh} ocult${nh==1?'o':'os'}, ${ne} excluíd${ne==1?'o':'os'}, ${M.length} manua${M.length==1?'l':'is'}`;};
 const ch=$('ch');
 const slug=c=>c.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const tabs=()=>ALL().some(isEx)?[...cats(),EXT]:cats();
+const tabs=()=>[...semFora(cats()),...(ALL().some(isEx)?[EXT]:[])];
 const cnt=c=>c==EXT?ALL().filter(isEx).length:c=='Todos'?V().length:V().filter(x=>catDe(x)==c).length;
 const drawChips=()=>{const T=tabs();if(!T.includes(cat))cat='Todos';ch.innerHTML=T.map(c=>`<button role="tab" aria-selected="${c==cat}" data-c="${e(c)}">${e(c)} <i>${cnt(c)}</i></button>`).join('');ch.querySelector('[aria-selected=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});};
 const pick=c=>{cat=c;SUBF='';drawChips();draw();};
@@ -908,7 +908,7 @@ function card(x){
  const warn=licOk(x)?'':`<span class="warn" title="${e(licTxt(x))}">${TRI}</span>`;
  const im=imgSrc(x);
  const img=im?`<img loading="lazy" src="${e(im)}" alt="${e(x.t)}" referrerpolicy="no-referrer">`:'';
- const chip=isEx(x)?'':off?'<span class="oh">Oculto no site</span>':catFora(x)?'<span class="oh" title="Esta categoria foi retirada do site. Para a peça voltar, mude a categoria dela">Categoria fora do site</span>':licOk(x)?'<span class="oh on">No site</span>':consulteVis(x)?'<span class="oh cs" title="Aparece na vitrine sem preço e sem cesta: só Consulte">Sob consulta</span>':'<span class="oh nolic" title="Fora do site: sem licença de venda">Fora do site</span>';
+ const chip=isEx(x)?'':off?'<span class="oh">Oculto no site</span>':licOk(x)?'<span class="oh on">No site</span>':consulteVis(x)?'<span class="oh cs" title="Aparece na vitrine sem preço e sem cesta: só Consulte">Sob consulta</span>':'<span class="oh nolic" title="Fora do site: sem licença de venda">Fora do site</span>';
  const head=`<div class="img">${img}<span class="tm">${hm(x.h)}</span>${x.a?'<span class="am">AMS</span>':''}${chip}<span class="badges">${warn}${src}</span></div>`;
  const body=`<div class="bd"><span class="tag">${e(subDe(x)||S.ct[x.id]||x.s||catDe(x))}</span><h3>${e(x.t)}</h3>${man?'':`<span class="by">por ${e(x.c)}</span>`}<p class="ds">${semDesc(x)?'<b>Descrição detalhada em preparo.</b> ':''}${e(descDe(x)||x.x)}</p><p class="rcl"><b>Cliente recebe:</b> ${e(incDe(x).split('\n')[0])}</p>
 <div class="lic ${licOk(x)?'ok':'no'}">${licOk(x)?OK:TRI}<span><b>${licOk(x)?'Pode vender':'Atenção'}:</b> ${e(licTxt(x))}</span></div>
@@ -928,13 +928,13 @@ function card(x){
  const keep=ac?`<button type="button" class="lk" data-act="ok" data-id="${e(x.id)}">Manter no site</button>`:'';
  const ctb=isEx(x)?'':`<label class="ctl"><span>Categoria</span><select data-ct="${e(x.id)}">${CATOPS.map(c=>`<option${c==catDe(x)?' selected':''}>${e(c)}</option>`).join('')}<option value="__new">+ Nova categoria…</option></select></label><label class="ctl"><span>Subcategoria</span><select data-cs="${e(x.id)}"><option value="">Nenhuma</option>${(SUBOPS[catDe(x)]||[]).map(c=>`<option${c==subDe(x)?' selected':''}>${e(c)}</option>`).join('')}<option value="__new">+ Nova subcategoria…</option></select></label>`;
  const slb=SELON&&!isEx(x)?`<label class="selb"><input type="checkbox" data-sel="${e(x.id)}"${SEL.has(x.id)?' checked':''}> Selecionar</label>`:'';
- const act=isEx(x)?`<button type="button" class="on" data-act="res" data-id="${e(x.id)}">Restaurar no catálogo</button>`:
+ const act=catFora(x)?`<label class="ctl" style="display:block;flex:1 1 100%;grid-column:1/-1;min-width:0"><span style="display:block;white-space:normal;margin-bottom:4px">Categoria excluída (${e(catDe(x))}). Para a peça voltar:</span><select data-ct="${e(x.id)}" style="width:100%"><option value="">Escolha outra categoria…</option>${CATOPS.map(c=>`<option>${e(c)}</option>`).join('')}</select></label>`:isEx(x)?`<button type="button" class="on" data-act="res" data-id="${e(x.id)}">Restaurar no catálogo</button>`:
   `${ctb}${lnr}${keep}${lib}${csb}${man?`<button type="button" data-act="edt" data-id="${e(x.id)}">Editar</button>`:''}${x.imp?`<button type="button" data-act="txt" data-id="${e(x.id)}" title="Editar o título e a descrição detalhada">Editar texto</button>`:''}${fotBtn(x)}<button type="button" class="hd ${off?'on':''}" data-act="hid" data-id="${e(x.id)}" aria-pressed="${off}">${off?'Mostrar no site':'Ocultar do site'}</button><button type="button" class="del" data-act="del" data-id="${e(x.id)}">Excluir</button>`;
  return `<article class="card${off?' off':''}${SELON&&SEL.has(x.id)?' sel':''}">${slb}${inner}${pz}${aut}${rvq?`<div class="rvw">${rvq}${rvw?rvw.replace('<p class="rvw">','').replace(/<\/p>$/,''):''}</div>`:rvw}<div class="act">${act}</div></article>`;
 }
 let LISTA=[],CATOPS=[],SUBOPS={},SELON=false,SUBF='';const SEL=new Set();
 /* aviso do "Consulte": só aparece com o filtro "Exigem licença comercial"; age sobre a lista que está na tela */
-function csBanner(){const b=$('csb');const L=(lf.value=='no'&&cat!=EXT)?LISTA:[];const el=L.filter(csOk),on=el.filter(x=>!S.cs[x.id]),off=L.filter(consulteVis),fora=L.filter(x=>!isHid(x)&&!catFora(x)&&!licOk(x)&&x.src!='man'&&!csOk(x)).length;
+function csBanner(){const b=$('csb');const L=(lf.value=='no'&&cat!=EXT)?LISTA:[];const el=L.filter(csOk),on=el.filter(x=>!S.cs[x.id]),off=L.filter(consulteVis),fora=L.filter(x=>!isHid(x)&&!licOk(x)&&x.src!='man'&&!csOk(x)).length;
  b.hidden=!on.length&&!off.length;if(b.hidden)return;
  $('csb_t').textContent=(on.length?`${on.length} modelo${on.length==1?'':'s'} desta lista ${on.length==1?'pode':'podem'} aparecer na vitrine como "Consulte" (sem preço e sem cesta).`:'Todos os modelos possíveis desta lista já aparecem como "Consulte".')+(off.length?` ${off.length} já ${off.length==1?'aparece':'aparecem'}.`:'')+(fora?` ${fora} ficam de fora por estarem em outro idioma ou serem de marca ou personagem.`:'');
  $('csb_on').hidden=!on.length;$('csb_on').textContent=`Mostrar como Consulte (${on.length})`;$('csb_off').hidden=!off.length;$('csb_off').textContent=`Tirar da vitrine (${off.length})`;}
@@ -954,7 +954,7 @@ function draw(){
  parUpdate();
  $('sug').hidden=!nc;$('sug_t').textContent=`${nc} modelo${nc==1?'':'s'} da vitrine ${nc==1?'parece':'parecem'} estar em outro idioma ou ${nc==1?'tem':'têm'} nome de personagem ou marca. A vitrine é em português.`;$('sug_o').textContent=`Ocultar ${nc==1?'este':'esses '+nc}`;$('sug_k').textContent=nc==1?'Está certo, manter':`Estão certos, manter os ${nc}`;
  const t=q.value.trim().toLowerCase();
- CATOPS=cats().slice(1).sort((a,b)=>a.localeCompare(b,'pt'));
+ CATOPS=semFora(cats().slice(1)).sort((a,b)=>a.localeCompare(b,'pt'));
  SUBOPS={};for(const c of CATOPS)SUBOPS[c]=subs(c);
  {const L=SUBOPS[cat]||[],el=$('sbf');if(SUBF&&SUBF!='__0'&&!L.includes(SUBF))SUBF='';if(!L.length)SUBF='';el.hidden=!L.length;el.innerHTML='<option value="">Todas as subcategorias</option>'+L.map(c=>`<option${c==SUBF?' selected':''}>${e(c)}</option>`).join('')+`<option value="__0"${SUBF=='__0'?' selected':''}>Sem subcategoria</option>`;}
  let r=(cat==EXT?ALL().filter(isEx):V().filter(x=>cat=='Todos'||catDe(x)==cat)).filter(x=>!t||(x.t+' '+(x.t0||'')+' '+(x.c||'')+' '+x.x+' '+(x.s||'')+' '+subDe(x)).toLowerCase().includes(t));
@@ -1015,9 +1015,8 @@ $('sug_o').addEventListener('click',()=>{
 const termoAuto=x=>{const r=nomeDe(x);if(r&&typeof r.q=='string'&&r.q.trim())return r.q.trim().slice(0,120);return String(x.t||'').replace(/[()\[\]"“”«»]/g,' ').replace(/\s[–—-]\s/g,' ').replace(/\s+/g,' ').trim()+' 3d';};
 const termo=x=>S.mq[x.id]||termoAuto(x);
 const imgLens=x=>{const u=String(x.i||'');if(/^https?:\/\//.test(u))return /bblmw\.com/.test(u)?u.replace(/\?.*$/,'')+'?x-oss-process=image/resize,w_800':u;if(u&&!u.startsWith('data:'))return SITE+u.replace(/\?.*$/,'');return '';};
-/* a busca de preços continua incluindo as categorias fora do site, porque os preços também vão para a NUMA */
 /* todas as peças visíveis na vitrine: primeiro as com preço, depois as "Consulte" mais baixadas */
-const visMk=()=>V().filter(x=>shopVis0(x)||consulteVis0(x)).sort((a,b)=>(shopVis(b)-shopVis(a))||(shopVis0(b)-shopVis0(a))||((b.dl||b.d||0)-(a.dl||a.d||0)));
+const visMk=()=>V().filter(naVit).sort((a,b)=>(shopVis(b)-shopVis(a))||((b.dl||b.d||0)-(a.dl||a.d||0)));
 const faltaMk=(x,f)=>{const t=(S.mk[x.id]||{})['e'+f];return !t||Date.now()-new Date(t)>30*864e5;};
 const limLens=()=>Math.max(1,Math.min(1000,Math.floor(+$('mk_lim').value)||100));
 const listaMk=f=>{let L=visMk();if($('mk_so').checked)L=L.filter(x=>faltaMk(x,f));if(f=='lens')return L.filter(imgLens).slice(0,limLens()).map(x=>({id:x.id,q:termo(x),im:imgLens(x)}));return L.map(x=>({id:x.id,q:termo(x)}));};
@@ -1195,7 +1194,7 @@ window.addEventListener('message',ev=>{if(!(MLRE.test(ev.origin)||ev.origin==='h
 
 /* enviar para o painel da NUMA (outra origem): abre o painel de lá e repete a mensagem até ele confirmar */
 const NUMA='https://numacasaeafeto.com.br',NK='rf'+'s3d';
-$('mk_env').addEventListener('click',()=>{const itens={},m=$('mk_msg');for(const x of visMk()){const k=S.mk[x.id];if(!k)continue;const r={...k};for(const a of ['mr','mp','mx'])if(S[a][x.id])r[a]=S[a][x.id];itens[x.id]=r;}
+$('mk_env').addEventListener('click',()=>{const itens={},m=$('mk_msg');for(const x of ALL().filter(x=>S.mk[x.id]&&(naVit(x)||catFora(x)))){const k=S.mk[x.id];if(!k)continue;const r={...k};for(const a of ['mr','mp','mx'])if(S[a][x.id])r[a]=S[a][x.id];itens[x.id]=r;}
  const N=Object.keys(itens).length,dados={[NK]:'mercado',v:2,tr:1,em:new Date().toISOString(),itens},w=window.open(NUMA+'/admin/#mercado','numa-painel');
  if(!w){m.textContent='O navegador bloqueou a nova aba. Libere pop-ups para o painel e clique de novo.';return;}
  m.textContent='Enviando para o painel da NUMA… Digite a senha lá, se ele pedir.';let ok=false,n=0;
@@ -1388,7 +1387,7 @@ function mover(L,c,sub){
 const pedeCat=t=>{const v=prompt(`Nome da nova categoria para ${t}:`,'');if(v===null)return '';const r=catNova(v);if(r.erro){say(r.erro);return '';}return r.n;};
 const pedeSub=(c,t)=>{const v=prompt(`Nome da nova subcategoria de "${c}" para ${t}:`,'');if(v===null)return '';const r=subNova(c,v);if(r.erro){say(r.erro);return '';}return r.n;};
 $('gr').addEventListener('change',ev=>{const b=ev.target.closest('select[data-ct],select[data-cs]');if(!b)return;const eSub=b.dataset.cs!==undefined,x=ALL().find(d=>d.id==(eSub?b.dataset.cs:b.dataset.ct));if(!x)return;
- let v=b.value;b.value=eSub?subDe(x):catDe(x);
+ let v=b.value;if(!v&&!eSub)return;b.value=eSub?subDe(x):catFora(x)?'':catDe(x);
  if(v=='__new'){v=eSub?pedeSub(catDe(x),`"${x.t}"`):pedeCat(`"${x.t}"`);if(!v)return;}
  if(!(eSub?mover([x],catDe(x),v):mover([x],v)))say(`"${x.t}" já está em "${v}".`);});
 $('sbf').addEventListener('change',()=>{SUBF=$('sbf').value;draw();});
@@ -1421,10 +1420,10 @@ $('sel_go').addEventListener('click',()=>{const c=$('sel_c').value,k=$('sel_s').
  const ids=[...SEL];SEL.clear();if(!mover(L,c,sub)){ids.forEach(i=>SEL.add(i));draw();say('Esses modelos já estão aí.');}});
 const ctm=$('ctm');
 const nTxt=(t,v)=>t?`${t} modelo${t==1?'':'s'}, ${v} na vitrine`:'vazia, ainda não aparece na vitrine';
-function drawCats(){const pai=$('ct_p').value,C=cats().slice(1),A=ALL(),W=V().filter(x=>shopVis(x)||consulteVis(x));
+function drawCats(){const pai=$('ct_p').value,C=semFora(cats().slice(1)),A=ALL(),W=V().filter(x=>shopVis(x)||consulteVis(x));
  $('ct_p').innerHTML='<option value="">Categoria principal</option>'+[...C].sort((a,b)=>a.localeCompare(b,'pt')).map(c=>`<option value="${e(c)}">Subcategoria de ${e(c)}</option>`).join('');$('ct_p').value=C.includes(pai)?pai:'';
  $('ct_l').innerHTML=C.map(c=>{const t=A.filter(x=>catDe(x)==c).length,sb=subs(c);
- return `<li><span><b>${e(c)}</b> <small>· ${CATFORA.includes(c)?`${t} modelo${t==1?'':'s'}, categoria fora do site`:nTxt(t,W.filter(x=>catDe(x)==c).length)}</small></span>${!t&&S.cn[c]&&!sb.length?`<button type="button" class="sgb" data-ctd="${e(c)}">Apagar</button>`:''}</li>`+sb.map(y=>{const f=x=>catDe(x)==c&&subDe(x)==y,n=A.filter(f).length;return `<li class="sb"><span>${e(y)} <small>· ${nTxt(n,W.filter(f).length)}</small></span>${!n?`<button type="button" class="sgb" data-ctd="${e(c)}" data-sbd="${e(y)}">Apagar</button>`:''}</li>`;}).join('');}).join('');}
+ return `<li><span><b>${e(c)}</b> <small>· ${nTxt(t,W.filter(x=>catDe(x)==c).length)}</small></span>${!t&&S.cn[c]&&!sb.length?`<button type="button" class="sgb" data-ctd="${e(c)}">Apagar</button>`:''}</li>`+sb.map(y=>{const f=x=>catDe(x)==c&&subDe(x)==y,n=A.filter(f).length;return `<li class="sb"><span>${e(y)} <small>· ${nTxt(n,W.filter(f).length)}</small></span>${!n?`<button type="button" class="sgb" data-ctd="${e(c)}" data-sbd="${e(y)}">Apagar</button>`:''}</li>`;}).join('');}).join('');}
 $('ct_abrir').addEventListener('click',()=>{$('ct_n').value='';$('ct_m').textContent='';$('ct_p').value='';drawCats();ctm.hidden=false;$('ct_n').focus();});
 $('ct_f').addEventListener('submit',ev=>{ev.preventDefault();const pai=$('ct_p').value,r=pai?subNova(pai,$('ct_n').value):catNova($('ct_n').value);
  if(r.erro||r.existe){$('ct_m').textContent=r.erro||`"${r.n}" já existe${pai?` em "${pai}"`:''}.`;return;}
@@ -1509,7 +1508,7 @@ async function copiarLink(x){
 
 /* formulário manual */
 const mdl=$('mdl'),frm=$('frm');let editing=null,imgData='';
-const fillCats=sel=>{const C=cats().slice(1);$('f_g').innerHTML=C.map(c=>`<option>${e(c)}</option>`).join('')+'<option value="__new">+ Nova categoria…</option>';if(sel)$('f_g').value=sel;$('f_gnl').hidden=$('f_g').value!='__new';};
+const fillCats=sel=>{const C=semFora(cats().slice(1));$('f_g').innerHTML=C.map(c=>`<option>${e(c)}</option>`).join('')+'<option value="__new">+ Nova categoria…</option>';if(sel)$('f_g').value=sel;$('f_gnl').hidden=$('f_g').value!='__new';};
 $('f_g').addEventListener('change',()=>{$('f_gnl').hidden=$('f_g').value!='__new';});
 function openForm(x){
  editing=x||null;$('ftt').textContent=x?'Editar item manual':'Inserir item manual';$('ferr').textContent='';frm.reset();fillCats(x?catDe(x):'Casa e decoração');
@@ -1632,13 +1631,14 @@ function mostrarImport(data){
  const site=SITEN[data&&data.site]?data.site:'mw',nomeSite=SITEN[site];
  NOVOS=[];ATUAL=[];SUGSEL=null;let sem=0,semFoto=0;const EXIST=new Map(ALL().map(x=>[String(x.id),x]));
  itens.forEach((y,i)=>{const x=convImp(y,i,SITEN[y&&y.site]?y.site:site);if(!x)return;if(conhecidos.has(x.id)){const ex=EXIST.get(x.id);if(ex&&!isEx(ex)&&galeria(ex).length<2){if(x._g.length>1)ATUAL.push({id:ex.id,t:ex.t,g:x._g});else semFoto++;}return;}if(!(x.h>0&&x.w>0)){sem++;return;}conhecidos.add(x.id);NOVOS.push(x);});
- if(data&&data.sug){ATUAL=[];SUGSEL=new Set(NOVOS.map(x=>x.id));drawSug(itens.length);return;}
+ if(data&&data.sug){ATUAL=[];NOVOS=NOVOS.filter(x=>!catFora(x));SUGSEL=new Set(NOVOS.map(x=>x.id));drawSug(itens.length);return;}
  const lidos=new Set([...itens.map(y=>String(y&&y.id)),...(Array.isArray(data.vistos)?data.vistos.map(String):[])]);
  const sumiram=(data.total>0&&data.lidos>=data.total&&!data.falhas)?ALL().filter(x=>x.src==site&&!isEx(x)&&!lidos.has(x.id)):[];
  let h=`<p><b>${itens.length}</b> curtidas lidas no ${nomeSite}. <b>${NOVOS.length}</b> ${NOVOS.length==1?'é nova':'são novas'} no catálogo.</p>`;
  if(nm(data.pulados))h+=`<p class="cn2">Mais ${nm(data.pulados)} curtidas da lista já estavam no catálogo e não precisaram ser lidas de novo.</p>`;
  const ocu=NOVOS.filter(x=>licOkNew(x)&&motivoAuto(x));
  if(NOVOS.length)h+=`<ul class="il">${NOVOS.slice(0,40).map(x=>`<li>${e(x.t)} <small>(${licOkNew(x)?'permite venda'+(motivoAuto(x)?' · entra oculto: '+e(motivoCurto(motivoAuto(x))):''):'exige licença comercial'})</small></li>`).join('')}${NOVOS.length>40?`<li>… e mais ${NOVOS.length-40}</li>`:''}</ul>`;
+ const nfo=NOVOS.filter(catFora).length;if(nfo)h+=`<p class="cn2">${nfo} ${nfo==1?'é de categoria excluída e vai':'são de categorias excluídas e vão'} direto para <b>Excluídos</b> (${e(CATFORA.join(' e '))}).</p>`;
  if(ocu.length)h+=`<p class="cn2">${ocu.length} ${ocu.length==1?'entra oculto':'entram ocultos'} no site por ${ocu.length==1?'estar':'estarem'} em outro idioma ou ${ocu.length==1?'ter':'terem'} nome de personagem ou marca. Dá para mostrar depois, um a um.</p>`;
  if(sem)h+=`<p class="cn2">${sem} sem dados de impressão (não importad${sem==1?'a':'as'}).</p>`;
  const ind=nm(data.indisp);if(ind)h+=`<p class="cn2">${ind} curtida${ind==1?'':'s'} ${ind==1?'não está':'não estão'} mais disponíve${ind==1?'l':'is'} no ${nomeSite} (o criador a retirou).</p>`;
@@ -1680,7 +1680,7 @@ function drawFot(){
  const pend=gPend(x),vit=naVit(x),rev=pend&&vit;
  const fs=$('fot_s');fs.classList.toggle('fot-n',rev);
  if(rev)fs.innerHTML=`<b>Estas fotos ainda não estão na vitrine.</b> Exclua as que não quiser e clique em <b>Publicar estas fotos</b>. ${ok.length} de ${g.length} serão publicadas; a primeira é a capa. Excluir não apaga nada no site de origem e dá para restaurar. Para trocar a capa, clique em <b>Usar como capa</b> na foto que preferir.`;
- else if(!vit)fs.textContent=`Este modelo não está na vitrine agora (${[isHid(x)?'está oculto':'',catFora(x)?'a categoria está fora do site':'',licOk(x)?'':'sem licença de venda'].filter(Boolean).join(' e ')}). ${ok.length} de ${g.length} fotos ficam guardadas; a primeira é a capa. Você já pode excluir as que não quiser${pend?'. Elas só vão para a vitrine quando o modelo estiver nela e você publicar as fotos':''}. Nada é apagado no site de origem e dá para restaurar. Para trocar a capa, clique em Usar como capa na foto que preferir.`;
+ else if(!vit)fs.textContent=`Este modelo não está na vitrine agora (${[isHid(x)?'está oculto':'',licOk(x)?'':'sem licença de venda'].filter(Boolean).join(' e ')}). ${ok.length} de ${g.length} fotos ficam guardadas; a primeira é a capa. Você já pode excluir as que não quiser${pend?'. Elas só vão para a vitrine quando o modelo estiver nela e você publicar as fotos':''}. Nada é apagado no site de origem e dá para restaurar. Para trocar a capa, clique em Usar como capa na foto que preferir.`;
  else fs.textContent=`${ok.length} de ${g.length} fotos vão para a vitrine; a primeira é a capa. Excluir só tira a foto da sua vitrine, nada é apagado no site de origem, e dá para restaurar. Para trocar a capa, clique em Usar como capa na foto que preferir.`;
  $('fot_pub').hidden=!rev;$('fot_nx').hidden=!(rev&&proxFotos(x));$('fot_can').classList.toggle('pri',!rev);
  $('fot_g').innerHTML=g.map((k,i)=>{const fora=f.includes(k),capa=!fora&&ok[0]===k;
