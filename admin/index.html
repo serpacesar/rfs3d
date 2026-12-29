@@ -383,6 +383,20 @@ main .card>.act>:last-child:nth-child(even){grid-column:auto}
 }
 @media (min-width:1080px) and (max-width:1279px){main .card{grid-template-columns:minmax(0,1fr) 260px 300px}main .card .img{width:150px}main .card>.pz{display:flex;align-items:stretch}}
 @media (min-width:1080px) and (max-width:1535px){main .card .src{font-size:0;gap:0;padding:4px 6px}}
+/* validar custos */
+#valm .frm.rev{max-width:1000px}
+#val_d{border:1px solid var(--line);border-radius:10px;padding:10px 14px}#val_d summary{cursor:pointer;font-weight:700}
+.vcf{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:10px}.vcf label{flex:1 1 130px;min-width:0}
+#val_r p{margin:8px 0 0;font-size:14.5px}
+.vco{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:8px}.vco select{width:auto;max-width:100%;flex:0 1 auto}
+.vci{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:14.5px;overflow-wrap:anywhere}
+.vci img{width:96px;height:72px;object-fit:cover;border-radius:8px;background:var(--line)}
+.vci p{margin:3px 0}.vci ul{margin:6px 0;padding-left:18px}.vci .vcm{color:var(--mut);font-size:13.5px}
+.vci .lnk{font:inherit;color:var(--g);background:none;border:0;padding:4px;min-height:32px;text-decoration:underline;cursor:pointer}
+.vca{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-top:8px}.vca label{width:104px}
+.vca button,.vca a{font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.vca .pri{background:var(--g);border-color:var(--g);color:#fff}
+@media(max-width:560px){.vci{grid-template-columns:64px minmax(0,1fr)}.vci img{width:64px;height:48px}.vci .vca{margin-left:-76px}}
 
 /* ===== identidade NUMA ===== */
 body{font-family:Montserrat,system-ui,sans-serif;font-size:15.5px}h1,.brand h1,.frm h2,.gbox h1{font-family:'Cormorant Garamond','Playfair Display',Georgia,serif;font-weight:600}header{background:var(--gd)}.gate{background:light-dark(#e9d7be,#1b1610)}.brand h1{letter-spacing:0;font-size:clamp(36px,5vw,56px)}.brand img{filter:none}.card,.frm{border-radius:6px}.topb a{color:light-dark(#8f421a,#e3a27c)}
@@ -432,6 +446,7 @@ body{font-family:Montserrat,system-ui,sans-serif;font-size:15.5px}h1,.brand h1,.
 <div class="mng"><h3>Preços</h3>
 <button type="button" id="mk_abrir" class="addb" style="background:#1f7a46">Preços de mercado</button>
 <button type="button" id="int_abrir" class="addb" style="background:#60452f" title="Anúncios marcados com Tenho interesse na revisão dos preços de mercado">Objetos em interesse</button>
+<button type="button" id="val_abrir" class="addb" title="Compara tempo, gramas e quantidade de cada peça e mostra as que fogem do padrão">Validar custos</button>
 <button type="button" id="rc_abrir" class="addb" title="Troca os preços digitados à mão pelo preço automático">Recalcular preços</button>
 <button type="button" id="mn_pp" class="addb">Parâmetros de preço</button>
 </div>
@@ -539,6 +554,15 @@ body{font-family:Montserrat,system-ui,sans-serif;font-size:15.5px}h1,.brand h1,.
 <p class="cn2" style="margin:2px 0 8px">Objetos que você marcou com <b>Tenho interesse</b> na revisão dos preços de mercado. Procure o arquivo pela foto (Google Lens) ou pelo termo, em cada site. O termo é seu para mudar: nos sites de modelos, poucas palavras e em inglês costumam achar mais. Antes de vender, confira a licença do modelo. A foto vem do anúncio: se ele sair do ar, ela pode sumir.</p>
 <div class="rvg" id="int_g"></div>
 <div class="fa"><button type="button" id="int_can">Fechar</button></div></div></div>
+<div class="mdl" id="valm" hidden><div class="frm rev" role="dialog" aria-modal="true" aria-labelledby="val_h"><h2 id="val_h">Validar custos</h2>
+<p class="cn2" id="val_p" style="margin:2px 0 8px"></p><p class="ferr" id="val_av" hidden></p>
+<details id="val_d"><summary>Testar uma medida</summary><form id="val_f" class="vcf" novalidate>
+<label>Tempo<input id="val_t" autocomplete="off" placeholder="8:30" maxlength="9"></label><label>Gramas no total<input id="val_g" type="number" inputmode="decimal" min="0" step="any" placeholder="30"></label><label>Peças<input id="val_n" type="number" inputmode="numeric" min="1" step="1" value="1"></label><label>Custo que você viu (R$)<input id="val_c" autocomplete="off" inputmode="decimal" placeholder="90,35"></label><button type="submit" class="addb">Testar</button></form>
+<div id="val_r" role="status"></div></details>
+<p id="val_s" role="status" style="margin:12px 0 6px;font-weight:700"></p>
+<div class="vco"><select id="val_q" aria-label="Motivo"></select><label class="ck"><input type="checkbox" id="val_o"> Incluir as que não estão na vitrine</label></div>
+<div id="val_l"></div>
+<div class="fa"><button type="button" id="val_can">Fechar</button></div></div></div>
 <div class="selbar" id="selb" role="region" aria-label="Mover vários modelos" hidden><b id="sel_n" role="status"></b><button type="button" id="sel_all"></button><button type="button" id="sel_no">Limpar</button><select id="sel_c" aria-label="Nova categoria"></select><select id="sel_s" aria-label="Nova subcategoria"></select><button type="button" class="pri" id="sel_go">Mover</button><button type="button" id="sel_x">Fechar</button></div>
 <div class="mdl" id="ctm" hidden><div class="frm" role="dialog" aria-modal="true" aria-labelledby="ct_t"><h2 id="ct_t">Categorias</h2>
 <p class="cn2" style="margin:2px 0 10px">Crie aqui e depois escolha no cartão de cada modelo, ou use <b>Mover vários</b> para mudar muitos de uma vez. Categorias e subcategorias aparecem na vitrine quando têm pelo menos um modelo no site.</p>
@@ -666,7 +690,7 @@ const k=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1).replace('.',',')+' mil':String
 
 /* licenças */
 const LICOK=new Set(['BY','BY-SA','BY-ND','CC0','Própria','Comercial adquirida']);
-let S={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{},mr:{},mp:{},mx:{},it:{},ds:{},inc:{},rv:{},gl:{},fx:{},gp:{},cs:{},ct:{},cn:{},sc:{},sn:{},sk:'',cores:''};
+let S={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{},mr:{},mp:{},mx:{},it:{},ds:{},inc:{},rv:{},wh:{},vc:{},gl:{},fx:{},gp:{},cs:{},ct:{},cn:{},sc:{},sn:{},sk:'',cores:''};
 let M=[];
 let IMP=[];
 let NOMES=null;
@@ -754,7 +778,10 @@ const revBox=x=>{const r=revDe(x);if(!r)return '';const b=(a,t)=>`<button type="
 let CONT=null;
 /* pesos.json, mantido pelo Claude: peso (g) e tempo (s) de peças vendidas em conjunto, quando o perfil do modelo traz só uma unidade. Custo, preço e vitrine passam a usar o total */
 let PESOS=null;
-const pesosConj=()=>{if(PESOS)for(const x of IMP){const p=PESOS[x.id];if(p&&p.w>0&&p.h>0){x.w=p.w;x.h=p.h;}}};
+const pesosConj=()=>{if(PESOS)for(const x of IMP){const p=PESOS[x.id];if(p&&p.w>0&&p.h>0){x.w=p.w;x.h=p.h;}}
+ /* S.wh[id]={w,h,w0,h0}: peso e tempo corrigidos por você em Validar custos (w0 e h0 = como eram). Vale mais que o pesos.json e que o modelo */
+ for(const x of D){if(x.w0===undefined){x.w0=x.w;x.h0=x.h;}x.w=x.w0;x.h=x.h0;}
+ for(const x of [...IMP,...D]){const c=S.wh[x.id];if(c&&c.w>0&&c.h>0){x.w=c.w;x.h=c.h;}}};
 const incDe=x=>S.inc[x.id]||(CONT&&CONT[x.id])||'1 unidade';
 const comDesc=(x,o)=>{const m=dsMinha(x);if(m)o.ds=m;if(S.inc[x.id])o.inc=S.inc[x.id];if(S.rv[x.id])o.rv=S.rv[x.id];if(naVit(x)){if(x.w>0)o.w=x.w;if(x.cl>0)o.cl=x.cl;}
  if(semDesc(x)){if((x.x0||x.x||'').trim())o.xa=(x.x0||x.x).trim();const f=fotosOk(x).slice(0,4);if(f.length>1)o.fd=f;}return o;};
@@ -801,8 +828,8 @@ async function lerLoja(){try{const r=await fetch(GH+'loja-itens.json?ref='+BR+'&
 /* ===== salvar ===== */
 /* versão do formato das escolhas guardadas: aumentar sempre que o painel passar a guardar um campo novo.
    Uma página mais antiga que os dados já salvos se recusa a gravar (senão apagaria o que ela não conhece). */
-const BUILD=11;
-const stateObj=()=>({v:2,ver:BUILD,token:TOKEN,ex:S.ex,hid:S.hid,lib:S.lib,auto:S.auto,ok:S.ok,pv:S.pv,mk:S.mk,mkd:S.mkd,mq:S.mq,mr:S.mr,mp:S.mp,mx:S.mx,it:S.it,ds:S.ds,inc:S.inc,rv:S.rv,sk:S.sk,gl:S.gl,fx:S.fx,gp:S.gp,cs:S.cs,ct:S.ct,cn:S.cn,sc:S.sc,sn:S.sn,cores:S.cores,rd:1,man:M.map(({idata,...r})=>r),imp:IMP,P});
+const BUILD=12;
+const stateObj=()=>({v:2,ver:BUILD,token:TOKEN,ex:S.ex,hid:S.hid,lib:S.lib,auto:S.auto,ok:S.ok,pv:S.pv,mk:S.mk,mkd:S.mkd,mq:S.mq,mr:S.mr,mp:S.mp,mx:S.mx,it:S.it,ds:S.ds,inc:S.inc,rv:S.rv,wh:S.wh,vc:S.vc,sk:S.sk,gl:S.gl,fx:S.fx,gp:S.gp,cs:S.cs,ct:S.ct,cn:S.cn,sc:S.sc,sn:S.sn,cores:S.cores,rd:1,man:M.map(({idata,...r})=>r),imp:IMP,P});
 async function doSave(){
  if(ENCSHA){const cur=await ghSha('admin/estado.enc.json');if(cur!==ENCSHA){await juntar();ENCSHA=cur;}}
  for(const m of M){if(m.idata){await ghPut('img/'+m.id+'.jpg',m.idata.split(',')[1],'Imagem: '+m.t);m.i='img/'+m.id+'.jpg?v='+Date.now();delete m.idata;}}
@@ -815,7 +842,7 @@ let BASE=null;
 const J=x=>JSON.stringify(x);
 function mergeMap(b,l,r){b=b||{};l=l||{};const o={...(r||{})};for(const k of new Set([...Object.keys(b),...Object.keys(l)])){if(J(b[k])===J(l[k]))continue;if(l[k]===undefined)delete o[k];else o[k]=l[k];}return o;}
 function mergeArr(b,l,r){const m=a=>Object.fromEntries((a||[]).map(x=>[x.id,x])),mm=mergeMap(m(b),m(l),m(r)),vis=new Set(),out=[];for(const x of [...(l||[]),...(r||[])])if(mm[x.id]&&!vis.has(x.id)){vis.add(x.id);out.push(mm[x.id]);}return out;}
-function merge3(b,l,r){const o={...r};for(const k of ['ex','hid','lib','auto','ok','pv','mq','mr','mp','mx','it','ds','inc','rv','mk','P','gl','fx','gp','cs','ct','cn','sc','sn'])o[k]=mergeMap(b[k],l[k],r[k]);for(const k of ['man','imp'])o[k]=mergeArr(b[k],l[k],r[k]);for(const k of ['mkd','sk','cores'])o[k]=J(b[k])!==J(l[k])?l[k]:r[k];o.v=2;o.token=TOKEN;return o;}
+function merge3(b,l,r){const o={...r};for(const k of ['ex','hid','lib','auto','ok','pv','mq','mr','mp','mx','it','ds','inc','rv','wh','vc','mk','P','gl','fx','gp','cs','ct','cn','sc','sn'])o[k]=mergeMap(b[k],l[k],r[k]);for(const k of ['man','imp'])o[k]=mergeArr(b[k],l[k],r[k]);for(const k of ['mkd','sk','cores'])o[k]=J(b[k])!==J(l[k])?l[k]:r[k];o.v=2;o.token=TOKEN;return o;}
 async function lerRemoto(){const r=await fetch(GH+'admin/estado.enc.json?ref='+BR+'&t='+Date.now(),{headers:{...hd(),Accept:'application/vnd.github.raw+json'},cache:'no-store'});if(!r.ok)throw 0;const f=await r.json();if(f.salt!==b64e(SALT))throw 0;
  const o=await abreTxt(f,await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(f.iv)},KEY,b64d(f.ct)));
  if((o.ver||0)>BUILD){const e=new Error('PAGINA_ANTIGA');e.antiga=true;throw e;}
@@ -838,7 +865,7 @@ window.addEventListener('beforeunload',ev=>{if(dirty||busy){ev.preventDefault();
 const refresh=()=>{pesosConj();stats();drawChips();draw();touch();};
 
 /* ===== catálogo ===== */
-const stats=()=>{mkBtn();intConta();const A=V(),n=A.length||1;$('st').innerHTML=[[A.length,'modelos'],[A.filter(shopVis).length,'no site de vendas'],...(A.some(consulteVis)?[[A.filter(consulteVis).length,'sob consulta (sem preço)']]:[]),[A.filter(licOk).length,'com licença para vender'],[hm(([...A].sort((a,b)=>a.h-b.h)[n>>1]||{h:0}).h),'tempo típico (mediana)'],[brl((A.map(price).sort((a,b)=>a-b))[n>>1]||0),'preço de venda típico']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+const stats=()=>{mkBtn();intConta();valConta();const A=V(),n=A.length||1;$('st').innerHTML=[[A.length,'modelos'],[A.filter(shopVis).length,'no site de vendas'],...(A.some(consulteVis)?[[A.filter(consulteVis).length,'sob consulta (sem preço)']]:[]),[A.filter(licOk).length,'com licença para vender'],[hm(([...A].sort((a,b)=>a.h-b.h)[n>>1]||{h:0}).h),'tempo típico (mediana)'],[brl((A.map(price).sort((a,b)=>a-b))[n>>1]||0),'preço de venda típico']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
  const nh=A.filter(isHid).length,ne=ALL().length-A.length;$('escs').textContent=`· ${nh} ocult${nh==1?'o':'os'}, ${ne} excluíd${ne==1?'o':'os'}, ${M.length} manua${M.length==1?'l':'is'}`;};
 const ch=$('ch');
 const slug=c=>c.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -1223,6 +1250,78 @@ $('rv_can').addEventListener('click',fecharRev);
 revm.addEventListener('click',ev=>{if(ev.target===revm)fecharRev();});
 $('rv_start').addEventListener('click',()=>{const L=pendentes();if(L.length){mkm.hidden=true;abrirRev(L[0].id);}});
 
+/* ===== validar custos: o custo é uma conta feita com o peso e o tempo, então custo errado = peso, tempo, quantidade ou parâmetro errado.
+   Limites tirados do estudo de 28/12/2026 com as 340 medidas das duas lojas: de 4,6 a 52 g por hora em quase todas (o normal é 11 a 26).
+   S.vc[id] = medidas e motivos que você marcou como certos; se algum mudar, a peça volta ===== */
+const VAL={lento:5,rapido:55,leve:3,pesado:700,preco:2.5};
+const VALT={falta:'Sem peso ou tempo',qtd:'Quantidade ou peso em dúvida',leve:'Leve demais',lento:'Tempo longo demais',rapido:'Tempo curto demais',pesado:'Pesada demais para 1 peça',preco:'Preço longe do calculado'};
+const n1=(v,d=1)=>(+v||0).toLocaleString('pt-BR',{maximumFractionDigits:d});
+const horasDe=t=>{t=String(t||'').trim().toLowerCase().replace(',','.');const m=t.match(/^(\d+)\s*(?::|h)\s*(\d{1,2})?\s*(?:m|min)?$/);if(m)return +m[2]>59?0:+m[1]+(+m[2]||0)/60;return /^\d+(\.\d+)?$/.test(t)?+t:0;};
+const hmc=s=>{const m=Math.round(s/60);return Math.floor(m/60)+':'+String(m%60).padStart(2,'0');};
+/* quantas peças o preço cobre, pela 1ª linha de "O que o cliente recebe" */
+const pecasDe=x=>{const t=incDe(x).split('\n')[0].trim(),m=t.match(/^(?:(?:conjunto|kit|jogo) (?:com|de) )?(\d+)\b/i);return m?Math.max(1,+m[1]):/^(dupla|par)\b/i.test(t)?2:/^trio\b/i.test(t)?3:1;};
+const custoTxt=x=>{const h=x.h/3600,v=[['filamento',x.w/1000*P.fk],['seu tempo',h*P.vh],['energia',P.w/1000*h*P.kwh],['valores fixos',P.dg+P.ac+P.pt+P.em]];return v.filter(y=>y[1]>.004).map(([n,c])=>n+' '+brl(c)).join(' + ');};
+/* tempo do meio das 15 peças com peso mais próximo */
+const tempoPar=(w,id)=>{const L=V().filter(y=>y.id!=id&&y.w>0&&y.h>0).sort((a,b)=>Math.abs(Math.log(a.w/w))-Math.abs(Math.log(b.w/w))).slice(0,15).map(y=>y.h).sort((a,b)=>a-b);return L.length>4?L[L.length>>1]:0;};
+function valDe(x){
+ if(!(x.w>0&&x.h>0))return [['falta','O modelo está sem peso ou sem tempo. O custo sai só com o resto da conta.']];
+ const R=[],n=pecasDe(x),v=x.w/(x.h/3600),r=revDe(x);
+ if(r&&(r.tp=='qtd'||(r.tp=='conteudo'&&/peso|preço/i.test(r.m))))R.push(['qtd',r.m+(r.o?' '+r.o:'')]);
+ if(x.w/n<=VAL.leve)R.push(['leve',`Só ${n1(x.w/n)} g por peça. O arquivo pode estar em tamanho reduzido.`]);
+ if(v<VAL.lento)R.push(['lento',`${n1(v)} g por hora; o normal é de ${VAL.lento} a ${VAL.rapido}. O tempo pode estar alto ou o peso, baixo.`]);
+ if(v>VAL.rapido)R.push(['rapido',`${n1(v)} g por hora; o normal é de ${VAL.lento} a ${VAL.rapido}. O tempo pode estar baixo ou o peso, alto.`]);
+ if(n==1&&x.w>VAL.pesado&&!R.some(y=>y[0]=='qtd'))R.push(['pesado',`${n1(x.w)} g para 1 peça. O peso pode somar várias peças ou versões.`]);
+ if(S.pv[x.id]>0&&S.pv[x.id]>VAL.preco*calc(x))R.push(['preco',`O preço que você digitou (${brl(S.pv[x.id])}) é ${n1(S.pv[x.id]/calc(x))} vezes o calculado (${brl(calc(x))}). O peso pode ser de uma versão menor.`]);
+ return R;}
+const valSig=(x,R)=>[x.w,x.h,...R.map(r=>r[0]=='qtd'?'qtd:'+(revDe(x)||{}).k:r[0])].join('|');
+const valLista=todas=>V().filter(x=>todas||naVit(x)).map(x=>[x,valDe(x)]).filter(([x,R])=>R.length&&S.vc[x.id]!==valSig(x,R));
+/* parâmetro fora do comum muda o custo de todas as peças de uma vez */
+const valPar=()=>{const o=[];if(P.fk<50||P.fk>300)o.push(`filamento a ${brl(P.fk)} por kg`);if(P.vh>15)o.push(`sua hora a ${brl(P.vh)} (conta a impressão inteira, até de madrugada)`);if(P.w<50||P.w>1000)o.push(`impressora com ${n1(P.w)} W`);if(P.kwh<.3||P.kwh>3)o.push(`energia a ${brl(P.kwh)} por kWh`);const f=P.dg+P.ac+P.pt+P.em;if(f>30)o.push(`valores fixos somando ${brl(f)} por peça`);return o;};
+const valm=$('valm');
+function valConta(){const n=valLista(false).length;$('val_abrir').textContent='Validar custos'+(n?` (${n})`:'');if(!valm.hidden&&!(valm.contains(document.activeElement)&&document.activeElement.matches('#val_l input,#val_f input')))drawVal();}
+function drawVal(){
+ const T=valLista($('val_o').checked),c={},ph=P.vh+P.w/1000*P.kwh,fx=P.dg+P.ac+P.pt+P.em;for(const [,R] of T)for(const [k] of R)c[k]=(c[k]||0)+1;
+ const f=c[$('val_q').value]?$('val_q').value:'',O=Object.keys(VALT),L=T.filter(([,R])=>!f||R.some(r=>r[0]==f)).sort((a,b)=>naVit(b[0])-naVit(a[0])||O.indexOf(a[1][0][0])-O.indexOf(b[1][0][0])||cost(b[0])-cost(a[0]));
+ $('val_p').innerHTML=`Hoje o custo de cada peça é <b>${brl(P.fk/10)}</b> a cada 100 g, mais <b>${brl(ph)}</b> por hora de impressão, mais <b>${brl(fx)}</b> fixos. A conta é sempre a mesma: se um custo está errado, o erro está no peso, no tempo, na quantidade ou nesses valores.`;
+ const pa=valPar();$('val_av').hidden=!pa.length;$('val_av').textContent=pa.length?`Confira em Parâmetros de preço: ${pa.join('; ')}. Isso muda o custo de todas as peças.`:'';
+ $('val_q').innerHTML=`<option value="">Todos os motivos (${T.length})</option>`+O.filter(k=>c[k]).map(k=>`<option value="${k}"${k==f?' selected':''}>${VALT[k]} (${c[k]})</option>`).join('');
+ const nt=V().filter(x=>$('val_o').checked||naVit(x)).length;
+ $('val_s').textContent=T.length?`${T.length} de ${nt} peças para conferir`:`Nenhuma das ${nt} peças foge do padrão.`;
+ $('val_l').innerHTML=L.map(([x,R])=>{const im=imgSrc(x),n=pecasDe(x),t=x.w>0&&x.h>0&&R.some(r=>r[0]=='lento'||r[0]=='rapido')?tempoPar(x.w,x.id):0,w=S.wh[x.id];
+  return `<div class="vci" data-id="${e(x.id)}">${im?`<img src="${e(im)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:'<span></span>'}<div><b>${e(x.t)}</b>
+<p><b>${hm(x.h)}</b> · <b>${n1(x.w)} g</b> · <b>${n} peça${n==1?'':'s'}</b> · custo <b>${brl(cost(x))}</b> · venda <b>${brl(price(x))}</b>${naVit(x)?'':' · fora da vitrine'}</p>
+<p class="vcm">${custoTxt(x)}${n>1?` · ${brl(cost(x)/n)} por peça`:''}</p>
+<ul>${R.map(([k,m])=>`<li><b>${VALT[k]}.</b> ${e(m)}</li>`).join('')}${t?`<li>Peças de peso parecido levam cerca de ${hm(t)}.</li>`:''}</ul>${w?`<p class="vcm">Corrigido por você. Antes: ${hm(w.h0)}, ${n1(w.w0)} g. <button type="button" class="lnk" data-v="volta">Voltar ao original</button></p>`:''}
+<div class="vca">${x.src=='man'?'<button type="button" data-v="edt">Editar item</button>':`<label>Tempo<input data-f="h" autocomplete="off" maxlength="9" value="${x.h>0?hmc(x.h):''}"></label><label>Gramas<input data-f="w" type="number" inputmode="decimal" min="0" step="any" value="${x.w||''}"></label><button type="button" class="pri" data-v="salva">Corrigir</button>`}<button type="button" data-v="ok">Está certo</button>${x.u?`<a href="${e(x.u)}" target="_blank" rel="noopener">Ver modelo</a>`:''}</div></div></div>`;}).join('');}
+$('val_abrir').addEventListener('click',()=>{drawVal();valm.hidden=false;valm.scrollTop=0;});
+$('val_can').addEventListener('click',()=>{valm.hidden=true;});
+valm.addEventListener('click',ev=>{if(ev.target===valm)valm.hidden=true;});
+document.addEventListener('keydown',ev=>{if(ev.key=='Escape'&&!valm.hidden)valm.hidden=true;});
+$('val_q').addEventListener('change',drawVal);$('val_o').addEventListener('change',drawVal);
+const valTroca=(m,id,v)=>{if(v===undefined)delete S[m][id];else S[m][id]=v;};
+/* peso e tempo: ao tirar a correção, a peça importada volta aos valores guardados em w0 e h0 */
+const valMede=(x,v)=>{const a=S.wh[x.id];if(!v&&a&&x.imp){x.w=a.w0;x.h=a.h0;}valTroca('wh',x.id,v||undefined);refresh();};
+$('val_l').addEventListener('keydown',ev=>{if(ev.key=='Enter'&&ev.target.matches('input')){ev.preventDefault();const b=ev.target.closest('.vci').querySelector('[data-v=salva]');b.focus();b.click();}});
+$('val_l').addEventListener('click',ev=>{const b=ev.target.closest('[data-v]');if(!b)return;const it=b.closest('.vci'),id=it.dataset.id,x=ALL().find(d=>d.id==id);if(!x)return;const a=b.dataset.v;
+ if(a=='edt'){valm.hidden=true;openForm(x);}
+ else if(a=='ok'){const o=S.vc[id];S.vc[id]=valSig(x,valDe(x));refresh();say(`"${x.t}": custo marcado como certo.`,()=>{valTroca('vc',id,o);refresh();});}
+ else if(a=='volta'){const o=S.wh[id];valMede(x,null);say(`"${x.t}" voltou ao peso e ao tempo originais.`,()=>valMede(x,o));}
+ else if(a=='salva'){const h=Math.round(horasDe(it.querySelector('[data-f=h]').value)*3600),w=Math.round(parseFloat(it.querySelector('[data-f=w]').value)*100)/100,o=S.wh[id],c0=cost(x);
+  if(!(h>0&&w>0))return say('Informe o tempo (exemplo: 8:30) e as gramas.');
+  if(w==x.w&&Math.round(h/60)==Math.round(x.h/60))return say('Mude o tempo ou as gramas antes de corrigir. Se estiverem certos, use "Está certo".');
+  valMede(x,{w,h:Math.round(h/60)==Math.round(x.h/60)?x.h:h,w0:o?o.w0:x.w,h0:o?o.h0:x.h});
+  say(`"${x.t}": custo de ${brl(c0)} para ${brl(cost(x))}. ${S.pv[id]>0?`O preço que você digitou continua ${brl(S.pv[id])}.`:`Venda: ${brl(price(x))}.`}`,()=>valMede(x,o));}
+});
+$('val_f').addEventListener('submit',ev=>{ev.preventDefault();const h=horasDe($('val_t').value),w=parseFloat($('val_g').value),n=Math.max(1,Math.floor(+$('val_n').value)||1),ct=$('val_c').value.replace(/[^\d.,]/g,''),c=parseFloat(ct.includes(',')?ct.replace(/\./g,'').replace(',','.'):ct),o=$('val_r');
+ if(!(h>0&&w>0)){o.innerHTML='<p>Informe o tempo (exemplo: 8:30) e as gramas.</p>';return;}
+ const x={w,h:h*3600},k=cost(x),v=w/h,t=tempoPar(w,'');let r=`<p>Pelos seus valores, o custo é <b>${brl(k)}</b>${n>1?` (${brl(k/n)} por peça)`:''}: ${custoTxt(x)}.</p>`;
+ if(c>0){const q=c/k;r+=Math.abs(q-1)<=.05?`<p><b>${brl(c)} bate com a conta.</b></p>`:`<p><b>${brl(c)} não bate:</b> é ${q>1?n1(q)+' vezes o esperado':n1(q*100,0)+'% do esperado'}.`;
+  if(Math.abs(q-1)>.05){const g=P.fk>0?(c-k+w/1000*P.fk)/P.fk*1000:0;if(g>0)r+=` Para custar isso com ${hm(h*3600)}, teria ${n1(g,0)} g.`;r+='</p>';
+   const I=V().filter(y=>Math.abs(cost(y)-c)<.006||Math.abs(price(y)-c)<.006).slice(0,5);if(I.length)r+=`<p>Com esse valor no catálogo: ${I.map(y=>`${e(y.t)} (${hm(y.h)}, ${n1(y.w)} g, ${Math.abs(cost(y)-c)<.006?'custo':'preço de venda'})`).join('; ')}.</p>`;}}
+ r+=`<p>Ritmo: <b>${n1(v)} g por hora</b>. ${v<VAL.lento?`Fora do padrão (de ${VAL.lento} a ${VAL.rapido}): tempo alto ou peso baixo.`:v>VAL.rapido?`Fora do padrão (de ${VAL.lento} a ${VAL.rapido}): tempo baixo ou peso alto.`:'Dentro do padrão.'}${t?` Peças de peso parecido levam cerca de ${hm(t)}.`:''}</p>`;
+ if(w/n<=VAL.leve)r+=`<p>Só ${n1(w/n)} g por peça: confira o tamanho.</p>`;
+ o.innerHTML=r;});
+
 /* ===== objetos em interesse: S.it guarda uma cópia do anúncio (chave = anúncio), para procurar o arquivo 3D depois.
    Não depende de Igual, Parecida ou Diferente, não entra na média e continua aqui mesmo que o anúncio saia da próxima busca ===== */
 const intm=$('intm');
@@ -1450,8 +1549,8 @@ $('bak').addEventListener('click',()=>{try{const o=stateObj();delete o.token;del
 $('imp').addEventListener('change',async ev=>{const f=ev.target.files[0];if(!f)return;
  try{const o=JSON.parse(await f.text());
   if(!confirm('Importar substitui as escolhas atuais deste painel. Continuar?')){ev.target.value='';return;}
-  const ns={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{},mr:{},mp:{},mx:{},it:{},ds:{},inc:{},rv:{},gl:{},fx:{},gp:{},cs:{},ct:{},cn:{},sc:{},sn:{},sk:S.sk||'',cores:''};
-  if(o.v==2){ns.ex=o.ex||{};ns.hid=o.hid||{};ns.lib=o.lib||{};ns.auto=o.auto||{};ns.ok=o.ok||{};ns.pv=o.pv||{};ns.mk=limpaMk(o.mk);ns.mkd=o.mkd||'';ns.mq=o.mq||{};ns.mr=o.mr||{};ns.mp=o.mp||{};ns.mx=o.mx||{};ns.it=o.it||{};ns.ds=o.ds||{};ns.inc=o.inc||{};ns.rv=o.rv||{};ns.gl=o.gl||{};ns.fx=o.fx||{};ns.gp=o.gp||{};ns.cs=o.cs||{};ns.ct=o.ct||{};ns.cn=o.cn||{};ns.sc=o.sc||{};ns.sn=o.sn||{};ns.cores=o.cores||'';M=o.man||[];IMP=o.imp||[];if(o.P)P={...P0,...o.P};}
+  const ns={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{},mr:{},mp:{},mx:{},it:{},ds:{},inc:{},rv:{},wh:{},vc:{},gl:{},fx:{},gp:{},cs:{},ct:{},cn:{},sc:{},sn:{},sk:S.sk||'',cores:''};
+  if(o.v==2){ns.ex=o.ex||{};ns.hid=o.hid||{};ns.lib=o.lib||{};ns.auto=o.auto||{};ns.ok=o.ok||{};ns.pv=o.pv||{};ns.mk=limpaMk(o.mk);ns.mkd=o.mkd||'';ns.mq=o.mq||{};ns.mr=o.mr||{};ns.mp=o.mp||{};ns.mx=o.mx||{};ns.it=o.it||{};ns.ds=o.ds||{};ns.inc=o.inc||{};ns.rv=o.rv||{};ns.wh=o.wh||{};ns.vc=o.vc||{};ns.gl=o.gl||{};ns.fx=o.fx||{};ns.gp=o.gp||{};ns.cs=o.cs||{};ns.ct=o.ct||{};ns.cn=o.cn||{};ns.sc=o.sc||{};ns.sn=o.sn||{};ns.cores=o.cores||'';M=o.man||[];IMP=o.imp||[];if(o.P)P={...P0,...o.P};}
   else{(o.excluidos||[]).forEach(x=>ns.ex[x.id]=x.em||'importado');(o.ocultos_no_site||[]).forEach(x=>ns.hid[x.id]=1);
    if(Array.isArray(o.itens_manuais))M=o.itens_manuais.map((y,i)=>({id:y.id,src:'man',t:y.nome,g:y.categoria,s:y.subcategoria||'',x:y.descricao||'',i:'',idata:(y.imagem||'').startsWith('data:')?y.imagem:'',w:+y.peso_g||0,h:+y.tempo_s||0,cl:+y.cores||1,a:y.ams?1:0,lc:y.licenca||'Verificar',u:y.link||'',c:'NUMA',l:0,d:0,p:0,np:1,mn:+y.tempo_s||0,mx:+y.tempo_s||0,pf:'Manual',criado:y.criado||'',o:-1e13+i}));
    if(o.parametros_preco)P={...P0,...o.parametros_preco};}
@@ -1807,7 +1906,7 @@ function soDecor(){IMP=IMP.filter(x=>DECOR.has(x.id));M=M.filter(x=>['Casa e dec
  const tem=new Set([...IMP,...M,...D].map(x=>x.id));for(const k of ['ex','hid','lib','auto','ok','pv','mk','mq','mr','mp','mx','gl','fx','gp','cs','ct','sc'])for(const i of Object.keys(S[k]))if(!tem.has(k=='ok'?i.replace(/^p:/,''):i))delete S[k][i];
  for(const x of [...IMP,...D])if(!['Casa e decoração','Arte e esculturas'].includes(S.ct[x.id]||x.g)){S.ct[x.id]='Casa e decoração';delete S.sc[x.id];}
  const uso=new Set([...IMP,...M,...D].map(x=>S.ct[x.id]||x.g));for(const c of Object.keys(S.cn))if(!uso.has(c))delete S.cn[c];for(const c of Object.keys(S.sn))if(!uso.has(S.sn[c].c))delete S.sn[c];FILTROU=true;}
-function applyState(s){TOKEN=s.token||'';S={ex:s.ex||{},hid:s.hid||{},lib:s.lib||{},auto:s.auto||{},ok:s.ok||{},pv:s.pv||{},mk:limpaMk(s.mk),mkd:s.mkd||'',mq:s.mq||{},mr:s.mr||{},mp:s.mp||{},mx:s.mx||{},it:s.it||{},ds:s.ds||{},inc:s.inc||{},rv:s.rv||{},gl:s.gl||{},fx:s.fx||{},gp:s.gp||{},cs:s.cs||{},ct:s.ct||{},cn:s.cn||{},sc:s.sc||{},sn:s.sn||{},sk:s.sk||'',cores:s.cores||''};M=s.man||[];IMP=s.imp||[];P={...P0,...(s.P||{})};if(!s.rd&&IMP.length)soDecor();catMigra();M.sort((a,b)=>a.o-b.o);}
+function applyState(s){TOKEN=s.token||'';S={ex:s.ex||{},hid:s.hid||{},lib:s.lib||{},auto:s.auto||{},ok:s.ok||{},pv:s.pv||{},mk:limpaMk(s.mk),mkd:s.mkd||'',mq:s.mq||{},mr:s.mr||{},mp:s.mp||{},mx:s.mx||{},it:s.it||{},ds:s.ds||{},inc:s.inc||{},rv:s.rv||{},wh:s.wh||{},vc:s.vc||{},gl:s.gl||{},fx:s.fx||{},gp:s.gp||{},cs:s.cs||{},ct:s.ct||{},cn:s.cn||{},sc:s.sc||{},sn:s.sn||{},sk:s.sk||'',cores:s.cores||''};M=s.man||[];IMP=s.imp||[];P={...P0,...(s.P||{})};if(!s.rd&&IMP.length)soDecor();catMigra();M.sort((a,b)=>a.o-b.o);pesosConj();}
 function abrir(){$('gate').hidden=true;$('app').hidden=false;[0,250,800,2000,5000].forEach(ms=>setTimeout(limpaAuto,ms));drawCfg();fromHash();stats();drawChips();draw();if(PEND||VEIOIMP){abrirImp();if(PEND)mostrarImport(PEND);}else if(PENDMK||location.hash=='#mercado'){abrirMk();if(PENDMK)aplicarMk(PENDMK);}}
 async function boot(){
  try{ENC=await loadEnc();}catch(_){gmsg.textContent='Não consegui verificar o acesso agora. Confira a internet e recarregue a página.';return;}
